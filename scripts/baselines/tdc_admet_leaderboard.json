@@ -1,0 +1,181 @@
+{
+  "_source": "https://tdcommons.ai/benchmark/admet_group/<task_subpath>",
+  "_fetched": "2026-06-26",
+  "_note": "Top-3 public leaderboard entries per TDC ADMET Group task, captured on the date above. MapLight / MapLight+GNN / MiniMol / CFA / ZairaChem dominate. Direction column: '↑' = higher is better, '↓' = lower is better.",
+  "caco2_wang": {
+    "direction": "↓",
+    "top3": [
+      {"name": "CaliciBoost",       "value": "0.256 ± 0.006"},
+      {"name": "XG Boost",          "value": "0.274 ± 0.004"},
+      {"name": "MapLight",          "value": "0.276 ± 0.005"}
+    ]
+  },
+  "hia_hou": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.993 ± 0.005"},
+      {"name": "DeepMol (AutoML)",  "value": "0.990 ± 0.002"},
+      {"name": "MapLight + GNN",    "value": "0.989 ± 0.001"}
+    ]
+  },
+  "pgp_broccatelli": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.938 ± 0.002"},
+      {"name": "ZairaChem",         "value": "0.935 ± 0.006"},
+      {"name": "MapLight",          "value": "0.930 ± 0.002"}
+    ]
+  },
+  "bioavailability_ma": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.942 ± 0.002"},
+      {"name": "MapLight + GNN",    "value": "0.938 ± 0.002"},
+      {"name": "ZairaChem",         "value": "0.935 ± 0.006"}
+    ]
+  },
+  "lipophilicity_astrazeneca": {
+    "direction": "↓",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.456 ± 0.008"},
+      {"name": "Chemprop-RDKit",    "value": "0.467 ± 0.006"},
+      {"name": "Chemprop",          "value": "0.470 ± 0.009"}
+    ]
+  },
+  "solubility_aqsoldb": {
+    "direction": "↓",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.741 ± 0.013"},
+      {"name": "Chemprop-RDKit",    "value": "0.761 ± 0.025"},
+      {"name": "DeepMol (AutoML)",  "value": "0.775 ± 0.006"}
+    ]
+  },
+  "bbb_martins": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.924 ± 0.003"},
+      {"name": "CFA",               "value": "0.920 ± 0.006"},
+      {"name": "MapLight",          "value": "0.916 ± 0.001"}
+    ]
+  },
+  "ppbr_az": {
+    "direction": "↓",
+    "top3": [
+      {"name": "Gradient Boost",    "value": "7.440 ± 0.024"},
+      {"name": "MapLight + GNN",    "value": "7.526 ± 0.106"},
+      {"name": "MapLight",          "value": "7.660 ± 0.058"}
+    ]
+  },
+  "vdss_lombardo": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.713 ± 0.007"},
+      {"name": "MapLight",          "value": "0.707 ± 0.009"},
+      {"name": "CFA",               "value": "0.628 ± 0.023"}
+    ]
+  },
+  "cyp2c9_veith": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.859 ± 0.001"},
+      {"name": "ContextPred",       "value": "0.839 ± 0.003"},
+      {"name": "AttrMasking",       "value": "0.829 ± 0.003"}
+    ]
+  },
+  "cyp2d6_veith": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.790 ± 0.001"},
+      {"name": "ContextPred",       "value": "0.739 ± 0.005"},
+      {"name": "MapLight",          "value": "0.723 ± 0.003"}
+    ]
+  },
+  "cyp3a4_veith": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.916 ± 0.000"},
+      {"name": "ContextPred",       "value": "0.904 ± 0.002"},
+      {"name": "AttrMasking",       "value": "0.902 ± 0.002"}
+    ]
+  },
+  "cyp2c9_substrate_carbonmangels": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.474 ± 0.025"},
+      {"name": "ZairaChem",         "value": "0.441 ± 0.033"},
+      {"name": "MapLight + GNN",    "value": "0.437 ± 0.008"}
+    ]
+  },
+  "cyp2d6_substrate_carbonmangels": {
+    "direction": "↑",
+    "top3": [
+      {"name": "ContextPred",       "value": "0.736 ± 0.024"},
+      {"name": "DeepMol (AutoML)",  "value": "0.731 ± 0.037"},
+      {"name": "MapLight + GNN",    "value": "0.720 ± 0.002"}
+    ]
+  },
+  "cyp3a4_substrate_carbonmangels": {
+    "direction": "↑",
+    "top3": [
+      {"name": "CFA",               "value": "0.667 ± 0.019"},
+      {"name": "MiniMol",           "value": "0.663 ± 0.008"},
+      {"name": "CNN (DeepPurpose)", "value": "0.662 ± 0.031"}
+    ]
+  },
+  "half_life_obach": {
+    "direction": "↑",
+    "top3": [
+      {"name": "CFA",               "value": "0.576 ± 0.025"},
+      {"name": "MapLight",          "value": "0.562 ± 0.008"},
+      {"name": "MapLight + GNN",    "value": "0.557 ± 0.034"}
+    ]
+  },
+  "clearance_hepatocyte_az": {
+    "direction": "↑",
+    "top3": [
+      {"name": "CFA",               "value": "0.536 ± 0.020"},
+      {"name": "MapLight + GNN",    "value": "0.498 ± 0.009"},
+      {"name": "MapLight",          "value": "0.466 ± 0.012"}
+    ]
+  },
+  "clearance_microsome_az": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.630 ± 0.010"},
+      {"name": "MiniMol",           "value": "0.628 ± 0.005"},
+      {"name": "MapLight",          "value": "0.626 ± 0.008"}
+    ]
+  },
+  "ld50_zhu": {
+    "direction": "↓",
+    "top3": [
+      {"name": "BaseBoosting",      "value": "0.552 ± 0.009"},
+      {"name": "ADMETrix",          "value": "0.573 ± 0.010"},
+      {"name": "MiniMol",           "value": "0.585 ± 0.008"}
+    ]
+  },
+  "herg": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MapLight + GNN",    "value": "0.880 ± 0.002"},
+      {"name": "CFA",               "value": "0.875 ± 0.014"},
+      {"name": "SimGCN",            "value": "0.874 ± 0.014"}
+    ]
+  },
+  "ames": {
+    "direction": "↑",
+    "top3": [
+      {"name": "ZairaChem",         "value": "0.871 ± 0.002"},
+      {"name": "ADMETrix",          "value": "0.870 ± 0.006"},
+      {"name": "MapLight + GNN",    "value": "0.869 ± 0.002"}
+    ]
+  },
+  "dili": {
+    "direction": "↑",
+    "top3": [
+      {"name": "MiniMol",           "value": "0.956 ± 0.006"},
+      {"name": "ZairaChem",         "value": "0.925 ± 0.005"},
+      {"name": "AttrMasking",       "value": "0.919 ± 0.008"}
+    ]
+  }
+}

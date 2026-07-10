@@ -1,0 +1,206 @@
+hydra:
+  run:
+    dir: /mnt/sdb/liyanting/cagenmolv2/ckpt/tmp1
+  job:
+    chdir: True
+
+# Path to the property-augmented dataset.
+# Either a .jsonl file (small / local smoke) or an LMDB directory
+# (produced by scripts/prepare_props_data.py).
+data: /mnt/sdb/liyanting/safe-gpt-prop/data.lmdb
+stats_path: /mnt/sdb/liyanting/safe-gpt-prop/stats.json
+
+# Additive offset on every dataset RNG seed. Default 0; train.py overrides it
+# to the resumed `global_step` so post-resume runs see a fresh shuffle order
+# instead of replaying the pre-crash batches. Override on CLI if you want
+# stronger isolation: `+data_seed_offset=999999`.
+data_seed_offset: 0
+
+# pocket_data: parquet pattern of mol rows produced by build_pocket_dataset.py
+# pocket_atoms_data: parquet of per-pocket per-atom DrugCLIP hiddens, keyed by
+#   pocket_id, produced by tools/encode_pocket_atoms_from_lmdb.py.
+#   Required when pocket.adapter_type == 'attn'; ignored otherwise.
+# pocket_data: /mnt/sdb/liyanting/pocket_top200/shard_*.parquet
+# pocket_atoms_data: /mnt/sdb/liyanting/pocket_atoms/shard_*.parquet
+
+wandb:
+  project: cagenmolv2-pretrain
+  name: null
+
+loader:
+  global_batch_size: 2048
+  # On 4xA6000 (48GB) bf16, BERT-base hidden=768 + DiffLoss head + seq~256:
+  # batch=128 fits with grad-accum=4 to hit global=2048. Drop to 32-64 for
+  # smoke tests on a 12GB card.
+  batch_size: 128
+  num_workers: 1
+  pin_memory: True
+
+optim:
+  weight_decay: 0
+  lr: 3e-4
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1e-8
+
+trainer:
+  _target_: lightning.Trainer
+  accelerator: cuda
+  num_nodes: 1
+  devices: ${device_count:}
+  # 2048 / (4 GPUs * 128 per-GPU batch) = 4 grad-accumulation steps.
+  accumulate_grad_batches: ${div_up:${loader.global_batch_size}, ${eval:${trainer.devices} * ${loader.batch_size} * ${trainer.num_nodes}}}
+  gradient_clip_val: 1.0
+  precision: 'bf16'
+  max_steps: 100000
+  log_every_n_steps: 10
+
+model:
+  attention_probs_dropout_prob: 0.1
+  classifier_dropout: null
+  hidden_act: 'gelu'
+  hidden_dropout_prob: 0.1
+  hidden_size: 768
+  initializer_range: 0.02
+  intermediate_size: 3072
+  layer_norm_eps: 1e-12
+  # Wrapped layout — two variants in the same batch:
+  #   mol-only: 20 prefix + safe(<=256) + 2 suffix = up to 278
+  #   pocket : 29 prefix + safe(<=256) + 2 suffix = up to 287
+  # Set to 320 for slack. Pure from-scratch; no old position weights to inherit.
+  max_position_embeddings: 320
+  model_type: 'bert'
+  num_attention_heads: 12
+  num_hidden_layers: 12
+  pad_token_id: 3
+  position_embedding_type: 'absolute'
+  torch_dtype: 'float32'
+  type_vocab_size: 2
+  use_cache: True
+  # Base SAFE tokenizer 1880 + 19 wrapped-sequence markers (10 new for v3:
+  # <bop4>..<eop6> property markers + <bopk>/<eopk> pocket + <bops>/<eops> score).
+  vocab_size: 1899
+
+noise:
+  type: loglinear
+
+training:
+  T: 0  # 0 (continuous time) / 1000
+  ema: 0.9999
+  antithetic_sampling: True
+  sampling_eps: 1e-3
+  global_mean_loss: True
+  use_bracket_safe: False
+
+pocket:
+  enabled: true
+  # adapter_type:
+  #   'linear': legacy 128-d (CLIP-projected pocket vector) -> Linear -> 4 tokens.
+  #            Compatible with 100000.ckpt and all earlier runs.
+  #   'attn':  per-atom DrugCLIP encoder output [L, 512] -> Linear -> K
+  #            learnable queries cross-attend over the atoms -> 4 tokens.
+  #            Keeps spatial structure; ~5M extra params; requires
+  #            'pocket_atoms_h' in the data instead of (or alongside)
+  #            'pocket_emb'. Use this for new pretraining runs.
+  adapter_type: attn
+  dim: 128            # legacy 128-d input dim (used when adapter_type='linear')
+  atom_dim: 512       # per-atom encoder dim (used when adapter_type='attn')
+  n_tokens: 4         # 4 attention slots in the BERT prefix
+  n_heads: 8          # attn-adapter cross-attention heads
+  ffn_mult: 2         # attn-adapter FFN expansion
+  dropout: 0.0
+  max_atoms: 400      # truncation for variable-length per-atom tensor
+
+properties:
+  # K=6 scalar slots. Order is fixed: SCALAR_KEYS in mixed_sequence.py
+  # = (logp, mw, qed, sa, mr, user_prop). The reserved 'user_prop' slot is
+  # structurally present but has no loss during pretrain so a user can plug
+  # in a 6th property at finetune time. Score is GONE (we no longer condition
+  # on or predict the DrugCLIP cosine; pocket emb alone is the structural
+  # condition).
+  pretrain_active: [logp, mw, qed, sa, mr]   # excludes user_prop
+  # Per-slot mean/std. Numbers below come from the existing 100-row overfit
+  # smoke stats for {logp, mw, qed} plus rough literature ranges for {sa, mr}.
+  # Phase 2 replaces these from stats.json on the real parquet shards.
+  means: {logp: 1.98, mw: 363.0, qed: 0.69, sa: 2.8, mr: 95.0, user_prop: 0.0}
+  stds:  {logp: 1.49, mw: 61.5,  qed: 0.16, sa: 0.7, mr: 25.0, user_prop: 1.0}
+  head:
+    # Decoder choice. The encoder is shared by both heads — improved-FoNE
+    # sinusoidal features at periods picked IN z-space, plus the raw value:
+    #   feat = [sin(2πz/T_1), cos(2πz/T_1), ..., z]  (9-d for 4 periods)
+    # The original FoNE picked T_i in shifted/scaled space (value_scale=1000)
+    # which aliased on z-normalized targets; this z-space choice fixes that.
+    #   "hl_gauss"  : regression-as-classification, K=n_bins, CE against
+    #                 Gaussian-smoothed soft labels. Distributional std at
+    #                 inference doubles as confidence (no extra params).
+    #                 (Imani & White 2018, Farebrother et al. ICML 2024.)
+    #   "continuous": Huber + pairwise ranking + Gaussian NLL on (mu, log_var).
+    #                 LayerNorm + WD=0 (NRC arXiv:2409.04180) prevent
+    #                 feature collapse. exp(0.5*log_var) is the confidence std.
+    type: continuous
+    # encoder (shared by both heads)
+    encoder_periods: [0.5, 1.0, 2.0, 4.0]   # sinusoidal periods in z-space
+    # hl_gauss params (used when type=hl_gauss)
+    n_bins: 100        # ~100 bins is the literature default for HL-Gauss
+    bin_range: 4.0     # bins span [-4, 4] in normalized space (~99.99% of N(0,1))
+    hl_sigma_bins: 2.0 # Gaussian soft-label sigma, in units of bin width
+    # continuous params (used when type=continuous)
+    huber_delta: 1.0          # Huber transition (in normalized units)
+    rank_loss_weight: 0.2     # weight on pairwise margin ranking term
+    rank_margin: 0.1          # margin for ranking pairs (normalized units)
+    nll_loss_weight: 0.5      # weight on the Gaussian NLL term (variance head)
+    log_var_min: -10.0        # clamp on log_var to keep NLL finite
+    log_var_max:   4.0
+    mlp_hidden: null   # default = hidden_size
+  mask:
+    # Each property independently Bernoulli(p_keep) per sample.
+    # Naturally gives a roughly-uniform 0-3 properties-given distribution
+    # across the 8 mask configurations (≈12.5% all-UNK, ≈12.5% all-given,
+    # ≈75% mixed). The main training signal is MOLECULE GENERATION
+    # conditioned on partial properties.
+    p_keep: 0.75
+    # Exclude BOS / EOS positions from the MDLM molecule loss (PAD is excluded
+    # via attention_mask anyway). These are fixed-position special tokens.
+    exclude_special_from_mdlm_loss: true
+  train:
+    # Fraction of batch samples for which SAFE is kept near-clean and
+    # prop_loss is computed. The rest see random MDLM noise and only
+    # contribute to mdlm_loss.
+    #
+    # Why: at inference (task 4 = property prediction) the molecule is
+    # completely clean (no MDLM noise). Training prop_loss on near-clean
+    # samples matches that distribution exactly. The encoder MLP that
+    # injects given-property values into the prefix is still trained on
+    # all t via mdlm_loss, so conditional generation is unaffected.
+    p_clean: 0.15
+    # Clean samples sample t uniformly from [training.sampling_eps, clean_t_max].
+    clean_t_max: 0.05
+    # CFG: probability of dropping the WHOLE condition (pocket + score + all
+    # properties) to UNK so the model also learns an unconditional path
+    # usable for classifier-free guidance at inference.
+    cfg_uncond_prob: 0.1
+    # Property-prediction loss warmup (方案 A).
+    # The condition ENCODING path (scalars -> prefix -> BERT) trains from
+    # step 0 via MDLM token loss regardless. The condition DECODING path
+    # (val_hidden -> bin logits -> CE) is the part we warmup, because
+    # val_hidden is garbage early (BERT hasn't learned SAFE yet) and
+    # forcing CE on garbage features risks lock-in.
+    #   step < warmup_start                 : prop_loss_weight = 0
+    #   warmup_start <= step < warmup_end   : linear 0 -> 1
+    #   step >= warmup_end                  : prop_loss_weight = 1 (= loss_weight below)
+    # On a 50k-step run, defaults 5k/10k = no prop loss for first 10%,
+    # ramped to full at 20%.
+    prop_loss_warmup_start: 0
+    prop_loss_warmup_end:   0
+  # MDLM token loss + loss_weight * HL-Gauss CE. Raised from 1.0 -> 2.0 so the
+  # property loss isn't drowned by the token loss (which is ~10x larger early).
+  loss_weight: 0.4
+
+callback:
+  _target_: lightning.pytorch.callbacks.ModelCheckpoint
+  dirpath: ${cwd:}/checkpoints
+  filename: '{step}'
+  save_top_k: -1
+  auto_insert_metric_name: False
+  enable_version_counter: False
+  every_n_train_steps: 5000
