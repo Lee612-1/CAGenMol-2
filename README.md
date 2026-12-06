@@ -193,10 +193,10 @@ GenMol (NVIDIA) and the SAFE representation; please also cite those works.
 ## Citation
 
 ```bibtex
-@inproceedings{cagenmol2,
-  title  = {CAGenMol-2: A Unified Diffusion Molecular Language Model for
-            Prediction, Generation, and Optimisation},
-  author = {CAGenMol-2 authors},
-  year   = {2027}
+@article{li2026one,
+  title={One Sequence, Many Decodings: CAGenMol-2 Recasts Drug Design as Masked Molecular Inference},
+  author={Li, Yanting and Dai, Enyan and Wang, Lei and Ye, Wen-Cai and Liu, Li},
+  journal={arXiv preprint arXiv:2609.34301},
+  year={2026}
 }
 ```
