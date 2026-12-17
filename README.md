@@ -1,20 +1,21 @@
-<h1 align="center">CAGenMol-2</h1>
+<h1 align="center">CAGenMol-2 &amp; CAGenesis</h1>
 <p align="center">
-<b>A Unified Diffusion Molecular Language Model for Prediction, Generation, and Optimisation</b>
+<b>One Sequence, Many Objectives: Unified Masked Molecular Diffusion and Closed-Loop Control with CAGenMol-2</b>
 </p>
 
-CAGenMol-2 is a masked discrete-diffusion language model that represents molecules,
-continuous physicochemical properties, and 3D protein pockets inside a **single
-wrapped sequence**. The downstream task — property prediction, property-conditioned
-generation, pocket-conditioned design, or directional editing — is selected purely by
-the **inference-time masking pattern**, with no task-specific heads or fine-tuning.
+CAGenMol-2 is an 80M-parameter masked discrete-diffusion model that represents
+3D protein pockets, five continuous physicochemical properties, and fragment-based SAFE
+molecular tokens inside a **single wrapped sequence**. Varying which blocks are masked
+selects four reusable controls from one frozen checkpoint — 3D pocket conditioning,
+continuous property steering, bidirectional masked infilling, and heteroscedastic scalar
+readout with uncertainty — with no task-specific heads or fine-tuning.
 
-On top of the pretrained model we provide two gradient-free, inference-time optimisers:
+On top of the frozen CAGenMol-2 checkpoint we provide both native single-stage procedures
+and a closed-loop multi-constraint controller:
 
-- **AdaFO** — Adaptive Fragment Optimisation for pocket-conditioned (structure-based) design.
-- **AdaFO-D / AdaFO-S** — directional property editing. AdaFO-D sets the *edit radius*
-  from the model's own prediction confidence; **AdaFO-S** additionally chooses *where*
-  to edit from a contrastive token-saliency signal, so the model localises its own edits.
+- **AdaFO** — gradient-free Adaptive Fragment Optimisation for pocket-conditioned (structure-based) design.
+- **AdaFO-D / AdaFO-S** — single-pass directional property editing combining confidence-scaled edit widths with Pure LLR contrastive edit localization.
+- **CAGenesis** (`cagenesis/`) — closed-loop controller over frozen CAGenMol-2 for unseen external objectives (multi-endpoint ADMET-AI safety/PK, exact Bemis–Murcko core rescue, 3D bioisosteric scaffold hopping, and scarce-budget Boltz-2 co-folding) via Surrogate Coordinate Translation (SCT), Core-Projected Masked Infill Compilation (CP-MIC), and Confidence-Gated Dual-Queue Triage.
 
 CAGenMol-2 builds on the discrete-diffusion SAFE generator
 [GenMol](https://arxiv.org/abs/2501.06158) (NVIDIA, Apache-2.0) and the
@@ -43,6 +44,18 @@ scripts/               training, data prep, and all evaluation entry points
   eval_propopt_v2.py  (AdaFO-D)  eval_propopt_v3.py  (AdaFO-S)  onestep_direction.py
   baselines/                                  (property-prediction / ADMET baselines)
 tools/                 pocket encoding (DrugCLIP), dataset building, embedding export
+cagenesis/             closed-loop controller over frozen CAGenMol-2 (`MolDesign-MC` S1–S4)
+  config.py              portable paths, environment overrides, and matched suite budgets
+  cagenmol_engine.py     frozen CAGenMol-2 primitive interface + CP-MIC core-safe infilling
+  archive.py             verified archive, SCT coordinate contrasts, and dual-queue triage
+  agents.py              CAGenesis, ReAct+CAGenMol-2, and ReAct+DirectSMILES coordinators
+  baselines.py           ZeroShot+Filter, Fixed-AdaFO, and MO-AdaFO controllers
+  contracts.py           exact structural/ADMET/docking/Boltz-2 contract verification
+  oracles.py             QuickVina 2, ADMET-AI, and Boltz-2 oracle wrappers
+  build_benchmark.py     generator-independent MolDesign-MC (S1–S4) benchmark builder
+  run_experiments.py     budget-enforced runner for main, ablation, S4, and transfer suites
+  analyze_results.py     paired cluster-bootstrap and sign-flip significance analysis
+  tests/                 unit tests for chemistry, contracts, archive, and CP-MIC masking
 env/                   conda/pip environment
 ```
 
@@ -172,6 +185,29 @@ and reuses the v2 search engine so the comparison isolates the masking policy.
 
 > Set `HF_HUB_OFFLINE=1` when tokenizer weights are cached locally to avoid network
 > retries during long batches.
+
+### Closed-loop multi-constraint discovery (CAGenesis)
+
+Configure paths and an OpenAI-compatible coordinator endpoint via environment variables:
+
+```bash
+export CAGENMOL_CKPT=/path/to/ckpt/generator.ckpt
+export CAGENMOL_TOKENIZER=/path/to/ckpt/tokenizer
+export CAGENESIS_LLM_BASE_URL=https://api.openai.com/v1
+export CAGENESIS_LLM_MODEL=gpt-6.2-sol
+export CAGENESIS_API_KEY=<your-api-key>
+
+# Run MolDesign-MC suites (S1–S4) with matched budget enforcement and independent verification
+python -m cagenesis.run_experiments \
+  --tasks /path/to/tasks.jsonl \
+  --methods cagenesis react_cagenmol react_direct_smiles mo_adafo fixed_adafo zeroshot_filter \
+  --out-dir out/cagenesis_main
+
+# Paired cluster-bootstrap CIs and two-sided sign-flip significance tests
+python -m cagenesis.analyze_results --runs-dir out/cagenesis_main
+```
+
+All external oracle adapters (`QuickVina 2`, `ADMET-AI`, `Boltz-2`) and benchmark asset paths can be configured through the `CAGENESIS_*` variables defined in `cagenesis/config.py`.
 
 ---
 
