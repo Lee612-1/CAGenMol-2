@@ -1,6 +1,13 @@
 import {t} from '../i18n';
-import {Bookmark,Box} from 'lucide-react';
+import {Bookmark,Box,Download,FileDown,ZoomIn} from 'lucide-react';
 import {BindingViewTarget,ChatEvent,Pocket,ShortlistPayload} from './api';
+
+function formatBytes(n?:number):string{
+  if(!n||n<=0)return '';
+  if(n<1024)return `${n} B`;
+  if(n<1024*1024)return `${(n/1024).toFixed(1)} KB`;
+  return `${(n/(1024*1024)).toFixed(2)} MB`;
+}
 
 export const TOOL_NAMES:Record<string,string>={
   ask_clarification:'等待必要信息',
@@ -34,12 +41,16 @@ export const TOOL_NAMES:Record<string,string>={
   inspect_edit_sites:'检查 SAFE 位点与核心骨架',
   inspect_binding_target:'检查结合位点',
   run_boltz2_validation:'Boltz-2 协同折叠与亲和力验证',
+  render_molecules:'RDKit 2D 分子结构绘制',
+  plot_properties:'性质与多目标可视化绘图',
+  export_deliverable:'生成可下载交付文档',
+  import_molecules:'解析导入分子结构文件',
 };
 
-export default function ResearchToolResult({event,pockets,onInspectBinding,onPin}:{event:ChatEvent;pockets?:Pocket[];onInspectBinding?:(target:BindingViewTarget)=>void;onPin?:(item:ShortlistPayload)=>void}){
+export default function ResearchToolResult({event,pockets,onInspectBinding,onPin,onZoomImage}:{event:ChatEvent;pockets?:Pocket[];onInspectBinding?:(target:BindingViewTarget)=>void;onPin?:(item:ShortlistPayload)=>void;onZoomImage?:(img:{src:string;title?:string;downloadUrl?:string})=>void}){
   const result=event.result;
   const name=event.name||'';
-  const scientific=['predict_admet','run_boltz2_validation','dock_candidates','compare_selectivity','assess_synthesizability','analyze_molecules','search_literature','read_paper_fulltext','search_disease_targets','search_clinical_trials','check_prior_art'].includes(name);
+  const scientific=['predict_admet','run_boltz2_validation','dock_candidates','compare_selectivity','assess_synthesizability','analyze_molecules','search_literature','read_paper_fulltext','search_disease_targets','search_clinical_trials','check_prior_art','render_molecules','plot_properties','export_deliverable','import_molecules'].includes(name);
   const sources=scientific?[]:result?.results||result?.pages||(result?.url&&name!=='lookup_compound'&&name!=='inspect_pdb'?[result]:[]);
   const matchedPocket = (pockets||[]).find(p=>p.pocket_id===(result?.pocket_id||event.pocket_id||event.arguments?.pocket_id));
   return <div className="research-tool-result">
@@ -50,6 +61,59 @@ export default function ResearchToolResult({event,pockets,onInspectBinding,onPin
     {result?.question&&<p className="tool-query">{result.question}</p>}
     {result?.observation&&<p className="tool-query">{result.observation}</p>}
     {result?.action&&<p className="small">{result.action}{result.reason?` · ${result.reason}`:''}</p>}
+
+    {result?.artifact&&(
+      result.artifact.mime?.startsWith('image/')?(
+        <div className="artifact-preview-card">
+          <img
+            src={result.artifact.url}
+            alt={result.artifact.title||result.artifact.filename}
+            loading="lazy"
+            onClick={()=>onZoomImage?.({src:result.artifact!.url,title:result.artifact!.title||result.artifact!.filename,downloadUrl:result.artifact!.url})}
+          />
+          <div className="artifact-preview-bar">
+            <div className="artifact-meta">
+              <b>{result.artifact.title||result.artifact.filename}</b>
+              <span className="small muted">{result.artifact.filename}{result.artifact.size_bytes?` · ${formatBytes(result.artifact.size_bytes)}`:''}{result.rendered_count!=null?` · ${result.rendered_count} ${t('个分子')}`:''}</span>
+            </div>
+            <div className="artifact-bar-actions">
+              {onZoomImage&&<button type="button" className="inline-3d-btn" onClick={()=>onZoomImage({src:result.artifact!.url,title:result.artifact!.title||result.artifact!.filename,downloadUrl:result.artifact!.url})}><ZoomIn size={12}/>{t('放大')}</button>}
+              <a className="inline-3d-btn" href={result.artifact.url} download={result.artifact.filename}><Download size={12}/>{t('下载')}</a>
+            </div>
+          </div>
+        </div>
+      ):(
+        <div className="artifact-file-card">
+          <div className="artifact-file-icon"><FileDown size={18}/></div>
+          <div className="artifact-meta">
+            <b>{result.artifact.title||result.artifact.filename}</b>
+            <span className="small muted">{result.artifact.filename} · {(result.artifact.filename.split('.').pop()||'file').toUpperCase()}{result.artifact.size_bytes?` · ${formatBytes(result.artifact.size_bytes)}`:''}</span>
+          </div>
+          <a className="inline-3d-btn" href={result.artifact.url} download={result.artifact.filename}><Download size={12}/>{t('下载文件')}</a>
+        </div>
+      )
+    )}
+
+    {name==='import_molecules'&&result?.results&&(
+      <details className="research-sources">
+        <summary>{result.name||t('导入分子文件')} · {result.valid_count??result.results.length}/{result.total_parsed??result.results.length} {t('有效')}</summary>
+        <table>
+          <thead><tr><th>#</th><th>{t('名称')}</th><th>SMILES</th><th>MW</th><th>QED</th>{onPin&&<th/>}</tr></thead>
+          <tbody>
+            {result.results.slice(0,10).map((row:any,i:number)=>(
+              <tr key={i}>
+                <td>{i+1}</td>
+                <td className="small">{row.name||`Mol-${i+1}`}</td>
+                <td><code>{(row.smiles||'').slice(0,28)}{(row.smiles||'').length>28?'…':''}</code></td>
+                <td>{row.mw!=null?Number(row.mw).toFixed(1):'—'}</td>
+                <td>{row.qed!=null?Number(row.qed).toFixed(2):'—'}</td>
+                {onPin&&<td>{row.smiles&&<button type="button" className="inline-3d-btn" onClick={()=>onPin({smiles:row.smiles,label:row.name||`Import-${i+1}`,tag:'backup'})}><Bookmark size={11}/>{t('收藏')}</button>}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    )}
 
     {name==='prepare_pocket'&&result?.pocket_id&&(
       <div className="tool-brief">

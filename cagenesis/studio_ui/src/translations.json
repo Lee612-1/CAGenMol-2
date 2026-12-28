@@ -3794,5 +3794,189 @@
   "描述你的目标性质、ADMET 约束、核心保护或口袋优化要求…": [
     "Describe target properties, ADMET constraints, core protection, or 3D pocket goals…",
     "目標物性・ADMET 制約・コア保護・3D ポケット要件を入力…"
+  ],
+  "RDKit 2D 分子结构绘制": [
+    "RDKit 2D Structure Depiction",
+    "RDKit 2D 分子構造描画"
+  ],
+  "性质与多目标可视化绘图": [
+    "Property & Multi-Objective Plot",
+    "物性・多目的プロット作成"
+  ],
+  "生成可下载交付文档": [
+    "Export Downloadable Deliverable",
+    "ダウンロード可能な成果物を出力"
+  ],
+  "解析导入分子结构文件": [
+    "Import Molecular Structure File",
+    "分子構造ファイルのインポート"
+  ],
+  "复制": [
+    "Copy",
+    "コピー"
+  ],
+  "已复制": [
+    "Copied",
+    "コピー済み"
+  ],
+  "复制代码": [
+    "Copy code",
+    "コードをコピー"
+  ],
+  "数据表": [
+    "Table",
+    "データ表"
+  ],
+  "复制表格": [
+    "Copy TSV",
+    "表をコピー"
+  ],
+  "复制为制表符表格（可直接粘贴到 Excel）": [
+    "Copy as TSV (paste directly into Excel/Sheets)",
+    "TSV 形式でコピー（Excel 等に直接貼り付け可能）"
+  ],
+  "复制 Markdown 表格": [
+    "Copy Markdown table",
+    "Markdown テーブルをコピー"
+  ],
+  "分子结构与图表": [
+    "Molecular structure or plot",
+    "分子構造・プロット"
+  ],
+  "放大": [
+    "Zoom",
+    "拡大"
+  ],
+  "下载": [
+    "Download",
+    "ダウンロード"
+  ],
+  "下载文件": [
+    "Download file",
+    "ファイルをダウンロード"
+  ],
+  "下载原图": [
+    "Download image",
+    "画像をダウンロード"
+  ],
+  "外部图片链接": [
+    "External image link",
+    "外部画像リンク"
+  ],
+  "导入分子文件": [
+    "Imported molecules",
+    "インポート分子"
+  ],
+  "收藏": [
+    "Pin",
+    "保存"
+  ],
+  "请识别并分析这张图片中的分子、论文或靶点信息。": [
+    "Identify and analyze the molecule, paper, or protein target shown in this image.",
+    "この画像に含まれる分子・論文・標的タンパク質を識別して解析してください。"
+  ],
+  "每轮最多附加 4 张图片": [
+    "At most 4 images per turn",
+    "1 ターンあたり画像は最大 4 枚です"
+  ],
+  "单张图片最大 10 MB": [
+    "Each image must be ≤ 10 MB",
+    "画像サイズは 1 枚あたり最大 10 MB です"
+  ],
+  "支持图片（PNG/JPG/WebP）、PDF/Word/文本、分子文件（SDF/MOL/SMI）及 PDB/CIF 结构": [
+    "Supports images (PNG/JPG/WebP), PDF/Word/text, molecule files (SDF/MOL/SMI), and PDB/CIF structures",
+    "画像（PNG/JPG/WebP）・PDF/Word/テキスト・分子ファイル（SDF/MOL/SMI）・PDB/CIF 構造に対応しています"
+  ],
+  "图片与文档最大 10 MB，蛋白结构最大 20 MB": [
+    "Images & documents up to 10 MB; protein structures up to 20 MB",
+    "画像・文書は最大 10 MB、タンパク質構造は最大 20 MB です"
+  ],
+  "图片 / 文档 / SDF 分子文件 / PDB·CIF 蛋白结构": [
+    "Images / Documents / SDF·MOL·SMI / PDB·CIF Structures",
+    "画像 / 文書 / SDF·MOL·SMI / PDB·CIF 構造"
+  ],
+  "图像预览": [
+    "Image Preview",
+    "画像プレビュー"
+  ],
+  "撤销上一轮（回退会话状态）": [
+    "Undo last turn (revert session state)",
+    "直前のターンを元に戻す"
+  ],
+  "撤销上一轮": [
+    "Undo turn",
+    "元に戻す"
+  ],
+  "恢复已撤销轮次": [
+    "Redo reverted turn",
+    "やり直す"
+  ],
+  "恢复撤销": [
+    "Redo",
+    "やり直し"
+  ],
+  "直接描述目标，或从下方示例开始。支持粘贴 2D 分子/论文/靶点截图，或拖拽 SDF/PDF/PDB 文件。": [
+    "Describe a design goal, paste a 2D molecule / paper / target screenshot, or drag in SDF / PDF / PDB files.",
+    "設計目標を入力するか、下の例から開始してください。2D 分子・論文・標的のスクリーンショット貼り付けや SDF/PDF/PDB のドロップに対応しています。"
+  ],
+  "保存并重发": [
+    "Save & Resend",
+    "保存して再送信"
+  ],
+  "复制文本": [
+    "Copy message",
+    "メッセージをコピー"
+  ],
+  "编辑此问题并从此轮继续": [
+    "Edit this prompt and continue from here",
+    "この指示を編集してここから再開"
+  ],
+  "编辑重发": [
+    "Edit",
+    "編集して再送"
+  ],
+  "重新生成本轮回答": [
+    "Regenerate this response",
+    "この回答を再生成"
+  ],
+  "重做": [
+    "Regenerate",
+    "再生成"
+  ],
+  "移除图片": [
+    "Remove image",
+    "画像を削除"
+  ],
+  "描述设计目标、粘贴 2D 分子/论文/靶点截图，或按 ↑ 调用上一条指令…": [
+    "Describe your goal, paste a molecule/paper/target screenshot, or press ↑ for previous prompts…",
+    "設計目標を入力、分子・論文・標的の画像を貼り付け、または ↑ キーで履歴を呼び出し…"
+  ],
+  "口袋": [
+    "Pocket",
+    "ポケット"
+  ],
+  "上传或粘贴图片（分子/论文/靶点截图）": [
+    "Upload or paste image (molecule / paper / target screenshot)",
+    "画像をアップロードまたは貼り付け（分子・論文・標的）"
+  ],
+  "图片": [
+    "Image",
+    "画像"
+  ],
+  "上传文档或分子文件 (PDF/CSV/SDF/MOL/SMI)": [
+    "Upload documents or chemical files (PDF/CSV/SDF/MOL/SMI)",
+    "文書または分子ファイルをアップロード（PDF/CSV/SDF/MOL/SMI）"
+  ],
+  "文件": [
+    "Files",
+    "ファイル"
+  ],
+  "Enter 发送 · ↑/↓ 历史指令 · Ctrl+V 粘贴截图": [
+    "Enter to send · ↑/↓ prompt history · Ctrl+V to paste screenshot",
+    "Enter で送信 · ↑/↓ 履歴呼び出し · Ctrl+V で画像貼り付け"
+  ],
+  "PDF、Word、文本或分子文件（SDF/MOL/SMI/CSV）· ≤ 10 MB · 可直接拖入对话": [
+    "PDF, Word, text, or chemical files (SDF/MOL/SMI/CSV) · ≤ 10 MB · Drag & drop into chat",
+    "PDF・Word・テキストまたは分子ファイル（SDF/MOL/SMI/CSV）・10 MB 以下・ドラッグ＆ドロップ対応"
   ]
 }

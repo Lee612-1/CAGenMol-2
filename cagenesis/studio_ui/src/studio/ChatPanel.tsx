@@ -1,21 +1,34 @@
 import {t,locale} from '../i18n';
-import {useEffect,useRef,useState} from 'react';
-import {ArrowUp,Box,KeyRound,Plus,Square,Paperclip,Sparkles,ArrowUpRight,Loader2,Check,X,FileText,Upload} from 'lucide-react';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-
-const MD_PLUGINS = [remarkGfm];
-const MD_COMPONENTS = {
-  a: ({children, ...props}: any) => <a {...props} target="_blank" rel="noopener noreferrer">{children}</a>,
-  table: ({children, ...props}: any) => <div className="md-table-wrap"><table {...props}>{children}</table></div>,
-};
-import {api,BindingViewTarget,Chat,Job,Pocket,Result,Request,ShortlistPayload,svgUrl,isRunning,TaskMeta,ResearchDocument} from './api';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {ArrowUp,Box,Check,Copy,Download,FileText,Image as ImageIcon,KeyRound,Loader2,Paperclip,Pencil,Plus,Redo2,RotateCcw,Sparkles,Square,Undo2,Upload,X,ArrowUpRight} from 'lucide-react';
+import {api,BindingViewTarget,Chat,ChatImage,Job,Pocket,Result,Request,ShortlistPayload,svgUrl,isRunning,TaskMeta,ResearchDocument} from './api';
 import AgentPlan from './AgentPlan';
 import CagenesisTelemetry from './CagenesisTelemetry';
 import PocketInput from './PocketInput';
 import DocumentAttachments from './DocumentAttachments';
 import ResearchToolResult,{TOOL_NAMES} from './ResearchToolResult';
-import {DOCUMENT_EXTENSIONS,STRUCTURE_EXTENSIONS,fileExtension,uploadAttachment} from './attachments';
+import MarkdownContent,{copyTextToClipboard} from './MarkdownContent';
+import {DOCUMENT_EXTENSIONS,IMAGE_ACCEPT,IMAGE_EXTENSIONS,STRUCTURE_EXTENSIONS,fileExtension,uploadAttachment} from './attachments';
+
+const PROMPT_HISTORY_KEY = 'cagenesis.promptHistory.v1';
+
+function loadPromptHistory(): string[] {
+  try {
+    const raw = localStorage.getItem(PROMPT_HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).slice(-60) : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePromptHistory(items: string[]) {
+  try {
+    localStorage.setItem(PROMPT_HISTORY_KEY, JSON.stringify(items.slice(-60)));
+  } catch {
+    // ignore private browsing quota errors
+  }
+}
 
 const PROMPTS = () => [
   {
@@ -44,18 +57,69 @@ const EXTRA_TASK_TITLES: Record<string,string> = {
 
 export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setPocket,onRefresh,onJob,onSelection,selectedSmiles,setSelectedSmiles,tasks,enabled,onInspectBinding,onPin,onOpenApiSettings}:{sessionId:string;onSession:(id:string)=>void;onNew:()=>void;pockets:Pocket[];pocket:string;setPocket:(s:string)=>void;onRefresh:()=>void;onJob:(j:Job)=>void;onSelection:(sid:string,id:string)=>void;selectedSmiles:string;setSelectedSmiles:(s:string)=>void;tasks:TaskMeta[];enabled:boolean;onInspectBinding?:(target:BindingViewTarget)=>void;onPin?:(item:ShortlistPayload)=>void;onOpenApiSettings?:()=>void}){
   const [chat,setChat]=useState<Chat|null>(null),[text,setText]=useState(''),[error,setError]=useState(''),[sending,setSending]=useState(false),[connectionError,setConnectionError]=useState(''),[attachments,setAttachments]=useState(false),[results,setResults]=useState<Record<string,Result>>({});
-  const [documents,setDocuments]=useState<ResearchDocument[]>([]),[library,setLibrary]=useState(false),[documentBusy,setDocumentBusy]=useState(false),[pocketBusy,setPocketBusy]=useState(false),[revision,setRevision]=useState(0),[droppedPocket,setDroppedPocket]=useState<File>(),[dragging,setDragging]=useState(false);
+  const [documents,setDocuments]=useState<ResearchDocument[]>([]),[images,setImages]=useState<ChatImage[]>([]),[library,setLibrary]=useState(false),[documentBusy,setDocumentBusy]=useState(false),[imageBusy,setImageBusy]=useState(false),[pocketBusy,setPocketBusy]=useState(false),[revision,setRevision]=useState(0),[droppedPocket,setDroppedPocket]=useState<File>(),[dragging,setDragging]=useState(false);
+  const [storedHistory,setStoredHistory]=useState<string[]>(()=>loadPromptHistory());
+  const [copiedId,setCopiedId]=useState('');
+  const [editingId,setEditingId]=useState<string|null>(null);
+  const [editDraft,setEditDraft]=useState('');
+  const [zoomImage,setZoomImage]=useState<{src:string;title?:string;downloadUrl?:string}|null>(null);
+
   const sid=sessionId;
   const loaded=useRef(new Set<string>());
   const lastSelection=useRef('');
   const lastPocket=useRef('');
   const lastJob=useRef(''),bottom=useRef<HTMLDivElement>(null),pollState=useRef('running'),fetchedAt=useRef(0);
   const uploading=useRef(false),dragDepth=useRef(0);
-  const busy=sending||documentBusy||pocketBusy||chat?.status==='running';
+  const textareaRef=useRef<HTMLTextAreaElement>(null);
+  const imageInputRef=useRef<HTMLInputElement>(null);
+  const histPosRef=useRef(-1);
+  const draftRef=useRef('');
+
+  const busy=sending||documentBusy||imageBusy||pocketBusy||chat?.status==='running';
   const activePocket=pockets.find(p=>p.pocket_id===pocket);
 
+  const promptHistory=useMemo(()=>{
+    const combined:string[]=[...storedHistory];
+    for(const m of chat?.messages||[]){
+      if(m.role==='user'&&m.content&&m.content.trim()){
+        const val=m.content.trim();
+        if(combined[combined.length-1]!==val)combined.push(val);
+      }
+    }
+    return combined.slice(-80);
+  },[storedHistory,chat?.messages]);
+
+  function recordPrompt(promptText:string){
+    const clean=promptText.trim();
+    if(!clean)return;
+    setStoredHistory(prev=>{
+      const next=prev[prev.length-1]===clean?prev:[...prev,clean].slice(-60);
+      savePromptHistory(next);
+      return next;
+    });
+    histPosRef.current=-1;
+    draftRef.current='';
+  }
+
+  function resetCachedTurnState(){
+    loaded.current.clear();
+    lastJob.current='';
+    lastSelection.current='';
+    lastPocket.current='';
+    setResults({});
+    setEditingId(null);
+    setEditDraft('');
+  }
+
   useEffect(()=>{
-    setChat(null);setError('');setResults({});loaded.current.clear();lastJob.current='';lastSelection.current='';lastPocket.current='';
+    if(!zoomImage)return;
+    const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setZoomImage(null);};
+    window.addEventListener('keydown',onKey);
+    return()=>window.removeEventListener('keydown',onKey);
+  },[zoomImage]);
+
+  useEffect(()=>{
+    setChat(null);setError('');resetCachedTurnState();
     if(!sid)return;
     let stopped=false,fetching=false;
     pollState.current='running';
@@ -65,7 +129,6 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
         const s=await api<Chat>('/studio/chat/'+sid);
         if(stopped)return;
         setConnectionError('');setChat(s);pollState.current=s.status;fetchedAt.current=Date.now();
-        // Auto-sync any pocket prepared autonomously by the Agent into the workspace & 3D viewer.
         const agentPocket = s.active_pocket_id || s.events.filter(e=>e.name==='prepare_pocket'&&e.status==='done'&&(e.pocket_id||e.result?.pocket_id)).slice(-1)[0]?.result?.pocket_id || '';
         if(agentPocket && agentPocket !== lastPocket.current){
           lastPocket.current = agentPocket;
@@ -101,16 +164,86 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
 
   async function send(e?:React.FormEvent){
     e?.preventDefault();
-    if(!text.trim()||sending||documentBusy||pocketBusy)return;
+    const trimmed=text.trim();
+    if((!trimmed&&images.length===0)||sending||documentBusy||imageBusy||pocketBusy)return;
+    const messageBody=trimmed||t('请识别并分析这张图片中的分子、论文或靶点信息。');
     setSending(true);setError('');
     try{
       if(chat?.status==='running'){
-        const r=await api<Chat>('/studio/chat/'+sid+'/steer',{message:text});
+        if(!trimmed){setSending(false);return;}
+        const r=await api<Chat>('/studio/chat/'+sid+'/steer',{message:trimmed});
+        recordPrompt(trimmed);
         setChat(r);setText('');return;
       }
-      const r=await api<Chat>('/studio/chat',{session_id:sid||null,message:text,language:locale(),pocket_id:pocket||null,selected_smiles:selectedSmiles||null,document_ids:documents.map(d=>d.id)});
-      setChat(r);pollState.current='running';onSession(r.id);setText('');setDocuments([]);
+      const r=await api<Chat>('/studio/chat',{
+        session_id:sid||null,
+        message:messageBody,
+        language:locale(),
+        pocket_id:pocket||null,
+        selected_smiles:selectedSmiles||null,
+        document_ids:documents.map(d=>d.id),
+        image_ids:images.map(img=>img.id),
+      });
+      if(trimmed)recordPrompt(trimmed);
+      setChat(r);pollState.current='running';onSession(r.id);setText('');setDocuments([]);setImages([]);
     }catch(e){setError(String(e));}finally{setSending(false);}
+  }
+
+  async function handleUndo(){
+    if(!sid||busy||!chat?.can_undo)return;
+    setSending(true);setError('');
+    try{
+      const r=await api<Chat>('/studio/chat/'+sid+'/undo',{steps:1});
+      resetCachedTurnState();
+      setChat(r);pollState.current=r.status;
+    }catch(e){setError(String(e));}finally{setSending(false);}
+  }
+
+  async function handleRedo(){
+    if(!sid||busy||!chat?.can_redo)return;
+    setSending(true);setError('');
+    try{
+      const r=await api<Chat>('/studio/chat/'+sid+'/redo',{});
+      resetCachedTurnState();
+      setChat(r);pollState.current=r.status;
+    }catch(e){setError(String(e));}finally{setSending(false);}
+  }
+
+  async function submitEditResend(messageId:string){
+    const nextText=editDraft.trim();
+    if(!sid||!nextText||busy)return;
+    setSending(true);setError('');
+    try{
+      const r=await api<Chat>('/studio/chat/'+sid+'/rewind',{
+        message_id:messageId,
+        new_message:nextText,
+        language:locale(),
+      });
+      recordPrompt(nextText);
+      resetCachedTurnState();
+      setChat(r);pollState.current='running';
+    }catch(e){setError(String(e));}finally{setSending(false);}
+  }
+
+  async function handleRegenerate(messageId:string){
+    if(!sid||busy)return;
+    setSending(true);setError('');
+    try{
+      const r=await api<Chat>('/studio/chat/'+sid+'/rewind',{
+        message_id:messageId,
+        regenerate:true,
+        language:locale(),
+      });
+      resetCachedTurnState();
+      setChat(r);pollState.current='running';
+    }catch(e){setError(String(e));}finally{setSending(false);}
+  }
+
+  async function handleCopyMessage(id:string,content:string){
+    if(await copyTextToClipboard(content)){
+      setCopiedId(id);
+      setTimeout(()=>setCopiedId(cur=>cur===id?'':cur),1800);
+    }
   }
 
   async function continueWorkflow(){
@@ -131,26 +264,124 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
     }catch(e){setError(String(e));}finally{setSending(false);}
   }
 
-  function reset(){setDocuments([]);setLibrary(false);setAttachments(false);setDroppedPocket(undefined);setConnectionError('');onNew();setChat(null);setError('');lastJob.current='';}
+  function reset(){setDocuments([]);setImages([]);setLibrary(false);setAttachments(false);setDroppedPocket(undefined);setConnectionError('');resetCachedTurnState();onNew();setChat(null);setError('');}
+
+  async function uploadImages(imgFiles:File[]){
+    if(!imgFiles.length)return;
+    if(busy||uploading.current){setError(t('请等待当前操作完成后再添加附件'));return;}
+    if(images.length+imgFiles.length>4){setError(t('每轮最多附加 4 张图片'));return;}
+    if(imgFiles.some(f=>f.size>10*1024*1024)){setError(t('单张图片最大 10 MB'));return;}
+    uploading.current=true;setImageBusy(true);setError('');
+    try{
+      for(const file of imgFiles){
+        const uploaded=await uploadAttachment<ChatImage>('/studio/images',file);
+        setImages(current=>[...current,uploaded]);
+      }
+    }catch(e){setError(String(e));}finally{uploading.current=false;setImageBusy(false);}
+  }
 
   async function receiveFiles(files:File[]){
     if(!files.length)return;
     if(busy||uploading.current){setError(t('请等待当前操作完成后再添加附件'));return;}
-    const docs=files.filter(f=>DOCUMENT_EXTENSIONS.includes(fileExtension(f)));
-    const structures=files.filter(f=>STRUCTURE_EXTENSIONS.includes(fileExtension(f)));
-    if(docs.length+structures.length!==files.length){setError(t('支持 PDF、Word、文本，以及 PDB / CIF 结构文件'));return;}
+    const imgs=files.filter(f=>IMAGE_EXTENSIONS.includes(fileExtension(f))||f.type.startsWith('image/'));
+    const docs=files.filter(f=>!imgs.includes(f)&&DOCUMENT_EXTENSIONS.includes(fileExtension(f)));
+    const structures=files.filter(f=>!imgs.includes(f)&&STRUCTURE_EXTENSIONS.includes(fileExtension(f)));
+    if(imgs.length+docs.length+structures.length!==files.length){setError(t('支持图片（PNG/JPG/WebP）、PDF/Word/文本、分子文件（SDF/MOL/SMI）及 PDB/CIF 结构'));return;}
     if(structures.length>1){setError(t('每次只能附加一个蛋白结构'));return;}
     if(documents.length+docs.length>8){setError(t('每轮最多附加 8 份文档'));return;}
-    if(docs.some(f=>f.size>10*1024*1024)||structures.some(f=>f.size>20*1024*1024)){setError(t('文档最大 10 MB，蛋白结构最大 20 MB'));return;}
-    uploading.current=true;setDocumentBusy(true);setError('');
+    if(images.length+imgs.length>4){setError(t('每轮最多附加 4 张图片'));return;}
+    if(imgs.some(f=>f.size>10*1024*1024)||docs.some(f=>f.size>10*1024*1024)||structures.some(f=>f.size>20*1024*1024)){setError(t('图片与文档最大 10 MB，蛋白结构最大 20 MB'));return;}
+    uploading.current=true;
+    if(docs.length)setDocumentBusy(true);
+    if(imgs.length)setImageBusy(true);
+    setError('');
     try{
+      for(const file of imgs){
+        const img=await uploadAttachment<ChatImage>('/studio/images',file);
+        setImages(current=>[...current,img]);
+      }
       if(docs.length){setLibrary(true);setAttachments(false);}
       for(const file of docs){
         const doc=await uploadAttachment<ResearchDocument>('/studio/documents',file);
         setDocuments(current=>[...current,doc]);setRevision(v=>v+1);
       }
       if(structures.length){setPocket('');setLibrary(false);setAttachments(true);setDroppedPocket(structures[0]);}
-    }catch(e){setError(String(e));}finally{uploading.current=false;setDocumentBusy(false);}
+    }catch(e){setError(String(e));}finally{uploading.current=false;setDocumentBusy(false);setImageBusy(false);}
+  }
+
+  function handlePaste(e:React.ClipboardEvent<HTMLTextAreaElement>){
+    const items=Array.from(e.clipboardData?.items||[]);
+    const imgFiles:File[]=[];
+    for(const item of items){
+      if(item.kind==='file'&&item.type.startsWith('image/')){
+        const raw=item.getAsFile();
+        if(raw){
+          const ext=raw.type==='image/jpeg'?'jpg':raw.type==='image/webp'?'webp':'png';
+          const named=raw.name&&raw.name.includes('.')?raw:new File([raw],`clipboard-${Date.now()}.${ext}`,{type:raw.type||'image/png'});
+          imgFiles.push(named);
+        }
+      }
+    }
+    if(imgFiles.length){
+      e.preventDefault();
+      void uploadImages(imgFiles);
+    }
+  }
+
+  function handleComposerKeyDown(e:React.KeyboardEvent<HTMLTextAreaElement>){
+    if(e.nativeEvent.isComposing)return;
+    if(e.key==='Enter'&&!e.shiftKey){
+      e.preventDefault();
+      void send();
+      return;
+    }
+    const ta=e.currentTarget;
+    if(e.key==='ArrowUp'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+      if(ta.selectionStart===ta.selectionEnd&&!text.slice(0,ta.selectionStart).includes('\n')&&promptHistory.length>0){
+        e.preventDefault();
+        if(histPosRef.current===-1){
+          draftRef.current=text;
+          histPosRef.current=promptHistory.length-1;
+        }else if(histPosRef.current>0){
+          histPosRef.current-=1;
+        }
+        const nextVal=promptHistory[histPosRef.current]||'';
+        setText(nextVal);
+        requestAnimationFrame(()=>{
+          if(textareaRef.current){
+            textareaRef.current.selectionStart=nextVal.length;
+            textareaRef.current.selectionEnd=nextVal.length;
+          }
+        });
+      }
+      return;
+    }
+    if(e.key==='ArrowDown'&&!e.shiftKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&histPosRef.current!==-1){
+      if(ta.selectionStart===ta.selectionEnd&&!text.slice(ta.selectionEnd).includes('\n')){
+        e.preventDefault();
+        if(histPosRef.current<promptHistory.length-1){
+          histPosRef.current+=1;
+          const nextVal=promptHistory[histPosRef.current]||'';
+          setText(nextVal);
+          requestAnimationFrame(()=>{
+            if(textareaRef.current){
+              textareaRef.current.selectionStart=nextVal.length;
+              textareaRef.current.selectionEnd=nextVal.length;
+            }
+          });
+        }else{
+          histPosRef.current=-1;
+          const restored=draftRef.current;
+          setText(restored);
+          requestAnimationFrame(()=>{
+            if(textareaRef.current){
+              textareaRef.current.selectionStart=restored.length;
+              textareaRef.current.selectionEnd=restored.length;
+            }
+          });
+        }
+      }
+    }
   }
 
   function dropFiles(e:React.DragEvent){
@@ -159,25 +390,47 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
     void receiveFiles(Array.from(e.dataTransfer.files));
   }
 
-  const timeline=[...(chat?.messages||[]).map((m,i)=>({...m,type:'message' as const,id:'m'+i})),...(chat?.events||[]).map(e=>({...e,type:'event' as const}))].sort((a,b)=>a.time-b.time);
+  const timeline=[...(chat?.messages||[]).map((m,i)=>({...m,type:'message' as const,keyId:m.id||('m'+i)})),...(chat?.events||[]).map(e=>({...e,type:'event' as const,keyId:e.id}))].sort((a,b)=>a.time-b.time);
+  const lastAssistantKey=[...timeline].reverse().find(it=>it.type==='message'&&it.role==='assistant')?.keyId;
 
   return <section className="chat-panel" onDragEnter={e=>{if(Array.from(e.dataTransfer.types).includes('Files')){e.preventDefault();dragDepth.current++;setDragging(true);}}} onDragLeave={e=>{if(Array.from(e.dataTransfer.types).includes('Files')){dragDepth.current=Math.max(0,dragDepth.current-1);if(!dragDepth.current)setDragging(false);}}} onDragOver={e=>{if(Array.from(e.dataTransfer.types).includes('Files')){e.preventDefault();e.dataTransfer.dropEffect=busy?'none':'copy';}}} onDropCapture={()=>{dragDepth.current=0;setDragging(false);}} onDrop={dropFiles}>
-    {dragging&&<div className="chat-drop-overlay"><Upload size={28}/><b>{t(busy?'请等待当前操作完成后再添加附件':'松开以添加附件')}</b><small>{t('文档或 PDB / CIF 蛋白结构')}</small></div>}
+    {dragging&&<div className="chat-drop-overlay"><Upload size={28}/><b>{t(busy?'请等待当前操作完成后再添加附件':'松开以添加附件')}</b><small>{t('图片 / 文档 / SDF 分子文件 / PDB·CIF 蛋白结构')}</small></div>}
+
+    {zoomImage&&(
+      <div className="image-lightbox" role="dialog" aria-modal="true" onClick={()=>setZoomImage(null)}>
+        <div className="image-lightbox-inner" onClick={e=>e.stopPropagation()}>
+          <div className="image-lightbox-head">
+            <b>{zoomImage.title||t('图像预览')}</b>
+            <div className="image-lightbox-actions">
+              {zoomImage.downloadUrl&&<a className="inline-3d-btn" href={zoomImage.downloadUrl} download><Download size={13}/>{t('下载原图')}</a>}
+              <button type="button" className="icon-button" aria-label={t('关闭')} onClick={()=>setZoomImage(null)}><X size={18}/></button>
+            </div>
+          </div>
+          <div className="image-lightbox-stage">
+            <img src={zoomImage.src} alt={zoomImage.title||t('图像预览')}/>
+          </div>
+        </div>
+      </div>
+    )}
 
     <div className="chat-header">
       <div className="assistant-symbol"><Sparkles size={16}/></div>
       <div><b>{t("分子设计助手")}</b></div>
-      <button className="icon-button" disabled={busy} title={t("新建对话")} onClick={reset}><Plus size={19}/></button>
+      <div className="chat-header-actions">
+        {chat?.can_undo&&<button type="button" className="icon-button" disabled={busy} title={t("撤销上一轮（回退会话状态）")} aria-label={t("撤销上一轮")} onClick={handleUndo}><Undo2 size={16}/></button>}
+        {chat?.can_redo&&<button type="button" className="icon-button" disabled={busy} title={t("恢复已撤销轮次")} aria-label={t("恢复撤销")} onClick={handleRedo}><Redo2 size={16}/></button>}
+        <button type="button" className="icon-button" disabled={busy} title={t("新建对话")} aria-label={t("新建对话")} onClick={reset}><Plus size={19}/></button>
+      </div>
     </div>
 
     <div className="chat-scroll">
       {chat?.workflow&&<AgentPlan chat={chat} onSelection={()=>chat.workflow?.selection_id&&onSelection(chat.id,chat.workflow.selection_id)}/>}
       {chat&&<CagenesisTelemetry chat={chat} onPickSmiles={setSelectedSmiles}/>}
-      {!chat&&(library||attachments||documents.length>0)&&<p className="chat-attachment-intro">{t("添加附件后，描述你想分析的问题。")}</p>}
-      {!chat&&!library&&!attachments&&!documents.length&&(
+      {!chat&&(library||attachments||documents.length>0||images.length>0)&&<p className="chat-attachment-intro">{t("添加附件后，描述你想分析的问题。")}</p>}
+      {!chat&&!library&&!attachments&&!documents.length&&!images.length&&(
         <div className="chat-welcome">
           <h3>{t("你想设计什么样的分子？")}</h3>
-          <p>{t("直接描述目标，或从下方示例开始。")}</p>
+          <p>{t("直接描述目标，或从下方示例开始。支持粘贴 2D 分子/论文/靶点截图，或拖拽 SDF/PDF/PDB 文件。")}</p>
           <div className="prompt-list">
             {PROMPTS().map(p=>(
               <button type="button" key={p.title} onClick={()=>setText(p.prompt)}>
@@ -189,13 +442,68 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
         </div>
       )}
 
-      {timeline.map(item=>item.type==='message'?
-        <div key={item.id} className={`chat-message ${item.role}`}>
-          <Markdown remarkPlugins={MD_PLUGINS} components={MD_COMPONENTS}>{item.content}</Markdown>
-          {item.documents?.map(doc=><a className="message-document" key={doc.id} href={`/api/studio/documents/${doc.id}/download`} target="_blank" rel="noopener noreferrer"><FileText size={13}/>{doc.name}</a>)}
-        </div>
-        :
-        <div key={item.id} className="tool-event">
+      {timeline.map(item=>{
+        if(item.type==='message'){
+          const isEditing=editingId===item.keyId;
+          const canEdit=item.role==='user'&&!busy&&Boolean(item.rewindable)&&!item.steering&&Boolean(item.id)&&!item.id!.startsWith('legacy-');
+          const canRegen=item.role==='assistant'&&!busy&&Boolean(item.rewindable)&&Boolean(item.id)&&!item.id!.startsWith('legacy-');
+          const showAlways=item.keyId===lastAssistantKey;
+          return <div key={item.keyId} className={`chat-message-wrap ${item.role}`}>
+            <div className={`chat-message ${item.role}`}>
+              {isEditing?(
+                <div className="msg-edit-box">
+                  <textarea
+                    value={editDraft}
+                    onChange={e=>setEditDraft(e.target.value)}
+                    rows={3}
+                    autoFocus
+                    onKeyDown={e=>{
+                      if(e.key==='Escape'){setEditingId(null);setEditDraft('');}
+                      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void submitEditResend(item.id!);}
+                    }}
+                  />
+                  <div className="msg-edit-actions">
+                    <button type="button" className="msg-edit-cancel" onClick={()=>{setEditingId(null);setEditDraft('');}}>{t('取消')}</button>
+                    <button type="button" className="msg-edit-save" disabled={!editDraft.trim()||busy} onClick={()=>submitEditResend(item.id!)}>{t('保存并重发')}</button>
+                  </div>
+                </div>
+              ):(
+                <>
+                  {item.images&&item.images.length>0&&(
+                    <div className="message-images">
+                      {item.images.map(img=>(
+                        <button type="button" key={img.id} className="message-image-thumb" onClick={()=>setZoomImage({src:img.url,title:img.name,downloadUrl:img.url})} title={img.name}>
+                          <img src={img.url} alt={img.name}/>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <MarkdownContent content={item.content} onZoomImage={setZoomImage}/>
+                  {item.documents?.map(doc=><a className="message-document" key={doc.id} href={`/api/studio/documents/${doc.id}/download`} target="_blank" rel="noopener noreferrer"><FileText size={13}/>{doc.name}</a>)}
+                </>
+              )}
+            </div>
+            {!isEditing&&(
+              <div className={`message-actions ${item.role}${showAlways?' always':''}`}>
+                <button type="button" className="msg-action-btn" onClick={()=>handleCopyMessage(item.keyId,item.content)} title={t('复制文本')}>
+                  {copiedId===item.keyId?<Check size={12}/>:<Copy size={12}/>}
+                  <span>{copiedId===item.keyId?t('已复制'):t('复制')}</span>
+                </button>
+                {canEdit&&(
+                  <button type="button" className="msg-action-btn" onClick={()=>{setEditingId(item.keyId);setEditDraft(item.content);}} title={t('编辑此问题并从此轮继续')}>
+                    <Pencil size={12}/><span>{t('编辑重发')}</span>
+                  </button>
+                )}
+                {canRegen&&(
+                  <button type="button" className="msg-action-btn" onClick={()=>handleRegenerate(item.id!)} title={t('重新生成本轮回答')}>
+                    <RotateCcw size={12}/><span>{t('重做')}</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>;
+        }
+        return <div key={item.keyId} className="tool-event">
           <div className="tool-event-heading">
             {isRunning(item.status)?<Loader2 size={14} className="spin"/>:item.status==='done'?<Check size={14}/>:<X size={14}/>}
             <b>{t(TOOL_NAMES[item.name||'']||tasks.find(tk=>tk.id===item.request?.task)?.title||(item.request?.task?EXTRA_TASK_TITLES[item.request.task]:'')||'准备模型调用')}</b>
@@ -203,7 +511,7 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
           </div>
           {item.selection_id&&<button className="text-button" onClick={()=>onSelection(sid,item.selection_id!)}>{t("查看已验证候选")}<ArrowUpRight size={14}/></button>}
           {item.request&&<ToolBrief request={item.request}/>}
-          {item.name&&item.name!=='run_cagenmol'&&<ResearchToolResult event={item} pockets={pockets} onInspectBinding={onInspectBinding} onPin={onPin}/>}
+          {item.name&&item.name!=='run_cagenmol'&&<ResearchToolResult event={item} pockets={pockets} onInspectBinding={onInspectBinding} onPin={onPin} onZoomImage={setZoomImage}/>}
           {item.job_deleted&&<p className="small muted">{t("此任务结果已删除")}</p>}
           {item.error&&<div className="error small">{item.error}</div>}
           {item.job_id&&!item.job_deleted&&results[item.job_id]&&(
@@ -217,10 +525,10 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
             </div>
           )}
           {item.job_id&&!item.job_deleted&&<button className="text-button" onClick={()=>api<Job>('/studio/jobs/'+item.job_id).then(onJob).catch(e=>setError(String(e)))}>{t("查看任务与分子结果")}<ArrowUpRight size={14}/></button>}
-        </div>
-      )}
+        </div>;
+      })}
 
-      {chat?.streaming_text&&<div className="chat-message assistant"><Markdown remarkPlugins={MD_PLUGINS} components={MD_COMPONENTS}>{chat.streaming_text}</Markdown></div>}
+      {chat?.streaming_text&&<div className="chat-message-wrap assistant"><div className="chat-message assistant"><MarkdownContent content={chat.streaming_text} onZoomImage={setZoomImage}/></div></div>}
       {busy&&<div className="thinking"><span/><span/><span/> {t("正在规划或执行工具")}</div>}
       {(error||connectionError||chat?.error)&&<div className="error" role="alert">{error||connectionError||chat?.error}</div>}
       {!busy&&chat&&['partial','paused'].includes(chat.workflow?.status||'')&&<button className="text-button" onClick={continueWorkflow}>{t('继续推进未完成计划')}<ArrowUpRight size={14}/></button>}
@@ -250,16 +558,48 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
         </div>
       )}
       {selectedSmiles&&<div className="attached-molecule"><img src={svgUrl(selectedSmiles)} alt={t("已选择分子")}/><span>{t("已附加分子")}<br/><code>{selectedSmiles}</code></span><button className="icon-button" aria-label={t("移除附加分子")} onClick={()=>setSelectedSmiles('')}><X size={14}/></button></div>}
+      {images.length>0&&(
+        <div className="attached-images">
+          {images.map(img=>(
+            <div key={img.id} className="attached-image-chip">
+              <img src={img.url} alt={img.name} onClick={()=>setZoomImage({src:img.url,title:img.name,downloadUrl:img.url})}/>
+              <button type="button" disabled={busy} aria-label={t("移除图片")} onClick={()=>setImages(cur=>cur.filter(x=>x.id!==img.id))}><X size={11}/></button>
+            </div>
+          ))}
+        </div>
+      )}
       {documents.length>0&&<div className="attached-documents">{documents.map(doc=><span key={doc.id}><FileText size={13}/>{doc.name}<button type="button" disabled={busy} aria-label={t("移除附件")} onClick={()=>setDocuments(documents.filter(d=>d.id!==doc.id))}><X size={12}/></button></span>)}</div>}
       {library&&<div className="attachment-shelf"><DocumentAttachments selected={documents} onChange={setDocuments} onUpload={receiveFiles} uploading={documentBusy} revision={revision} disabled={busy}/></div>}
       {attachments&&<div className="attachment-shelf"><PocketInput pockets={pockets} value={pocket} onChange={setPocket} onRefresh={onRefresh} droppedFile={droppedPocket} onDropConsumed={()=>setDroppedPocket(undefined)} onBusy={setPocketBusy} disabled={sending||documentBusy||chat?.status==='running'}/></div>}
+      <input
+        ref={imageInputRef}
+        type="file"
+        accept={IMAGE_ACCEPT}
+        multiple
+        hidden
+        onChange={e=>{
+          const files=Array.from(e.target.files||[]);
+          e.target.value='';
+          if(files.length)void uploadImages(files);
+        }}
+      />
       <form onSubmit={send}>
-        <textarea aria-label={t("向分子设计助手发送消息")} value={text} onChange={e=>setText(e.target.value)} placeholder={chat?.status==='running'?t("正在运行中：可直接输入追加问题（实时插入），或点击「打断」立即停止…"):t("描述你的目标性质、ADMET 约束、核心保护或口袋优化要求…")} rows={3} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}/>
+        <textarea
+          ref={textareaRef}
+          aria-label={t("向分子设计助手发送消息")}
+          value={text}
+          onChange={e=>{setText(e.target.value);histPosRef.current=-1;}}
+          onPaste={handlePaste}
+          placeholder={chat?.status==='running'?t("正在运行中：可直接输入追加问题（实时插入），或点击「打断」立即停止…"):t("描述设计目标、粘贴 2D 分子/论文/靶点截图，或按 ↑ 调用上一条指令…")}
+          rows={3}
+          onKeyDown={handleComposerKeyDown}
+        />
         <div className="compose-actions">
-          <button type="button" title={t("附加蛋白口袋")} className={attachments?'text-button attached':'text-button'} disabled={busy} onClick={()=>{setAttachments(!attachments);setLibrary(false);}}><Paperclip size={15}/>{pocket?t("已附加口袋"):t("附加口袋")}</button>
-          <button type="button" className={library?'text-button attached':'text-button'} aria-pressed={library} disabled={busy} onClick={()=>{setLibrary(!library);setAttachments(false);}}><FileText size={15}/>{t("文档")}</button>
+          <button type="button" title={t("附加蛋白口袋")} className={attachments?'text-button attached':'text-button'} disabled={busy} onClick={()=>{setAttachments(!attachments);setLibrary(false);}}><Paperclip size={15}/>{pocket?t("已附加口袋"):t("口袋")}</button>
+          <button type="button" title={t("上传或粘贴图片（分子/论文/靶点截图）")} className={images.length?'text-button attached':'text-button'} disabled={busy} onClick={()=>imageInputRef.current?.click()}><ImageIcon size={15}/>{images.length?`${t("图片")} (${images.length})`:t("图片")}</button>
+          <button type="button" title={t("上传文档或分子文件 (PDF/CSV/SDF/MOL/SMI)")} className={library?'text-button attached':'text-button'} aria-pressed={library} disabled={busy} onClick={()=>{setLibrary(!library);setAttachments(false);}}><FileText size={15}/>{t("文件")}</button>
           {chat?.status==='running'&&text.trim()&&<button className="compose-pill steer" type="submit" aria-label={t("追加问题")} disabled={sending}><ArrowUp size={14}/>{t("追加")}</button>}
-          {chat?.status==='running'?<button type="button" className="compose-pill stop" aria-label={t("打断当前任务")} onClick={()=>sid&&api('/studio/chat/'+sid+'/cancel',{}).then(()=>api<Chat>('/studio/chat/'+sid).then(setChat)).catch(e=>setError(String(e)))}><Square size={12}/>{t("打断")}</button>:<button className="send-button" aria-label={t("发送消息")} disabled={!text.trim()||!enabled||busy}><ArrowUp size={18}/></button>}
+          {chat?.status==='running'?<button type="button" className="compose-pill stop" aria-label={t("打断当前任务")} onClick={()=>sid&&api('/studio/chat/'+sid+'/cancel',{}).then(()=>api<Chat>('/studio/chat/'+sid).then(setChat)).catch(e=>setError(String(e)))}><Square size={12}/>{t("打断")}</button>:<button className="send-button" aria-label={t("发送消息")} disabled={(!text.trim()&&images.length===0)||!enabled||busy}><ArrowUp size={18}/></button>}
         </div>
       </form>
       {!enabled && onOpenApiSettings && (
@@ -268,7 +608,7 @@ export default function ChatPanel({sessionId,onSession,onNew,pockets,pocket,setP
           <button type="button" className="inline-3d-btn" onClick={onOpenApiSettings}><KeyRound size={12}/>{t('配置 API')}</button>
         </div>
       )}
-      <p className="compose-note">{chat?.status==='running'?t("Enter 实时追加问题，或点击「打断」立即停止当前轮次"):enabled?t("Enter 发送 · Shift + Enter 换行"):t("点击上方「配置 API」填写您的 API Key 与 Base URL")}</p>
+      <p className="compose-note">{chat?.status==='running'?t("Enter 实时追加问题，或点击「打断」立即停止当前轮次"):enabled?t("Enter 发送 · ↑/↓ 历史指令 · Ctrl+V 粘贴截图"):onOpenApiSettings?t("点击上方「配置 API」填写您的 API Key 与 Base URL"):t("LLM 未配置")}</p>
     </div>
   </section>;
 }

@@ -35,7 +35,7 @@ def owns(owner_id):
 
 def claim(kind, ident, owner_id=None):
     dest = ROOT / kind
-    dest.mkdir(exist_ok=True)
+    dest.mkdir(parents=True, exist_ok=True)
     (dest / ident).write_text(owner_id or owner())
 
 def allowed(kind, ident):

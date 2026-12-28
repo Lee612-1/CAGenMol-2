@@ -1,9 +1,11 @@
 import {authHeaders} from '../authClient';
 import {t} from '../i18n';
 
-export const DOCUMENT_EXTENSIONS=['pdf','doc','docx','txt','md','markdown','csv','tsv','json'];
+export const DOCUMENT_EXTENSIONS=['pdf','doc','docx','txt','md','markdown','csv','tsv','json','sdf','mol','smi'];
+export const IMAGE_EXTENSIONS=['png','jpg','jpeg','webp'];
 export const STRUCTURE_EXTENSIONS=['pdb','cif','mmcif'];
 export const DOCUMENT_ACCEPT=DOCUMENT_EXTENSIONS.map(e=>'.'+e).join(',');
+export const IMAGE_ACCEPT='image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp';
 export const fileExtension=(file:File)=>file.name.toLowerCase().split('.').pop()||'';
 
 export async function uploadAttachment<T>(route:string,file:File):Promise<T>{

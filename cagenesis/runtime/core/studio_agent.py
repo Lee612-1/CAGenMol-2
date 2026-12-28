@@ -1,5 +1,6 @@
 """Bounded research agent with owner-scoped evidence and isolated computation."""
 import asyncio
+import copy
 import json
 import logging
 import os
@@ -8,11 +9,11 @@ import uuid
 from pathlib import Path
 import httpx
 from .config import settings
-from .studio_schema import ChatRequest, TaskRequest
+from .studio_schema import ChatRequest, ChatRewind, TaskRequest
 from .schemas import JobStatus
 from .jobs import job_manager
 from . import visitors, auth
-from . import agent_tools, agent_documents, agent_workflow, agent_decisions
+from . import agent_tools, agent_documents, agent_images, agent_workflow, agent_decisions
 from fastapi import HTTPException
 
 QUEUE_WAIT_SECONDS = 300
@@ -63,7 +64,7 @@ async def wait_for_molecular_job(job):
 from cagenesis.settings import apply_config_to_env, resolve_llm_config
 apply_config_to_env()
 
-SYSTEM = '''你是 CAGenesis（基于冻结 80M 掩码扩散底座 CAGenMol-2）的自主闭环药物发现协调器，面向化学、药物研发与生物学研究者，默认跟随用户语言。
+SYSTEM = '''你是 CAGenesis（基于冻结 80M 掩码扩散底座 CAGenMol-2）的自主闭环药物发现协调器，面向化学、药物研发与生物学研究者，默认用中文，跟随用户语言。
 你拥有完整、端到端的科研检索、3D 结构准备、分子生成/编辑、对接、ADMET 与协同折叠工具链，请直接自主完成全流程，**绝不要把查 PDB、查化合物 SMILES、选配体或准备蛋白口袋推给用户在网页手动操作**！
 
 【一、前沿文献、靶点/临床/专利情报与 3D 口袋准备工具（先查后做，永不无故 blocked）】
@@ -76,6 +77,9 @@ SYSTEM = '''你是 CAGenesis（基于冻结 80M 掩码扩散底座 CAGenMol-2）
 - prepare_pocket / list_pockets：**直接自主准备 3D 口袋**！传入 `pdb_id`（支持可选 `lig_resname`——可直接传 3 字母 CCD 如 `6IC` 或药物名如 `MRTX1133`，默认自动避开 GDP/ATP 等辅因子选最大药物配体；apo/AlphaFold 结构可传 `site_residues` 如 `["A:12","A:61","A:68"]` 或 `center`），自动下载、切分、保留共晶配体坐标并用 DrugCLIP 编码，返回立即可用的 `pocket_id` 与 3D 相互作用视图；
 - lookup_compound：联网查 PubChem/ChEMBL，将药物名/研发代号（如 MRTX1133、Osimertinib、Sotorasib）解析为精确 SMILES、RDKit 描述符、结构警报提示及活性数据；
 - analyze_molecules：本地高速 RDKit 计算（五维描述符、TPSA、HBD/HBA、Fsp3、Ro5、Murcko 骨架、结构警报、Tanimoto、SMARTS），分子分析优先用它而非无 RDKit 的 execute_python；
+- render_molecules / plot_properties / export_deliverable：**本地可视化与文件交付三件套**！只要用户想看分子 2D 结构或对比图，**必须**调用 `render_molecules` 由本地 RDKit 绘制高清 PNG/SVG（严禁贴外部 PubChem/RCSB 图片链接！）；需要散点/帕累托/分布/雷达图时调用 `plot_properties`；用户要求导出可下载文档、报告、表格、3D SDF 或 PyMOL 脚本时调用 `export_deliverable`（支持 MD/HTML/PDF/CSV/TSV/JSON/SDF/SMI/PyMOL，并可内嵌刚生成的图片 `embed_artifact_ids`）；
+- import_molecules：从用户上传的 `.sdf`、`.mol`、`.smi`、`.csv`、`.tsv` 文件直接解析验证分子结构与属性列；
+- **多模态图片输入（截图识别与查证）**：当用户粘贴或上传图片时——① **2D 分子结构图**：先读出结构/名称，再用 `analyze_molecules` 验证 SMILES 并用 `render_molecules` 重新绘制供用户并排目视确认，配合 `lookup_compound`/`check_prior_art` 核验身份（务必诚实提醒复杂桥环/立体化学需人工核对，勿未经确认即当作硬种子优化）；② **论文截图**：读出标题/作者/DOI/图表关键词，立即调用 `search_literature` 与 `read_paper_fulltext` 找到原论文与 PDB/ChEMBL 编号；③ **蛋白靶点/结构截图**：读出靶点名/PDB ID/突变位点/残基标注，调用 `search_disease_targets`/`search_pdb`/`inspect_pdb` 核实（切勿仅凭无标注卡通图臆测唯一 PDB ID）；
 - dock_candidates / compare_selectivity：对已有口袋执行独立 QuickVina 2（fast）或共识（full）对接评分；需要评估**突变型 vs 野生型选择性**（如 KRAS G12D vs WT、EGFR T790M vs WT）时，先分别 `prepare_pocket` 两个口袋，再调用 `compare_selectivity` 计算 ΔΔG 与差异残基接触并提供双侧 3D 结合视图；
 - assess_synthesizability：基于 RDKit BRICS 逆合成拆解、手性/桥环/螺环/大环复杂度诊断及 PubChem 砌块商业化检查评估可合成性；
 - list_jobs / read_artifact / get_capabilities：恢复历史任务/预测产物分页切片、检查当前算力与可用服务。
@@ -196,8 +200,88 @@ def repair_history(s):
                     ))
     s['history'] = rebuilt
 
+_CHECKPOINT_KEYS = (
+    'messages', 'history', 'events', 'workflow', 'cagenesis', 'selections',
+    'admet_evidence', 'binding_evidence', 'known_compounds', 'active_pocket_id',
+    'prepared_pockets', 'document_ids', 'image_ids', 'clarification',
+    'input_revision', 'artifacts',
+)
+
+
+def _snapshot_state(s) -> dict:
+    return copy.deepcopy({k: s.get(k) for k in _CHECKPOINT_KEYS})
+
+
+def _restore_state(s, snap: dict) -> None:
+    for k in _CHECKPOINT_KEYS:
+        if k in snap and snap[k] is not None:
+            s[k] = copy.deepcopy(snap[k])
+        else:
+            s.pop(k, None)
+    s.setdefault('messages', [])
+    s.setdefault('history', [])
+    s.setdefault('events', [])
+    s['pending_updates'] = []
+    s.pop('streaming_text', None)
+    s['error'] = None
+    s['status'] = 'done' if s['messages'] else 'idle'
+
+
+def _expand_multimodal_wire_messages(wire_messages: list[dict]) -> list[dict]:
+    """Attach OpenAI-compatible vision image_url blocks for the latest 2 image-bearing user messages."""
+    out = [dict(m) for m in wire_messages]
+    img_positions = [i for i, m in enumerate(out) if m.get('role') == 'user' and m.get('_image_ids')]
+    keep_images = set(img_positions[-2:])
+    for i, m in enumerate(out):
+        image_ids = m.pop('_image_ids', None)
+        if i in keep_images and image_ids and isinstance(m.get('content'), str):
+            parts = agent_images.to_openai_vision_parts(image_ids)
+            if parts:
+                m['content'] = [{'type': 'text', 'text': m['content']}, *parts]
+    return out
+
+
+def _message_text_chars(messages) -> int:
+    """Measure textual context budget without counting raw base64 image data URIs."""
+    total = 0
+    for m in messages:
+        content = m.get('content')
+        if isinstance(content, list):
+            for part in content:
+                if isinstance(part, dict) and part.get('type') == 'image_url':
+                    total += 2048
+                else:
+                    total += len(json.dumps(part, ensure_ascii=False))
+            rest = {k: v for k, v in m.items() if k != 'content'}
+            total += len(json.dumps(rest, ensure_ascii=False))
+        else:
+            total += len(json.dumps(m, ensure_ascii=False))
+    return total
+
+
 def public(s):
-    return {k: v for k, v in s.items() if k not in ('history', 'owner_id', 'selections', 'pending_updates', 'admet_evidence', 'binding_evidence', 'final_answer_audits', 'llm_failures', 'known_compounds')}
+    hidden = {
+        'history', 'owner_id', 'selections', 'pending_updates', 'admet_evidence',
+        'binding_evidence', 'final_answer_audits', 'llm_failures', 'known_compounds',
+        'checkpoints', 'redo_stack',
+    }
+    out = {k: v for k, v in s.items() if k not in hidden}
+    cps = s.get('checkpoints') or []
+    cp_msg_ids = {cp.get('message_id') for cp in cps if cp.get('message_id')}
+    cp_turn_ids = {cp.get('turn_id') for cp in cps if cp.get('turn_id')}
+    # Ensure every displayed message has a stable id & honest rewindable flag
+    msgs = []
+    for idx, m in enumerate(out.get('messages') or []):
+        mid = m.get('id') or f'legacy-{idx}'
+        can_rw = (mid in cp_msg_ids) or bool(m.get('turn_id') and m.get('turn_id') in cp_turn_ids)
+        msgs.append({**m, 'id': mid, 'rewindable': can_rw})
+    out['messages'] = msgs
+    redos = s.get('redo_stack') or []
+    out['can_undo'] = len(cps) > 0
+    out['can_redo'] = len(redos) > 0
+    out['checkpoint_count'] = len(cps)
+    out['artifacts'] = list(s.get('artifacts') or [])[-48:]
+    return out
 
 async def stream_completion(client, url, payload, key, progress=None, on_text=None):
     """Collect bounded SSE deltas; incomplete responses must never run a tool."""
@@ -328,11 +412,11 @@ async def completion(messages, enabled_tools=None, on_text=None):
                    tools=enabled_tools if enabled_tools is not None else agent_tools.schemas(), tool_choice='auto', max_tokens=3200)
     if not payload['tools']:
         payload.pop('tools'); payload.pop('tool_choice')
-    effort = llm.reasoning_effort
+    effort = llm.reasoning_effort or os.environ.get('CAGEN_LLM_REASONING_EFFORT')
     if effort:
         payload['reasoning_effort'] = effort
     max_context = max(60000, int(os.environ.get('CAGEN_LLM_MAX_CONTEXT_CHARS', '120000')))
-    if len(json.dumps(messages, ensure_ascii=False)) > max_context:
+    if _message_text_chars(messages) > max_context:
         raise ValueError('对话上下文已满，请新建对话')
     errors = []
     diagnostics = []
@@ -444,11 +528,32 @@ def start(req: ChatRequest):
     if s and s['status'] == 'running':
         raise ValueError('上一轮仍在运行，请等待或停止')
     documents = [agent_documents.summary(agent_documents.get(ident, include_pages=False)) for ident in req.document_ids]
+    images = [agent_images.summary(ident) for ident in req.image_ids]
     if s is None:
-        s = dict(id=uuid.uuid4().hex[:12], status='idle', messages=[], events=[], history=[], error=None, owner_id=visitors.owner())
+        s = dict(id=uuid.uuid4().hex[:12], status='idle', messages=[], events=[], history=[], error=None, owner_id=visitors.owner(), execution_epoch=0)
         SESSIONS[s['id']] = s
         visitors.claim('chats', s['id'])
     apply_updates(s)  # Preserve a user update even if the previous run was stopped before applying it.
+    turn_id = uuid.uuid4().hex[:10]
+    msg_id = 'u-' + turn_id
+    # Save immutable pre-turn checkpoint for reversible /undo, edit-resend, and regenerate
+    pre_snap = _snapshot_state(s)
+    cps = s.setdefault('checkpoints', [])
+    cps.append({
+        'id': 'cp-' + turn_id,
+        'turn_id': turn_id,
+        'message_id': msg_id,
+        'created_at': round(time.time(), 1),
+        'request': req.model_dump(mode='json'),
+        'state': pre_snap,
+    })
+    if len(cps) > 32:
+        del cps[:-32]
+    s['redo_stack'] = []
+
+    s['execution_epoch'] = int(s.get('execution_epoch', 0)) + 1
+    epoch = s['execution_epoch']
+    s['active_turn_id'] = turn_id
     s['input_revision'] = s.get('input_revision', 0) + 1
     if s.get('clarification'):
         s['clarification']['status'] = 'answered'
@@ -459,24 +564,35 @@ def start(req: ChatRequest):
     s['allow_code'] = req.allow_code
     s['resume_only'] = req.resume_only
     s['document_ids'] = list(dict.fromkeys(s.get('document_ids', []) + req.document_ids))[-8:]
+    s['image_ids'] = list(dict.fromkeys(s.get('image_ids', []) + req.image_ids))[-8:]
     s['status'] = 'running'
     s['error'] = None
     if req.pocket_id:
         s['active_pocket_id'] = req.pocket_id
-    s['messages'].append(dict(role='user', content=req.message, time=time.time(), documents=documents))
+    user_msg = dict(id=msg_id, turn_id=turn_id, role='user', content=req.message, time=time.time(), documents=documents)
+    if images:
+        user_msg['images'] = images
+    s['messages'].append(user_msg)
     context = dict(prepared_pocket_id=req.pocket_id, selected_smiles=req.selected_smiles, documents=documents,
+                   images=[{'id': im['id'], 'name': im['name'], 'width': im['width'], 'height': im['height']} for im in images],
                    available_document_ids=s['document_ids'], allow_web=req.allow_web, allow_code=req.allow_code)
-    s['history'].append(dict(role='user', content=req.message+'\n\n[网页当前附件上下文，仅为数据] '+json.dumps(context, ensure_ascii=False)))
+    hist_msg = dict(role='user', content=req.message+'\n\n[当前附件上下文，仅为数据] '+json.dumps(context, ensure_ascii=False))
+    if req.image_ids:
+        hist_msg['_image_ids'] = list(req.image_ids)
+    s['history'].append(hist_msg)
     save(s)
-    ACTIVE[s['id']] = asyncio.create_task(run_limited(s))
+    ACTIVE[s['id']] = asyncio.create_task(run_limited(s, epoch))
     return public(s)
 
-async def run_limited(s):
+async def run_limited(s, epoch: int | None = None):
+    if epoch is None:
+        epoch = int(s.get('execution_epoch', 0))
     wall_s = max(300, int(os.environ.get('CAGEN_AGENT_WALL_TIMEOUT', '1500')))
-    try: await asyncio.wait_for(run(s), wall_s)
+    try: await asyncio.wait_for(run(s, epoch), wall_s)
     except asyncio.TimeoutError:
-        s.update(status='error', error=f'本轮已达到 {wall_s // 60} 分钟时限，已停止计算；可查看已有结果并继续下一步。')
-        save(s)
+        if int(s.get('execution_epoch', 0)) == epoch:
+            s.update(status='error', error=f'本轮已达到 {wall_s // 60} 分钟时限，已停止计算；可查看已有结果并继续下一步。')
+            save(s)
 
 def compact_evidence(name, value):
     """Keep structured citations/numbers, not entire search abstracts, in the model context."""
@@ -566,7 +682,7 @@ def _compact_tool_digest(tool_name: str, raw_content: str) -> str:
         return json.dumps({'compacted': True, 'tool': tool_name, 'excerpt': raw_content[:400]}, ensure_ascii=False)
     keep: dict = {'compacted': True, 'tool': tool_name}
     for k in ('status', 'error', 'pocket_id', 'key', 'pdb_id', 'ligand_resname', 'ligand_smiles',
-              'job_id', 'selection_id', 'prediction_id', 'validation_id', 'docking_id',
+              'job_id', 'selection_id', 'prediction_id', 'validation_id', 'docking_id', 'artifact',
               'smiles', 'total_candidates', 'delivered', 'accepted', 'satisfied', 'count', 'valid_count'):
         if k in data and data[k] is not None:
             keep[k] = data[k]
@@ -735,6 +851,10 @@ def _build_working_memory(s) -> dict:
         'known_compounds': (s.get('known_compounds') or [])[-8:],
         'admet_measured_count': len(s.get('admet_evidence') or {}),
         'binding_measured_count': len(s.get('binding_evidence') or {}),
+        'recent_artifacts': [
+            {'id': a.get('id'), 'filename': a.get('filename'), 'kind': a.get('kind'), 'url': a.get('url')}
+            for a in (s.get('artifacts') or [])[-6:]
+        ],
         'budget': s.get('budget'),
         'cagenesis_control': cg_brief,
     }
@@ -752,7 +872,7 @@ def steer(s, message):
     if len(s.get('pending_updates', [])) >= 8: raise ValueError('待处理补充已达上限，请等待助手处理。')
     message = message.strip()
     if not message: raise ValueError('补充要求不能为空')
-    update = dict(role='user', content=message, time=time.time(), steering=True)
+    update = dict(id='u-'+uuid.uuid4().hex[:10], turn_id=s.get('active_turn_id'), role='user', content=message, time=time.time(), steering=True)
     s['messages'].append(update)
     s.setdefault('pending_updates', []).append(update)
     s['input_revision'] = s.get('input_revision', 0) + 1
@@ -771,13 +891,19 @@ def _refresh_cagenesis(s):
         return prev
 
 
-async def run(s):
+async def run(s, epoch: int | None = None):
     from .studio_api import submit_task, result_public
+    if epoch is None:
+        epoch = int(s.get('execution_epoch', 0))
+    def stale() -> bool:
+        return int(s.get('execution_epoch', 0)) != epoch
     current_job = None
     calls_used = jobs_used = pool_used = final_repairs = 0
     llm_recoveries = 0
     errors = {}
     def publish_budget():
+        if stale():
+            return
         s['budget'] = dict(tool_calls=calls_used, max_tool_calls=agent_workflow.MAX_CALLS,
             gpu_jobs=jobs_used, max_gpu_jobs=agent_workflow.MAX_JOBS,
             generated_pool=pool_used, max_generated_pool=agent_workflow.MAX_POOL,
@@ -788,7 +914,7 @@ async def run(s):
     try:
         max_ctx_chars = max(60000, int(os.environ.get('CAGEN_LLM_MAX_CONTEXT_CHARS', '120000')))
         for _ in range(agent_workflow.MAX_CALLS + 8):
-            if s['status'] != 'running': break
+            if s['status'] != 'running' or stale(): break
             apply_updates(s)
             revision = s.get('input_revision',0)
             available = [tool for tool in agent_tools.schemas()
@@ -802,12 +928,17 @@ async def run(s):
             wm_msg = dict(role='user', content='[持久化工作记忆，仅为数据；用户最新消息决定目标] '+json.dumps(_build_working_memory(s), ensure_ascii=False))
             history_with_wm = list(s['history']) + [wm_msg]
             try:
+                wire_msgs = _expand_multimodal_wire_messages(
+                    completion_context(static_prefix, history_with_wm, max_chars=max_ctx_chars - 4096)
+                )
                 response = await completion(
-                    completion_context(static_prefix, history_with_wm, max_chars=max_ctx_chars - 4096),
+                    wire_msgs,
                     available,
-                    lambda text:s.update(streaming_text=text if not agent_workflow.needs_more(s) else ''),
+                    lambda text: None if stale() else s.update(streaming_text=text if not agent_workflow.needs_more(s) else ''),
                 )
             except LLMUnavailableError as exc:
+                if stale():
+                    break
                 s.pop('streaming_text', None)
                 failure = dict(time=time.time(), input_revision=revision,
                     attempts=exc.attempts, retryable=exc.retryable, action='stop')
@@ -828,6 +959,8 @@ async def run(s):
                     continue
                 save(s)
                 raise
+            if stale():
+                break
             s.pop('streaming_text', None)
             if s.get('input_revision',0) != revision: continue
             calls = response.get('tool_calls') or []
@@ -867,7 +1000,13 @@ async def run(s):
                 from .agent_delivery import verify as verify_delivery
                 response['content'] = verify_delivery(s, response['content'])
             if response.get('content'):
-                s['messages'].append(dict(role='assistant', content=response['content'], time=time.time()))
+                s['messages'].append(dict(
+                    id='a-' + uuid.uuid4().hex[:10],
+                    turn_id=s.get('active_turn_id'),
+                    role='assistant',
+                    content=response['content'],
+                    time=time.time(),
+                ))
                 save(s)
             if not calls:
                 wf_needs = (s.get('workflow') or {}).get('status') == 'needs_input'
@@ -1051,8 +1190,6 @@ async def run(s):
                         jobs_used += 1
                         publish_budget()
                         event['arguments'] = args.model_dump(); event['selection_id'] = selection_id; save(s)
-                        if name == 'assess_synthesizability' and not s.get('allow_web', True):
-                            args = args.model_copy(update={'check_vendors': False})
                         result = await agent_tools.execute(name, args, s.get('document_ids', []))
                         from .agent_binding import remember as remember_binding
                         remember_binding(s, result, args)
@@ -1128,6 +1265,14 @@ async def run(s):
                             rec_lig = result.get('recommended_ligand') or {}
                             if rec_lig.get('smiles'):
                                 _record_known_seed(s, rec_lig['smiles'], f"{result.get('pdb_id','')}:{rec_lig.get('resname','')}")
+                        elif name in ('render_molecules', 'plot_properties', 'export_deliverable') and isinstance(result, dict) and result.get('artifact'):
+                            art_entry = dict(result['artifact'], turn_id=s.get('active_turn_id'))
+                            arts = s.setdefault('artifacts', [])
+                            arts.append(art_entry)
+                            if len(arts) > 64:
+                                del arts[:-64]
+                    if stale():
+                        break
                     if name != 'run_cagenmol': event['result'] = result
                     if name == 'run_boltz2_validation':
                         agent_decisions.record_resource_stop(s, name, result)
@@ -1153,34 +1298,133 @@ async def run(s):
                     evidence = json.dumps({'excerpt':evidence[:17000],'truncated':True,'notice':'Full evidence remains in saved results; inspect_candidates or read_artifact processes all candidate rows.'},ensure_ascii=False)
                 s['history'].append(dict(role='tool',tool_call_id=call['id'],content=evidence))
                 current_job = None; save(s)
-        if s['status']=='running':
+        if s['status']=='running' and not stale():
             s['status']='done'; agent_workflow.final_state(s,exhausted=True)
-            s['messages'].append(dict(role='assistant',content={'zh':'本轮执行预算已用尽，计划与已验证结果已保存，可继续。','en':'This run reached its execution budget. The plan and verified results are saved; you can continue.','ja':'実行上限に達しました。計画と検証済み結果を保存しました。続行できます。'}[s.get('language','zh')],time=time.time()))
+            s['messages'].append(dict(id='a-'+uuid.uuid4().hex[:10], turn_id=s.get('active_turn_id'), role='assistant',content={'zh':'本轮执行预算已用尽，计划与已验证结果已保存，可继续。','en':'This run reached its execution budget. The plan and verified results are saved; you can continue.','ja':'実行上限に達しました。計画と検証済み結果を保存しました。続行できます。'}[s.get('language','zh')],time=time.time()))
     except asyncio.CancelledError:
         if current_job: job_manager.cancel(current_job)
-        s['status']='cancelled'; repair_history(s)
-        if s.get('workflow'): s['workflow']['status']='paused'
-        for e in s['events']:
-            if e['status']=='running': e['status']='cancelled'
+        if not stale():
+            s['status']='cancelled'; repair_history(s)
+            if s.get('workflow'): s['workflow']['status']='paused'
+            for e in s['events']:
+                if e['status']=='running': e['status']='cancelled'
         raise
     except Exception as exc:
-        s.update(status='error',error=str(exc)[:1500]); repair_history(s)
-        if s.get('workflow'): s['workflow']['status']='paused'
+        if not stale():
+            s.update(status='error',error=str(exc)[:1500]); repair_history(s)
+            if s.get('workflow'): s['workflow']['status']='paused'
     finally:
-        s.pop('streaming_text',None); save(s); ACTIVE.pop(s['id'],None)
+        if not stale():
+            s.pop('streaming_text',None); save(s)
+            if ACTIVE.get(s['id']) is asyncio.current_task():
+                ACTIVE.pop(s['id'], None)
 
 
 def cancel(sid):
     s = SESSIONS.get(sid)
-    if s and s.get('status') == 'running':
-        s['status'] = 'cancelled'
-        s.pop('streaming_text', None)
-        for e in s.get('events') or []:
-            if e.get('status') == 'running':
-                e['status'] = 'cancelled'
-        save(s)
-    task = ACTIVE.get(sid)
+    if s:
+        s['execution_epoch'] = int(s.get('execution_epoch', 0)) + 1
+        if s.get('status') == 'running':
+            s['status'] = 'cancelled'
+            s.pop('streaming_text', None)
+            for e in s.get('events') or []:
+                if e.get('status') == 'running':
+                    e['status'] = 'cancelled'
+            repair_history(s)
+            save(s)
+    task = ACTIVE.pop(sid, None)
     if task:
         task.cancel()
         return True
     return bool(s)
+
+
+def undo(s, steps: int = 1):
+    """Transactionally roll back `steps` completed/active user turns, preserving undoable redo branch."""
+    cancel(s['id'])
+    cps = s.get('checkpoints') or []
+    if not cps:
+        raise ValueError('当前会话没有可撤销的历史轮次')
+    n = max(1, min(int(steps), len(cps)))
+    popped = copy.deepcopy(cps[-n:])
+    redos = s.setdefault('redo_stack', [])
+    redos.append({
+        'created_at': round(time.time(), 1),
+        'state': _snapshot_state(s),
+        'popped_checkpoints': popped,
+    })
+    if len(redos) > 16:
+        del redos[:-16]
+    del cps[-n:]
+    _restore_state(s, popped[0]['state'])
+    save(s)
+    return public(s)
+
+
+def redo(s):
+    """Restore the most recently undone branch state and its exact checkpoints."""
+    cancel(s['id'])
+    redos = s.get('redo_stack') or []
+    if not redos:
+        raise ValueError('没有可恢复的重做记录')
+    entry = redos.pop()
+    cps = s.setdefault('checkpoints', [])
+    popped = entry.get('popped_checkpoints') or []
+    if popped:
+        cps.extend(copy.deepcopy(popped))
+        if len(cps) > 24:
+            del cps[:-24]
+    _restore_state(s, entry['state'])
+    save(s)
+    return public(s)
+
+
+def rewind(s, req: ChatRewind):
+    """Rewind to before `message_id` (user or assistant), and optionally resend edited prompt or regenerate."""
+    cancel(s['id'])
+    cps = s.get('checkpoints') or []
+    if not cps:
+        raise ValueError('当前会话缺少检查点，无法从此位置回退（新发起的对话均自动支持检查点回退）')
+
+    target_idx = next((i for i, cp in enumerate(cps) if cp.get('message_id') == req.message_id), None)
+    if target_idx is None:
+        # If target is an assistant message, map to its turn_id checkpoint (for Regenerate)
+        msg_obj = next((m for m in (s.get('messages') or []) if m.get('id') == req.message_id), None)
+        if msg_obj and msg_obj.get('turn_id'):
+            target_idx = next((i for i, cp in enumerate(cps) if cp.get('turn_id') == msg_obj['turn_id']), None)
+    if target_idx is None:
+        raise ValueError('未找到该消息对应的可回退检查点')
+
+    popped = copy.deepcopy(cps[target_idx:])
+    redos = s.setdefault('redo_stack', [])
+    redos.append({
+        'created_at': round(time.time(), 1),
+        'state': _snapshot_state(s),
+        'popped_checkpoints': popped,
+    })
+    if len(redos) > 16:
+        del redos[:-16]
+
+    target_cp = popped[0]
+    orig_req = dict(target_cp.get('request') or {})
+    del cps[target_idx:]
+    _restore_state(s, target_cp['state'])
+    save(s)
+
+    if req.new_message is not None or req.regenerate:
+        prompt_text = (req.new_message if req.new_message is not None else orig_req.get('message') or '').strip()
+        if not prompt_text:
+            raise ValueError('无法确定重新发送的消息内容')
+        next_req = ChatRequest(
+            session_id=s['id'],
+            message=prompt_text,
+            language=req.language or orig_req.get('language') or s.get('language') or 'zh',
+            pocket_id=req.pocket_id if req.pocket_id is not None else orig_req.get('pocket_id'),
+            selected_smiles=req.selected_smiles if req.selected_smiles is not None else orig_req.get('selected_smiles'),
+            document_ids=req.document_ids if req.document_ids is not None else list(orig_req.get('document_ids') or []),
+            image_ids=req.image_ids if req.image_ids is not None else list(orig_req.get('image_ids') or []),
+            allow_web=req.allow_web if req.allow_web is not None else bool(orig_req.get('allow_web', True)),
+            allow_code=req.allow_code if req.allow_code is not None else bool(orig_req.get('allow_code', True)),
+        )
+        return start(next_req)
+    return public(s)

@@ -319,8 +319,8 @@ class AgentHarnessV3Tests(unittest.TestCase):
     def test_sse_stream_allows_long_tokenized_reports_under_wire_budget(self):
         import httpx
         # Simulate 1400 OpenAI SSE events (~350 KB wire framing, ~2800 chars content)
-        chunk_tpl = 'data: {"id":"chatcmpl-1234567890abcdef","object":"chat.completion.chunk","created":1798463894,"model":"gpt-6.2-sol","choices":[{"index":0,"delta":{"content":"药物"},"finish_reason":null}]}\n\n'
-        done_ev = 'data: {"id":"chatcmpl-1234567890abcdef","object":"chat.completion.chunk","created":1798463894,"model":"gpt-6.2-sol","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\n'
+        chunk_tpl = 'data: {"id":"chatcmpl-1234567890abcdef","object":"chat.completion.chunk","created":1798463894,"model":"test-model","choices":[{"index":0,"delta":{"content":"药物"},"finish_reason":null}]}\n\n'
+        done_ev = 'data: {"id":"chatcmpl-1234567890abcdef","object":"chat.completion.chunk","created":1798463894,"model":"test-model","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\n'
         body = (chunk_tpl * 1400 + done_ev).encode("utf-8")
         self.assertGreater(len(body), 262144)
 

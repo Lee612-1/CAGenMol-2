@@ -13,7 +13,7 @@ from .config import settings, SCALAR_SLOTS
 from .jobs import job_manager, QueueFull
 from .capacity import snapshot, classify
 from .schemas import JobStatus
-from .studio_schema import TaskRequest, ChatRequest, ChatSteer, HistoryUpdate, TASKS, BOUNDS
+from .studio_schema import TaskRequest, ChatRequest, ChatSteer, ChatUndo, ChatRewind, HistoryUpdate, TASKS, BOUNDS
 from .studio_chem import depiction, conformer
 from . import visitors, auth
 
@@ -662,6 +662,28 @@ async def steer_chat(sid: str, req: ChatSteer):
     from .studio_agent import steer
     try: return steer(owned_chat(sid), req.message)
     except ValueError as exc: raise HTTPException(409, str(exc)) from None
+
+@router.post('/chat/{sid}/undo')
+async def undo_chat(sid: str, req: ChatUndo | None = None):
+    from .studio_agent import undo
+    try: return undo(owned_chat(sid), steps=(req.steps if req else 1))
+    except ValueError as exc: raise HTTPException(400, str(exc)) from None
+
+@router.post('/chat/{sid}/redo')
+async def redo_chat(sid: str):
+    from .studio_agent import redo
+    try: return redo(owned_chat(sid))
+    except ValueError as exc: raise HTTPException(400, str(exc)) from None
+
+@router.post('/chat/{sid}/rewind')
+async def rewind_chat(sid: str, req: ChatRewind):
+    from .studio_agent import rewind
+    try: return rewind(owned_chat(sid), req)
+    except ValueError as exc: raise HTTPException(400, str(exc)) from None
+
+@router.get('/chat/{sid}/artifacts')
+def chat_artifacts(sid: str):
+    return list(owned_chat(sid).get('artifacts') or [])
 
 def owned_selection(sid, ident):
     result = owned_chat(sid).get('selections',{}).get(ident)

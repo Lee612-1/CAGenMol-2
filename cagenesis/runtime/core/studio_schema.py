@@ -257,14 +257,32 @@ class ChatRequest(StrictModel):
     pocket_id: str | None = Field(None, pattern=r'^[a-f0-9]{12}$')
     selected_smiles: str | None = Field(None, max_length=2000)
     document_ids: list[str] = Field(default_factory=list, max_length=8)
+    image_ids: list[str] = Field(default_factory=list, max_length=4)
     allow_web: bool = True
     allow_code: bool = True
     resume_only: bool = False
 
-    @field_validator('document_ids')
+    @field_validator('document_ids', 'image_ids')
     @classmethod
     def document_tokens(cls, values):
         import re
         if any(not re.fullmatch('[a-f0-9]{12}', value) for value in values):
-            raise ValueError('无效的文档编号')
+            raise ValueError('无效的附件编号')
         return list(dict.fromkeys(values))
+
+
+class ChatUndo(StrictModel):
+    steps: int = Field(1, ge=1, le=20)
+
+
+class ChatRewind(StrictModel):
+    message_id: str = Field(min_length=4, max_length=64)
+    new_message: str | None = Field(None, min_length=1, max_length=8000)
+    regenerate: bool = False
+    language: Literal['zh', 'en', 'ja'] | None = None
+    pocket_id: str | None = Field(None, pattern=r'^[a-f0-9]{12}$')
+    selected_smiles: str | None = Field(None, max_length=2000)
+    document_ids: list[str] | None = Field(None, max_length=8)
+    image_ids: list[str] | None = Field(None, max_length=4)
+    allow_web: bool | None = None
+    allow_code: bool | None = None

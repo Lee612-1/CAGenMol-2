@@ -12,14 +12,16 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import atexit
 import getpass
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import sys
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import __version__
 from .settings import (
@@ -30,6 +32,9 @@ from .settings import (
     resolve_llm_config,
     save_user_config,
 )
+
+_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+_DOC_EXTS = {".pdf", ".doc", ".docx", ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".sdf", ".mol", ".smi"}
 
 # Optional Rich TUI support (graceful ANSI fallback if Rich is not installed)
 try:
@@ -113,6 +118,13 @@ def _summarize_tool_result(name: str, ev: Dict[str, Any]) -> str:
         return f"plan updated ({len((res.get('steps') or []))} steps)"
     if name == "inspect_candidates":
         return f"verified {res.get('delivered', 0)}/{res.get('target', '?')} passing"
+    if name in ("render_molecules", "plot_properties", "export_deliverable"):
+        art = res.get("artifact") or {}
+        if art.get("filename"):
+            return f"{art['filename']} (id={art.get('id', '?')}; use /save {art.get('id', 'latest')})"
+        return "artifact ready"
+    if name == "import_molecules":
+        return f"{res.get('valid_count', 0)}/{res.get('total_parsed', 0)} valid molecules imported"
     return "ok"
 
 
@@ -272,43 +284,139 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     return 0
 
 
-async def _execute_turn(
-    message: str,
-    *,
-    session_id: Optional[str] = None,
-    pocket_id: Optional[str] = None,
-    language: str = "en",
-    allow_web: bool = True,
-    as_json: bool = False,
-) -> Dict[str, Any]:
-    """Run one autonomous CAGenesis turn with live terminal streaming & tool progress."""
+def _setup_readline_history() -> None:
+    try:
+        import readline
+    except Exception:
+        return
+    hist_path = config_file().parent / "history"
+    try:
+        hist_path.parent.mkdir(parents=True, exist_ok=True)
+        if hist_path.exists():
+            readline.read_history_file(str(hist_path))
+        readline.set_history_length(500)
+    except Exception:
+        pass
+
+    def _persist() -> None:
+        try:
+            hist_path.parent.mkdir(parents=True, exist_ok=True)
+            readline.write_history_file(str(hist_path))
+            os.chmod(hist_path, 0o600)
+        except Exception:
+            pass
+
+    atexit.register(_persist)
+
+
+def _attach_local_file(path_str: str) -> Tuple[str, Dict[str, Any]]:
+    """Attach a local image or document/chemical file to the current owner store."""
     os.environ["CAGEN_AUTH_ENABLED"] = "0"
     os.environ["CAGEN_SHARED"] = "0"
-
-    from .runtime.core import agent_documents, studio_agent
-    from .runtime.core.jobs import job_manager
-    from .runtime.core.studio_schema import ChatRequest
-
-    agent_documents.initialize()
-    job_manager.bind_loop(asyncio.get_running_loop())
-
-    req = ChatRequest(
-        session_id=session_id,
-        message=message,
-        pocket_id=pocket_id,
-        language=language,
-        allow_web=allow_web,
-        allow_code=True,
+    path = Path(path_str).expanduser().resolve()
+    if not path.is_file():
+        raise ValueError(f"File not found: {path}")
+    ext = path.suffix.lower()
+    if ext in _IMAGE_EXTS:
+        from .runtime.core import agent_images
+        rec = agent_images.store_local_image(path)
+        return "image", rec
+    if ext in _DOC_EXTS:
+        from .runtime.core import agent_documents
+        agent_documents.initialize()
+        rec = agent_documents.store_local_document(path)
+        return "document", rec
+    raise ValueError(
+        f"Unsupported file type '{ext}'. Supported: images ({', '.join(sorted(_IMAGE_EXTS))}) "
+        f"or documents/molecules ({', '.join(sorted(_DOC_EXTS))})."
     )
-    pub = studio_agent.start(req)
-    sid = pub["id"]
+
+
+def _ensure_session_loaded(session_id: Optional[str]) -> Dict[str, Any]:
+    os.environ["CAGEN_AUTH_ENABLED"] = "0"
+    os.environ["CAGEN_SHARED"] = "0"
+    from .runtime.core import studio_agent
+    if not session_id:
+        raise ValueError("No active session yet.")
+    return studio_agent.get_session(session_id)
+
+
+def _show_artifacts(session_id: Optional[str]) -> None:
+    try:
+        s = _ensure_session_loaded(session_id)
+    except Exception as exc:
+        _print(str(exc), style="yellow")
+        return
+    arts = s.get("artifacts") or []
+    if not arts:
+        _print("No generated figures or deliverables in this session yet.", style="dim")
+        return
+    if _HAS_RICH and _CONSOLE is not None:
+        tbl = Table(title=f"Session Artifacts ({len(arts)})")
+        tbl.add_column("ID", style="cyan")
+        tbl.add_column("Kind")
+        tbl.add_column("Filename", style="bold")
+        tbl.add_column("Size", justify="right")
+        tbl.add_column("Title")
+        for a in arts:
+            sz = f"{(a.get('size_bytes') or 0) / 1024:.1f} KB"
+            tbl.add_row(str(a.get("id") or ""), str(a.get("kind") or ""), str(a.get("filename") or ""), sz, str(a.get("title") or ""))
+        _CONSOLE.print(tbl)
+    else:
+        for a in arts:
+            print(f"  {a.get('id')}  [{a.get('kind')}]  {a.get('filename')}  ({a.get('size_bytes', 0)} B)")
+
+
+def _save_artifact(session_id: Optional[str], arg_line: str) -> None:
+    os.environ["CAGEN_AUTH_ENABLED"] = "0"
+    os.environ["CAGEN_SHARED"] = "0"
+    from .runtime.core import agent_artifacts
+    try:
+        tokens = shlex.split(arg_line)
+    except ValueError as exc:
+        _print(f"Invalid arguments: {exc}", style="red")
+        return
+    force = "--force" in tokens or "-f" in tokens
+    pos = [tok for tok in tokens if tok not in ("--force", "-f")]
+    if not pos:
+        _print("Usage: /save <artifact_id|latest> [dest_path] [--force]", style="yellow")
+        return
+    ident = pos[0]
+    if ident == "latest":
+        try:
+            s = _ensure_session_loaded(session_id)
+            arts = s.get("artifacts") or []
+            if not arts:
+                _print("No artifacts available to save in this session.", style="yellow")
+                return
+            ident = arts[-1]["id"]
+        except Exception as exc:
+            _print(str(exc), style="red")
+            return
+    try:
+        src_path, meta = agent_artifacts.get_artifact_file(ident)
+    except Exception as exc:
+        _print(f"Artifact lookup failed: {exc}", style="red")
+        return
+    dest = Path(pos[1]).expanduser() if len(pos) > 1 else Path.cwd() / meta["filename"]
+    if dest.is_dir():
+        dest = dest / meta["filename"]
+    if dest.exists() and not force:
+        _print(f"Refusing to overwrite existing file {dest}. Pass --force or specify a different path.", style="yellow")
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_path, dest)
+    _print(f"Saved {meta['filename']} -> {dest.resolve()}", style="green")
+
+
+async def _await_agent_turn(sid: str, prev_msg_count: int, *, as_json: bool = False) -> Dict[str, Any]:
+    from .runtime.core import studio_agent
     task = studio_agent.ACTIVE.get(sid)
 
     seen_events: Dict[str, str] = {}
     event_start: Dict[str, float] = {}
-    streamed_len = 0
+    streamed_buf = ""
     started_reply = False
-    prev_msg_count = len(studio_agent.SESSIONS[sid]["messages"])
 
     try:
         while task is not None and not task.done():
@@ -336,14 +444,14 @@ async def _execute_turn(
                             _print(f"  {icon} {name} · {summary} ({dt:.1f}s)", style=style)
 
             stext = s.get("streaming_text") or ""
-            if not as_json and len(stext) > streamed_len:
+            if not as_json and len(stext) > len(streamed_buf) and stext.startswith(streamed_buf):
                 if not started_reply:
                     print("", flush=True)
                     started_reply = True
-                chunk = stext[streamed_len:]
+                chunk = stext[len(streamed_buf):]
                 sys.stdout.write(chunk)
                 sys.stdout.flush()
-                streamed_len = len(stext)
+                streamed_buf = stext
             await asyncio.sleep(0.08)
 
         if task is not None:
@@ -355,7 +463,6 @@ async def _execute_turn(
         return studio_agent.public(studio_agent.SESSIONS[sid])
 
     s = studio_agent.SESSIONS[sid]
-    # Emit any final tool events completed in the last tick
     for ev in s.get("events") or []:
         eid = ev["id"]
         st = ev.get("status", "")
@@ -375,9 +482,21 @@ async def _execute_turn(
 
     if not as_json:
         if started_reply:
-            if new_reply and len(new_reply) > streamed_len:
-                sys.stdout.write(new_reply[streamed_len:])
-            print("\n", flush=True)
+            if new_reply and new_reply.startswith(streamed_buf):
+                tail = new_reply[len(streamed_buf):]
+                if tail:
+                    sys.stdout.write(tail)
+                print("\n", flush=True)
+            elif new_reply and new_reply.strip() != streamed_buf.strip():
+                print("\n", flush=True)
+                _print("── Verified Final Answer ──", style="dim cyan")
+                if _HAS_RICH and _CONSOLE is not None:
+                    _CONSOLE.print(Markdown(new_reply))
+                else:
+                    print(new_reply)
+                print("")
+            else:
+                print("\n", flush=True)
         elif new_reply:
             print("")
             if _HAS_RICH and _CONSOLE is not None:
@@ -388,6 +507,72 @@ async def _execute_turn(
         if s.get("error"):
             _print(f"Error: {s['error']}", style="bold red")
     return studio_agent.public(s)
+
+
+async def _execute_turn(
+    message: str,
+    *,
+    session_id: Optional[str] = None,
+    pocket_id: Optional[str] = None,
+    document_ids: Optional[List[str]] = None,
+    image_ids: Optional[List[str]] = None,
+    language: str = "en",
+    allow_web: bool = True,
+    as_json: bool = False,
+) -> Dict[str, Any]:
+    """Run one autonomous CAGenesis turn with live terminal streaming & tool progress."""
+    os.environ["CAGEN_AUTH_ENABLED"] = "0"
+    os.environ["CAGEN_SHARED"] = "0"
+
+    from .runtime.core import agent_documents, studio_agent
+    from .runtime.core.jobs import job_manager
+    from .runtime.core.studio_schema import ChatRequest
+
+    agent_documents.initialize()
+    job_manager.bind_loop(asyncio.get_running_loop())
+
+    req = ChatRequest(
+        session_id=session_id,
+        message=message,
+        pocket_id=pocket_id,
+        document_ids=list(document_ids or []),
+        image_ids=list(image_ids or []),
+        language=language,
+        allow_web=allow_web,
+        allow_code=True,
+    )
+    pub = studio_agent.start(req)
+    sid = pub["id"]
+    prev_msg_count = len(studio_agent.SESSIONS[sid]["messages"])
+    return await _await_agent_turn(sid, prev_msg_count, as_json=as_json)
+
+
+async def _execute_rewind(
+    session_id: str,
+    message_id: str,
+    *,
+    new_message: Optional[str] = None,
+    regenerate: bool = False,
+    language: Optional[str] = None,
+) -> Dict[str, Any]:
+    os.environ["CAGEN_AUTH_ENABLED"] = "0"
+    os.environ["CAGEN_SHARED"] = "0"
+    from .runtime.core import agent_documents, studio_agent
+    from .runtime.core.jobs import job_manager
+    from .runtime.core.studio_schema import ChatRewind
+
+    agent_documents.initialize()
+    job_manager.bind_loop(asyncio.get_running_loop())
+    s = studio_agent.get_session(session_id)
+    req = ChatRewind(
+        message_id=message_id,
+        new_message=new_message,
+        regenerate=regenerate,
+        language=language,
+    )
+    studio_agent.rewind(s, req)
+    prev_msg_count = len(studio_agent.SESSIONS[session_id]["messages"])
+    return await _await_agent_turn(session_id, prev_msg_count, as_json=False)
 
 
 def _brief_args(args: Any) -> str:
@@ -515,35 +700,46 @@ def _print_banner() -> None:
 def _print_help() -> None:
     _print(
         "\nCommands:\n"
-        "  /help                  Show this help\n"
-        "  /init                  Configure BYOK API key, Base URL, and model\n"
-        "  /config                Show current configuration (key masked)\n"
-        "  /model <name>          Switch LLM model name\n"
-        "  /pockets               List prepared 3D pockets in workspace\n"
-        "  /shortlist             Show SAR shortlist comparison table\n"
-        "  /export [csv|sdf|md]   Export shortlist to current directory\n"
-        "  /studio                Launch local Studio visual interface\n"
-        "  /doctor                Check local GPU, weights, RDKit, docking, and API\n"
-        "  /new                   Start a fresh session\n"
-        "  /exit                  Quit\n"
+        "  /help                        Show this help\n"
+        "  /undo [n]                    Revert the last n turns cleanly (preserves shortlist & uploads)\n"
+        "  /redo                        Restore the most recently undone turn\n"
+        "  /retry                       Regenerate the last assistant response from its checkpoint\n"
+        "  /edit <new prompt>           Edit the last user prompt and continue from its checkpoint\n"
+        "  /attach <path>               Attach an image (PNG/JPG/WebP) or file (SDF/MOL/SMI/CSV/PDF/TXT)\n"
+        "  /attachments                 List pending attachments for the next turn\n"
+        "  /clear-attachments           Clear pending attachments\n"
+        "  /artifacts                   List generated figures, plots, and downloadable reports\n"
+        "  /save <id|latest> [dest]     Save a generated artifact locally (use --force to overwrite)\n"
+        "  /init                        Configure BYOK API key, Base URL, and model\n"
+        "  /config                      Show current configuration (key masked)\n"
+        "  /model <name>                Switch LLM model name\n"
+        "  /pockets                     List prepared 3D pockets in workspace\n"
+        "  /shortlist                   Show SAR shortlist comparison table\n"
+        "  /export [csv|sdf|md]         Export shortlist to current directory\n"
+        "  /studio                      Launch local Studio visual interface\n"
+        "  /doctor                      Check local GPU, weights, RDKit, docking, and API\n"
+        "  /new                         Start a fresh session\n"
+        "  /exit                        Quit\n"
     )
 
 
 def cmd_repl(args: argparse.Namespace) -> int:
-    """Interactive Codex-style terminal REPL."""
+    """Interactive Codex-style terminal REPL with persistent history, /undo, and /attach."""
     apply_config_to_env()
-    try:
-        import readline  # noqa: F401
-    except Exception:
-        pass
+    _setup_readline_history()
 
     _print_banner()
     session_id: Optional[str] = args.session
     pocket_id: Optional[str] = args.pocket
+    pending_docs: List[Dict[str, Any]] = []
+    pending_images: List[Dict[str, Any]] = []
 
     while True:
         try:
-            prompt_prefix = f"cagenesis[{session_id[:6]}]> " if session_id else "cagenesis> "
+            att_tag = ""
+            if pending_images or pending_docs:
+                att_tag = f" +{len(pending_images)}img/{len(pending_docs)}doc"
+            prompt_prefix = f"cagenesis[{session_id[:6]}{att_tag}]> " if session_id else f"cagenesis{att_tag}> "
             line = input(prompt_prefix).strip()
         except EOFError:
             print("")
@@ -573,6 +769,102 @@ def cmd_repl(args: argparse.Namespace) -> int:
             except ValueError as exc:
                 _print(f"Error: {exc}", style="red")
             continue
+        if line == "/undo" or line.startswith("/undo "):
+            steps_raw = line.split(None, 1)[1].strip() if " " in line else "1"
+            try:
+                steps = max(1, int(steps_raw))
+                s = _ensure_session_loaded(session_id)
+                from .runtime.core import studio_agent
+                pub = studio_agent.undo(s, steps=steps)
+                _print(
+                    f"Reverted {steps} turn(s). Remaining messages: {len(pub.get('messages') or [])}. "
+                    f"(Owner shortlist & uploaded files preserved; use /redo to restore.)",
+                    style="green",
+                )
+            except Exception as exc:
+                _print(f"Undo failed: {exc}", style="red")
+            continue
+        if line == "/redo":
+            try:
+                s = _ensure_session_loaded(session_id)
+                from .runtime.core import studio_agent
+                pub = studio_agent.redo(s)
+                _print(f"Restored undone branch ({len(pub.get('messages') or [])} messages).", style="green")
+            except Exception as exc:
+                _print(f"Redo failed: {exc}", style="red")
+            continue
+        if line == "/retry":
+            if not resolve_llm_config().configured:
+                _print("LLM API is not configured yet. Run `/init` first.", style="yellow")
+                continue
+            try:
+                s = _ensure_session_loaded(session_id)
+                msgs = s.get("messages") or []
+                target = next((m for m in reversed(msgs) if m.get("id")), None)
+                if not target:
+                    raise ValueError("No previous turn to regenerate.")
+                asyncio.run(_execute_rewind(s["id"], target["id"], regenerate=True, language=args.lang))
+            except Exception as exc:
+                _print(f"Retry failed: {exc}", style="red")
+            continue
+        if line.startswith("/edit "):
+            new_prompt = line.split(None, 1)[1].strip()
+            if not new_prompt:
+                _print("Usage: /edit <new prompt>", style="yellow")
+                continue
+            if not resolve_llm_config().configured:
+                _print("LLM API is not configured yet. Run `/init` first.", style="yellow")
+                continue
+            try:
+                s = _ensure_session_loaded(session_id)
+                msgs = s.get("messages") or []
+                target = next((m for m in reversed(msgs) if m.get("role") == "user" and m.get("id") and not m.get("steering")), None)
+                if not target:
+                    raise ValueError("No previous user prompt to edit.")
+                asyncio.run(_execute_rewind(s["id"], target["id"], new_message=new_prompt, language=args.lang or _guess_language(new_prompt)))
+            except Exception as exc:
+                _print(f"Edit failed: {exc}", style="red")
+            continue
+        if line.startswith("/attach "):
+            raw_path = line.split(None, 1)[1].strip()
+            try:
+                toks = shlex.split(raw_path)
+                for p in toks:
+                    kind, rec = _attach_local_file(p)
+                    if kind == "image":
+                        if len(pending_images) >= 4:
+                            raise ValueError("At most 4 images per turn.")
+                        pending_images.append(rec)
+                        _print(f"Attached image: {rec['name']} ({rec['width']}x{rec['height']}, id={rec['id']})", style="green")
+                    else:
+                        if len(pending_docs) >= 8:
+                            raise ValueError("At most 8 documents per turn.")
+                        pending_docs.append(rec)
+                        _print(f"Attached file: {rec['name']} ({rec.get('format', 'doc')}, id={rec['id']})", style="green")
+            except Exception as exc:
+                _print(f"Attach failed: {exc}", style="red")
+            continue
+        if line == "/attachments":
+            if not pending_images and not pending_docs:
+                _print("No pending attachments.", style="dim")
+            else:
+                for im in pending_images:
+                    _print(f"  [image] {im['name']} ({im['width']}x{im['height']}, id={im['id']})")
+                for dc in pending_docs:
+                    _print(f"  [file]  {dc['name']} ({dc.get('format', 'doc')}, id={dc['id']})")
+            continue
+        if line == "/clear-attachments":
+            pending_images.clear()
+            pending_docs.clear()
+            _print("Cleared pending attachments.", style="cyan")
+            continue
+        if line == "/artifacts":
+            _show_artifacts(session_id)
+            continue
+        if line.startswith("/save"):
+            arg_part = line.split(None, 1)[1] if " " in line else ""
+            _save_artifact(session_id, arg_part)
+            continue
         if line == "/pockets":
             _show_pockets()
             continue
@@ -594,6 +886,8 @@ def cmd_repl(args: argparse.Namespace) -> int:
             continue
         if line in ("/new", "/clear"):
             session_id = None
+            pending_images.clear()
+            pending_docs.clear()
             _print("Started a fresh design session.", style="cyan")
             continue
 
@@ -610,16 +904,20 @@ def cmd_repl(args: argparse.Namespace) -> int:
                 line,
                 session_id=session_id,
                 pocket_id=pocket_id,
+                document_ids=[d["id"] for d in pending_docs],
+                image_ids=[im["id"] for im in pending_images],
                 language=lang,
                 allow_web=not args.no_web,
                 as_json=False,
             )
         )
+        pending_docs.clear()
+        pending_images.clear()
         session_id = state.get("id") or session_id
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    """Single-shot scriptable CLI run."""
+    """Single-shot scriptable CLI run (supports --attach for images/SDF/PDF)."""
     apply_config_to_env()
     if not resolve_llm_config().configured:
         _print(
@@ -631,12 +929,26 @@ def cmd_run(args: argparse.Namespace) -> int:
     if not prompt:
         _print("Error: provide a prompt, e.g. `cagenesis run \"Find recent KRAS G12D inhibitors and prepare 7RPZ\"`", style="red")
         return 2
+    doc_ids: List[str] = []
+    img_ids: List[str] = []
+    for path_str in (getattr(args, "attach", None) or []):
+        try:
+            kind, rec = _attach_local_file(path_str)
+            if kind == "image":
+                img_ids.append(rec["id"])
+            else:
+                doc_ids.append(rec["id"])
+        except Exception as exc:
+            _print(f"Attachment error ({path_str}): {exc}", style="bold red")
+            return 2
     lang = args.lang or _guess_language(prompt)
     state = asyncio.run(
         _execute_turn(
             prompt,
             session_id=args.session,
             pocket_id=args.pocket,
+            document_ids=doc_ids,
+            image_ids=img_ids,
             language=lang,
             allow_web=not args.no_web,
             as_json=args.json,
@@ -674,6 +986,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("prompt", nargs="+", help="Drug-design prompt")
     p_run.add_argument("--session", default=None, help="Resume an existing session ID")
     p_run.add_argument("--pocket", default=None, help="Attach a prepared pocket ID")
+    p_run.add_argument("--attach", action="append", default=[], help="Attach an image (PNG/JPG/WebP) or file (SDF/MOL/SMI/CSV/PDF/TXT)")
     p_run.add_argument("--lang", choices=("en", "zh", "ja"), default=None)
     p_run.add_argument("--no-web", action="store_true", help="Disable web/database search tools")
     p_run.add_argument("--json", action="store_true", help="Print full session JSON output")

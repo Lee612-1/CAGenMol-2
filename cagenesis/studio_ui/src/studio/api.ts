@@ -241,6 +241,9 @@ export interface Result {
 }
 
 export interface ResearchDocument {id:string;name:string;bytes:number;page_count:number;truncated:boolean;created:number;format?:string;locator?:'page'|'section'}
+export interface ChatImage {id:string;name:string;mime:string;width:number;height:number;bytes:number;url:string;created:number}
+export interface ArtifactMeta {id:string;kind:string;filename:string;mime:string;size_bytes:number;url:string;title?:string;caption?:string;created?:number;turn_id?:string}
+export interface ChatMessage {id?:string;turn_id?:string;rewindable?:boolean;role:string;content:string;time:number;steering?:boolean;documents?:ResearchDocument[];images?:ChatImage[]}
 export interface ResearchEvidence {index?:number;complex_url?:string;pose_url?:string;interactions_url?:string|null;pymol_url?:string|null;key_residues?:string[];interaction_summary?:BindingAnalysis['summary']|null;smiles?:string;status?:string;values?:Record<string,number|null>;reason?:string;affinity_pred_value?:number;affinity_probability_binary?:number;title?:string;url?:string;source?:string;text?:string;page?:number;section?:number;pdb_id?:string;resolution_angstrom?:number|null;recommended_ligand?:string|null;qvina?:number|null;smina?:number|null;gnina_cnnscore?:number|null;n_hbonds?:number|null;qed?:number|null;sa?:number|null;logp?:number|null;mw?:number|null;formula?:string;valid?:boolean;structural_alerts?:string[];pmid?:string|null;pmcid?:string|null;has_fulltext?:boolean;journal?:string;pub_date?:string;authors?:string;nct_id?:string;phases?:string[];sponsor?:string;interventions?:string[];last_update?:string;summary?:string;primary_qvina?:number|null;offtarget_qvina?:number|null;delta_ddg?:number|null;favors_primary?:boolean;differential_contacts_available?:boolean;primary_only_residues?:string[]|null;offtarget_only_residues?:string[]|null;primary_pose_url?:string|null;primary_complex_url?:string|null;primary_interactions_url?:string|null;primary_pymol_url?:string|null;offtarget_pose_url?:string|null;offtarget_complex_url?:string|null;offtarget_interactions_url?:string|null;offtarget_pymol_url?:string|null;complexity_tier?:string;chiral_centers?:number;bridgehead_atoms?:number;spiro_atoms?:number;n_brics_disconnections?:number;difficulty_flags?:string[];commercial_bb_summary?:string;building_blocks?:{building_block_smiles:string;in_pubchem?:boolean;has_vendors?:boolean;url?:string|null}[]}
 export interface ToolResult extends ResearchEvidence {
   export_url?:string;
@@ -310,6 +313,12 @@ export interface ToolResult extends ResearchEvidence {
   offtarget_pocket_id?:string;
   offtarget_key?:string;
   vendors_checked?:boolean;
+  artifact?:ArtifactMeta;
+  artifacts?:ArtifactMeta[];
+  rendered_count?:number;
+  invalid_smiles?:string[];
+  total_parsed?:number;
+  imported_count?:number;
 }
 export interface ChatEvent {selection_id?:string;pocket_id?:string;reused?:boolean;id:string;job_deleted?:boolean;name?:string;status:string;job_id?:string;request?:Request;arguments?:{query?:string;code?:string;document_id?:string;source?:string;id?:string;pdb_id?:string;lig_resname?:string;uniprot_id?:string;pocket_id?:string;pmcid?:string;condition?:string};result?:ToolResult;error?:string;time:number}
 
@@ -372,7 +381,12 @@ export interface Chat {
   error?:string;
   streaming_text?:string;
   document_ids?:string[];
-  messages:{role:string;content:string;time:number;documents?:ResearchDocument[]}[];
+  image_ids?:string[];
+  can_undo?:boolean;
+  can_redo?:boolean;
+  checkpoint_count?:number;
+  artifacts?:ArtifactMeta[];
+  messages:ChatMessage[];
   events:ChatEvent[];
 }
 

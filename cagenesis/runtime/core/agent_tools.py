@@ -6,7 +6,7 @@ import re
 from typing import Literal
 from pydantic import Field, field_validator, model_validator
 from .studio_schema import StrictModel, TaskRequest
-from . import agent_documents, agent_research, agent_frontier_research, agent_sandbox, agent_chem_tools, auth, visitors
+from . import agent_documents, agent_research, agent_frontier_research, agent_sandbox, agent_chem_tools, agent_artifacts, auth, visitors
 from .agent_workflow import UpdatePlan, InspectCandidates
 from .agent_decisions import AskClarification, ReviewProgress
 from .boltz2 import run_validation as run_boltz2_validation
@@ -43,6 +43,7 @@ READ_ONLY_TOOLS = frozenset({
     'list_pockets',
     'list_jobs',
     'read_artifact',
+    'import_molecules',
     'get_capabilities',
     'analyze_molecules',
     'assess_synthesizability',
@@ -298,6 +299,51 @@ class ReadDocument(StrictModel):
     max_pages: int = Field(3, ge=1, le=4)
 
 
+class RenderMolecules(StrictModel):
+    smiles: list[str] = Field(min_length=1, max_length=16, description='1–16 SMILES strings to draw locally with RDKit as a single crisp 2D figure or aligned SAR grid.')
+    labels: list[str] | None = Field(None, max_length=16, description='Optional display names matching each SMILES (e.g. ["Daraxonrasib", "Zoldonrasib", "MRTX1133"]).')
+    legends: list[str] | None = Field(None, max_length=16, description='Optional second-line annotation per molecule (defaults to MW, logP, QED, SA).')
+    highlight_smarts: str | None = Field(None, max_length=160, description='Optional substructure SMARTS to highlight in teal across the rendered molecules.')
+    align_to_smarts: str | None = Field(None, max_length=160, description='Optional common core SMARTS/SMILES to 2D-align every molecule.')
+    title: str | None = Field(None, max_length=120, description='Optional figure title banner.')
+    cols: int = Field(3, ge=1, le=4, description='Columns per row in the grid (default 3).')
+    format: Literal['png', 'svg'] = Field('png', description='Output image format (png recommended for inline viewing & PDF embedding).')
+
+
+class PlotProperties(StrictModel):
+    kind: Literal['scatter', 'bar', 'histogram', 'pareto', 'radar'] = Field(..., description='Chart type: scatter, bar, histogram, pareto (highlights non-dominated front), or radar.')
+    title: str = Field(min_length=2, max_length=120)
+    points: list[dict[str, object]] | None = Field(None, max_length=400, description='Explicit rows of numeric properties + label, e.g. [{"label":"Lead-1","qvina":-11.2,"qed":0.77,"sa":2.08}].')
+    job_ids: list[str] | None = Field(None, max_length=6, description='Optional owned job IDs to pull candidate properties & docking scores from automatically.')
+    x_field: str | None = Field(None, max_length=60)
+    y_field: str | None = Field(None, max_length=60)
+    color_field: str | None = Field(None, max_length=60)
+    label_field: str = Field('label', max_length=60)
+    x_label: str | None = Field(None, max_length=80)
+    y_label: str | None = Field(None, max_length=80)
+    radar_fields: list[str] | None = Field(None, max_length=8, description='Numeric columns for radar chart (3–8 fields).')
+    higher_x_better: bool = False
+    higher_y_better: bool = True
+    format: Literal['png', 'svg'] = 'png'
+
+
+class ExportDeliverable(StrictModel):
+    kind: Literal['md', 'html', 'pdf', 'csv', 'tsv', 'json', 'sdf', 'smi', 'pymol'] = Field(..., description='Deliverable format: md, html, pdf, csv, tsv, json, sdf (3D conformers), smi, or pymol (.pml).')
+    filename: str = Field(min_length=1, max_length=80, description='Output filename, e.g. "kras_g12d_report.pdf" or "leads_3d.sdf".')
+    title: str | None = Field(None, max_length=140)
+    content: str | None = Field(None, max_length=120000, description='Markdown/text/PyMOL body for md, html, pdf, pymol, or smi.')
+    rows: list[dict[str, object]] | None = Field(None, max_length=2000, description='Tabular rows for csv, tsv, or json.')
+    smiles: list[str] | None = Field(None, max_length=500, description='SMILES list for 3D sdf or smi export.')
+    labels: list[str] | None = Field(None, max_length=500, description='Compound names matching smiles.')
+    properties: list[dict[str, object]] | None = Field(None, max_length=500, description='Optional per-molecule SD tags for sdf export.')
+    embed_artifact_ids: list[str] | None = Field(None, max_length=8, description='Optional PNG artifact IDs from render_molecules/plot_properties to embed into pdf/html/md reports.')
+
+
+class ImportMolecules(StrictModel):
+    document_id: str = Field(pattern=r'^[a-f0-9]{12}$', description='Attached SDF, MOL, SMI, CSV, or TSV document ID.')
+    limit: int = Field(32, ge=1, le=64)
+
+
 class PythonCode(StrictModel):
     code: str = Field(min_length=1, max_length=12000, description='Python standard library only. Read optional JSON at /input/data.json; print results. No network, filesystem writes, subprocesses, pip, GPU, NumPy or RDKit.')
     data_json: str = Field('null', max_length=24000, description='Optional JSON input copied into this execution only. No server paths or other user files.')
@@ -344,8 +390,12 @@ SPECS = {
     'search_disease_targets': (SearchDiseaseTargets, '查询 Open Targets Platform v4：按疾病检索遗传/临床证据排序的前沿与高可成药靶点（kind=disease），或按靶点查询小分子成药性、高质量化学探针与在研临床药物（kind=target）。'),
     'search_clinical_trials': (SearchClinicalTrials, '检索 ClinicalTrials.gov v2 最新临床管线（按最近更新排序），返回 NCT 编号、分期（Phase I–IV）、招募状态、申办方与在研药物名称/代号。'),
     'check_prior_art': (CheckPriorArt, '基于 PubChem 2D 相似性与 PatentID 专利交叉索引，对参考药或新生成/骨架跃迁候选进行初步新颖性与在先专利（Prior-Art）筛查，返回最近似公开化合物的 RDKit Tanimoto 相似度与关联专利号（WO/US/EP/CN）。'),
-    'read_document': (ReadDocument, '读取附加的 PDF、Word 或文本文件，按关键词或页/段检索。'),
-    'execute_python': (PythonCode, '在无网络、只读、无子进程的隔离环境执行简单 Python 标准库数值计算（8 秒 CPU，无 RDKit/NumPy；分子计算请改用 analyze_molecules）。'),
+    'read_document': (ReadDocument, '读取附加的 PDF、Word、化学数据（SDF/MOL/SMI）或文本文件，按关键词或页/段检索。'),
+    'import_molecules': (ImportMolecules, '从附加的 SDF、MOL、SMI、CSV 或 TSV 文件直接解析并验证分子集合，返回规范 SMILES、立体化学、RDKit 描述符与原始属性列。'),
+    'render_molecules': (RenderMolecules, '使用本地 RDKit 绘制 1–16 个分子的高清 2D 化学结构图或对齐的 SAR 对比网格（支持高亮指定 SMARTS 子结构、2D 核心对齐与自定义图例），自动在界面内嵌展示并支持下载 PNG/SVG。任何时候用户想看化学结构，必须调用本工具，严禁贴外部 PubChem/RCSB 图片链接！'),
+    'plot_properties': (PlotProperties, '使用本地 Matplotlib 生成科研级图表（scatter 散点、pareto 帕累托前沿、bar 柱状对比、histogram 分布、radar 多维雷达图），自动在界面内嵌展示并支持下载 PNG/SVG。'),
+    'export_deliverable': (ExportDeliverable, '生成可供用户一键下载的正式科研交付文件：Markdown / HTML / PDF 报告（可内嵌已生成的结构图与图表）、CSV/TSV 表格、JSON、3D SDF 分子库、SMILES 列表或 PyMOL 脚本。'),
+    'execute_python': (PythonCode, '在无网络、只读、无子进程的隔离环境执行简单 Python 标准库数值计算（8 秒 CPU，无 RDKit/NumPy；分子计算请改用 analyze_molecules，画图用 render_molecules / plot_properties）。'),
 }
 
 
@@ -353,7 +403,7 @@ def schemas(allow_web: bool = True, allow_code: bool = True):
     return [
         dict(type='function', function=dict(name=name, description=description, parameters=model.model_json_schema()))
         for name, (model, description) in SPECS.items()
-        if (name not in ('execute_python', 'read_document') or agent_sandbox.ready())
+        if (name != 'execute_python' or agent_sandbox.ready())
         and (allow_web or name not in WEB_TOOLS)
         and (allow_code or name != 'execute_python')
         and (name != 'predict_admet' or agent_admet.ready())
@@ -384,6 +434,24 @@ async def execute(name, args, attached_ids):
             raise ValueError('请先将此文档附加到当前对话')
         await asyncio.to_thread(auth.consume, visitors.owner(), 'agent_tools')
         return await asyncio.to_thread(agent_documents.read, args.document_id, args.query, args.page_start, args.max_pages)
+    if name == 'import_molecules':
+        if args.document_id not in attached_ids:
+            raise ValueError('请先将此分子文件附加到当前对话')
+        await asyncio.to_thread(auth.consume, visitors.owner(), 'agent_tools')
+        return await asyncio.to_thread(agent_documents.import_molecules, args.document_id, limit=args.limit)
+    if name == 'render_molecules':
+        await asyncio.to_thread(auth.consume, visitors.owner(), 'agent_tools')
+        d = args.model_dump()
+        d['fmt'] = d.pop('format')
+        return await asyncio.to_thread(agent_artifacts.render_molecules, **d)
+    if name == 'plot_properties':
+        await asyncio.to_thread(auth.consume, visitors.owner(), 'agent_tools')
+        d = args.model_dump()
+        d['fmt'] = d.pop('format')
+        return await asyncio.to_thread(agent_artifacts.plot_properties, **d)
+    if name == 'export_deliverable':
+        await asyncio.to_thread(auth.consume, visitors.owner(), 'agent_tools')
+        return await asyncio.to_thread(agent_artifacts.export_deliverable, **args.model_dump())
     if name == 'list_pockets':
         return await asyncio.to_thread(agent_chem_tools.list_owned_pockets)
     if name == 'list_jobs':

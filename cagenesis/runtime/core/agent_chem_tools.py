@@ -78,7 +78,7 @@ def prepare_pocket(
     state = snapshot(for_start=True)
     if not state.get("ready"):
         raise ValueError(f"计算资源暂不可用，无法编码口袋：{state.get('reason') or '请稍后重试'}")
-    min_disk = max(1, int(os.environ.get("CAGEN_DISK_MIN_FREE_GIB", "20")))
+    min_disk = max(1, int(os.environ.get("CAGEN_DISK_MIN_FREE_GIB", "2")))
     if shutil.disk_usage(settings.paths.work_root).free < min_disk * 1024**3:
         raise ValueError(f"工作目录剩余空间不足 {min_disk} GiB，暂停准备新口袋")
 

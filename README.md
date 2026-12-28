@@ -8,8 +8,8 @@
 
 CAGenesis turns a single frozen 80M-parameter masked molecular diffusion model (**CAGenMol-2**) into an interactive drug-discovery workspace you run on your own machine. It ships in two modes that share the same local workspace (`~/.cagenesis/workspace`):
 
-- **CLI (`cagenesis`)** — a terminal-native REPL and scriptable runner with streaming output, live tool status, and slash commands (`/init`, `/pockets`, `/shortlist`, `/export`, `/studio`, `/doctor`).
-- **Local Studio (`cagenesis studio`)** — a clean local visual workspace (`http://127.0.0.1:8000`, no login required) with conversational design, 9 white-box diffusion tasks, interactive 2D atom/ring core selection, a 3D binding-site viewer with PyMOL export, and a persistent SAR shortlist table.
+- **CLI (`cagenesis`)** — a terminal-native REPL and scriptable runner with persistent prompt history, streaming output, live tool status, turn checkpoints (`/undo`, `/redo`, `/retry`, `/edit`), multimodal file attachments (`/attach`), local artifact exports (`/artifacts`, `/save`), and `/studio`.
+- **Local Studio (`cagenesis studio`)** — a clean local visual workspace (`http://127.0.0.1:8000`, no login required) with conversational design (edit-and-resend, regenerate, undo/redo, ↑/↓ prompt history, screenshot paste, one-click message/code/table copy), inline RDKit 2D figures & Matplotlib plots, downloadable PDF/HTML/SDF/CSV/PyMOL deliverables, 9 white-box diffusion tasks, interactive 2D atom/ring core selection, a 3D binding-site viewer, and a persistent SAR shortlist table.
 
 > **Bring Your Own API Key (BYOK).** CAGenesis does not bundle any LLM API key, endpoint, or proxy. Both CLI and Studio ask for your own OpenAI-compatible `Base URL`, `API Key`, and `Model` (OpenAI, DeepSeek, OpenRouter, or local vLLM/Ollama). Local generation, 2D core picking, 3D binding visualization, and SAR shortlisting also work offline without an LLM API key.
 
@@ -91,6 +91,7 @@ On top of that frozen checkpoint, **CAGenesis** compiles external drug-discovery
 - **Autonomous 3D pocket prep & binding viewer** — fetches RCSB/PDBe co-crystals or AlphaFold structures, separates cofactors from drug ligands, computes chemically validated 3D contacts (salt bridges, H-bonds, halogen bonds, $\pi$–$\pi$, cation–$\pi$, hydrophobic, steric clashes, cysteine proximity), renders interactive 3D scenes in Studio, and exports publication-ready PyMOL `.pml` scripts.
 - **Interactive 2D core picker & persistent SAR shortlist** — click atoms or rings in Studio to emit stereochemistry-aware core SMARTS, compare candidates across rounds with reference deltas (computed strictly within matching pockets), and export CSV, 3D SDF, or Markdown reports.
 - **Dual-pocket selectivity ($\Delta\Delta G$) & synthesizability** — parallel QuickVina 2 docking across primary vs. off-target/wild-type pockets, differential residue contact reporting, and RDKit BRICS retrosynthetic complexity + PubChem commercial building-block checks.
+- **Multimodal inputs, local visual rendering, & deliverable exports** — paste or attach screenshots (2D molecular structures verified with RDKit redraws, paper pages linked to PubMed/PMC, or target figures checked against PDB/Open Targets) and chemical files (`.sdf`, `.mol`, `.smi`, `.csv`), render high-resolution local RDKit 2D structure grids and Matplotlib Pareto/property charts inline, and export reports in Markdown, self-contained HTML, multi-page PDF, CSV/TSV, 3D SDF, or PyMOL `.pml`.
 
 <p align="center">
   <img src="docs/binding_3d.png" alt="3D Binding Studio on KRAS G12D 7RPZ" width="49%" />

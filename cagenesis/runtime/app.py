@@ -55,7 +55,7 @@ from .core.pocket_prep import PocketPreparer
 from .core.pocket_client import PocketClient, PocketServiceError
 from .core import visitors, auth
 
-app = FastAPI(title="CAGenesis Studio", version="2.0.0", docs_url=None if auth.ENABLED else "/docs", redoc_url=None if auth.ENABLED else "/redoc", openapi_url=None if auth.ENABLED else "/openapi.json")
+app = FastAPI(title="CAGenesis Studio", version="2.1.0", docs_url=None if auth.ENABLED else "/docs", redoc_url=None if auth.ENABLED else "/redoc", openapi_url=None if auth.ENABLED else "/openapi.json")
 app.add_middleware(visitors.WorkspaceMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -370,6 +370,10 @@ app.include_router(studio_router)
 app.include_router(auth.router)
 from .core.agent_documents import router as documents_router
 app.include_router(documents_router)
+from .core.agent_artifacts import router as artifacts_router
+app.include_router(artifacts_router)
+from .core.agent_images import router as images_router
+app.include_router(images_router)
 
 @app.get("/healthz")
 def liveness():return {"ok":True}

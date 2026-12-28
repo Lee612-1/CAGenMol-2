@@ -14,7 +14,7 @@ export default function DocumentAttachments({selected,onChange,onUpload,uploadin
   return <div className="document-library">
     <div className="document-library-heading"><b>{t('研究文档')}</b><button type="button" className="text-button" disabled={disabled||uploading} onClick={()=>input.current?.click()}>{uploading?<Loader2 size={14} className="spin"/>:<Plus size={14}/>} {t(uploading?'正在读取文件':'上传文件')}</button></div>
     <input ref={input} type="file" accept={DOCUMENT_ACCEPT} multiple hidden onChange={e=>{onUpload(Array.from(e.target.files||[]));e.target.value='';}}/>
-    <p>{t('PDF、Word 或文本 · 每个文件 ≤ 10 MB · 可直接拖入对话')}</p>
+    <p>{t('PDF、Word、文本或分子文件（SDF/MOL/SMI/CSV）· ≤ 10 MB · 可直接拖入对话')}</p>
     <div className="document-list" aria-busy={loading}>{loading&&<Loader2 size={14} className="spin"/>}{documents.map(doc=>{const attached=selected.some(x=>x.id===doc.id);return <div className="document-row" key={doc.id}><button type="button" disabled={disabled||uploading||(!attached&&selected.length>=8)} aria-pressed={attached} onClick={()=>onChange(attached?selected.filter(x=>x.id!==doc.id):[...selected,doc])}>{attached?<Check size={15}/>:<FileText size={15}/>}<span>{doc.name}<small>{doc.locator==='section'?t('{0} 段',[doc.page_count]):t('{0} 页',[doc.page_count])}{doc.truncated?' · '+t('部分内容可能截断'):''}</small></span></button><button type="button" className="icon-button" disabled={disabled||uploading} aria-label={t('删除文档 {0}',[doc.name])} onClick={()=>remove(doc)}><Trash2 size={14}/></button></div>;})}</div>
     {error&&<div className="error small" role="alert">{error}</div>}
   </div>;
