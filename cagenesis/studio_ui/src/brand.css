@@ -1,0 +1,32 @@
+.brand-lockup { display:inline-flex; align-items:center; gap:9px; color:var(--text); white-space:nowrap; flex-shrink:0; font-size:20px; }
+.brand-symbol { width:1.65em; height:1.65em; color:var(--accent); overflow:visible; flex-shrink:0; }
+.brand-symbol path { stroke:currentColor; stroke-width:1.65; stroke-linecap:round; }
+.brand-satellite,.brand-core { fill:currentColor; }
+.brand-orbit-b { opacity:.65; }
+.brand-wordmark { display:inline-flex; align-items:baseline; font-size:inherit; font-weight:600; letter-spacing:-.035em; line-height:1.15; }
+.brand-wordmark > .brand-version { position:static; font-size:.52em; font-weight:600; line-height:1; padding:0; margin-left:.35em; letter-spacing:0; color:var(--accent); transform:translateY(-.55em); }
+.brand-studio-label { font-size:9px; letter-spacing:.17em; margin-left:6px; padding-left:15px; border-left:1px solid var(--line); color:var(--muted); }
+.public-footer .brand-lockup,.account-shell .brand-lockup { font-size:20px; gap:9px; }
+.account-shell > footer > .brand-wordmark { font-size:18px; }
+.public-footer .brand-symbol { width:1.65em; height:1.65em; }
+.is-animated .brand-orbit-a { transform-origin:20px 20px; animation:brand-orbit-a 20s linear infinite; }
+.is-animated .brand-orbit-b { transform-origin:20px 20px; animation:brand-orbit-b 27s linear infinite reverse; }
+@keyframes brand-orbit-a { to { transform:rotate(360deg); } }
+@keyframes brand-orbit-b { to { transform:rotate(360deg); } }
+.login-orbit { padding:28px 0 0; width:290px; height:290px; position:relative; justify-content:center; opacity:1; }
+.login-orbit::before { content:''; position:absolute; inset:3%; border-radius:50%; background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 8%,transparent),transparent 65%); }
+.login-orbit .brand-symbol { width:220px; height:220px; }
+.login-orbit .brand-symbol path { stroke-width:.55; }
+.login-orbit .brand-core { r:1.7; }
+.login-orbit .brand-satellite { r:1.1; }
+.auth-connection-note { display:flex; align-items:center; gap:10px; justify-content:space-between; padding:12px 0; color:var(--muted); font-size:12px; line-height:1.7; }
+.auth-connection-note button,.auth-retry { white-space:nowrap; color:var(--accent); font-size:12px; }
+.auth-loading { flex-wrap:wrap; align-content:center; }
+.auth-loading .auth-retry { flex-basis:100%; text-align:center; padding:12px; }
+.login-card .auth-field-note { margin:-10px 0 14px; font-size:12px; line-height:1.7; color:var(--muted); }
+.login-card .auth-field-note.error { color:light-dark(#a42b34,#f2a0a8); background:none; border:0; padding:0; }
+.login-card input[aria-invalid="true"] { border-color:light-dark(#a42b34,#f2a0a8); }
+.registration-closed { text-align:center; color:var(--muted); font-size:12px; margin:22px 0 0; }
+@media(max-width:720px) { .brand-lockup,.public-footer .brand-lockup,.account-shell .brand-lockup { font-size:18px; gap:7px; }.brand-studio-label { display:none; }.login-orbit { display:none; } }
+@media(max-width:360px) { .public-header .brand-lockup { font-size:16px; gap:5px; }.public-header .brand-symbol { display:none; } }
+@media(prefers-reduced-motion:reduce) { .is-animated .brand-orbit-a,.is-animated .brand-orbit-b { animation:none; } }

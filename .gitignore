@@ -1,24 +1,37 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
+*.py[cod]
 *.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Local secrets & workspace state (never commit)
+.env
+.env.*
+!.env.example
+.cagenesis/
+*.sqlite3
+*.lock
+
+# Frontend dev dependencies (keep prebuilt studio_ui/dist/)
+cagenesis/studio_ui/node_modules/
+
+# Model checkpoints & large data artifacts
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.lmdb
+*.mdb
+*.parquet
+*.sdf
+*.pdbqt
 runs/
+out/
+logs/
 wandb/
+.DS_Store

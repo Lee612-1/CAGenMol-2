@@ -1,0 +1,3798 @@
+{
+  "联系我们": [
+    "Contact us",
+    "お問い合わせ"
+  ],
+  "服务连接失败：": [
+    "Service connection failed: ",
+    "サービスに接続できません："
+  ],
+  "展开导航": [
+    "Open navigation",
+    "ナビゲーションを開く"
+  ],
+  "模型在线": [
+    "Model online",
+    "モデル稼働中"
+  ],
+  "连接服务中": [
+    "Connecting",
+    "接続中"
+  ],
+  "个任务进行中": [
+    " active tasks",
+    " 件実行中"
+  ],
+  "使用指南": [
+    "Guide",
+    "使い方"
+  ],
+  "研究方法": [
+    "Research",
+    "研究手法"
+  ],
+  "关闭导航": [
+    "Close navigation",
+    "ナビゲーションを閉じる"
+  ],
+  "个人工作区": [
+    "Personal workspace",
+    "マイワークスペース"
+  ],
+  "新建对话": [
+    "New conversation",
+    "新しい会話"
+  ],
+  "我的对话": [
+    "Conversations",
+    "会話履歴"
+  ],
+  "从一个问题开始。": [
+    "Start with a question.",
+    "質問から始めましょう。"
+  ],
+  "对话记录会保存在这里。": [
+    "Your conversations appear here.",
+    "会話履歴がここに保存されます。"
+  ],
+  "对话": [
+    "Conversation",
+    "会話"
+  ],
+  "选择模型任务": [
+    "Choose a task",
+    "タスクを選択"
+  ],
+  "最近任务": [
+    "Recent tasks",
+    "最近のタスク"
+  ],
+  "还没有运行任务。": [
+    "No tasks yet.",
+    "タスクはまだありません。"
+  ],
+  " · {0} 个": [
+    " · {0} molecules",
+    " · {0} 件"
+  ],
+  "生成 · 预测 · 优化": [
+    "Generate · Predict · Optimize",
+    "生成 · 予測 · 最適化"
+  ],
+  "统一分子推断工作台": [
+    "Unified molecular inference",
+    "統合分子推論ワークスペース"
+  ],
+  "快速上手": [
+    "Get started",
+    "はじめに"
+  ],
+  "选择你的设计方式": [
+    "Your way to design",
+    "分子設計を始める"
+  ],
+  "从想法到分子。": [
+    "From ideas to molecules.",
+    "アイデアから分子へ。"
+  ],
+  "共享算力 · 独立记录": [
+    "Shared compute · Private history",
+    "共有計算資源 · 個別の履歴"
+  ],
+  "本机工作区": [
+    "Local workspace",
+    "ローカルワークスペース"
+  ],
+  "工作模式": [
+    "Workspace mode",
+    "作業モード"
+  ],
+  "对话模式": [
+    "Conversation mode",
+    "会話モード"
+  ],
+  "对话设计": [
+    "Design with an agent",
+    "対話で設計"
+  ],
+  "描述目标，让助手选择方法、调用模型并解读结果。": [
+    "Describe your goal. The assistant selects tools, runs the model and interprets results.",
+    "目標を伝えると、アシスタントが手法を選び、モデルを実行して結果を解説します。"
+  ],
+  "任务模式": [
+    "Task mode",
+    "タスクモード"
+  ],
+  "任务工作台": [
+    "Task workbench",
+    "タスクワークベンチ"
+  ],
+  "选择七类模型任务，直接控制输入、性质与采样参数。": [
+    "Choose from seven tasks. Set inputs, properties and sampling parameters.",
+    "7 種類のタスクから選び、入力・物性・サンプリングを設定できます。"
+  ],
+  "连续对话 · 工具调用 · 结果解释": [
+    "Conversation · Tools · Interpretation",
+    "会話 · ツール実行 · 結果の解説"
+  ],
+  "精确输入 · 可重复计算 · 结果导出": [
+    "Control inputs · Reproduce · Export",
+    "入力の設定 · 再現可能な計算 · エクスポート"
+  ],
+  "更换任务": [
+    "Change task",
+    "タスクを変更"
+  ],
+  "关闭错误提示": [
+    "Dismiss error",
+    "エラーを閉じる"
+  ],
+  "对话设计区域": [
+    "Agent workspace",
+    "対話設計エリア"
+  ],
+  "任务参数区域": [
+    "Task parameters",
+    "タスク設定エリア"
+  ],
+  "计算结果用于研究探索，不等同于实验活性。": [
+    "For research exploration; computational results do not establish experimental activity.",
+    "研究探索用です。計算結果は実験的な活性を示すものではありません。"
+  ],
+  "关闭说明": [
+    "Close guide",
+    "説明を閉じる"
+  ],
+  "从第一个分子开始": [
+    "Start with your first molecule",
+    "最初の分子から始める"
+  ],
+  "适合从想法出发。直接说「生成几个 QED 较高的分子」，助手会设置参数、调用真实模型，再解释结果。": [
+    " helps turn ideas into experiments. Ask for molecules with high QED; the assistant sets parameters, runs the model and explains the results.",
+    "では、アイデアを言葉で伝えます。「QED の高い分子を生成して」と入力すると、設定・モデル実行・結果の解説まで行います。"
+  ],
+  "适合已经确定实验输入和参数的情况。": [
+    " gives you direct control when your inputs and parameters are already defined.",
+    "では、入力やパラメータを直接指定できます。"
+  ],
+  "选择模式。": [
+    "Choose a mode. ",
+    "モードを選択。"
+  ],
+  "使用顶部两张模式卡。任务工作台左侧列出七类任务；对话模式左侧可新建或恢复历史对话。": [
+    "Use the two mode cards above. Task mode lists seven tasks; agent mode lets you create or resume conversations.",
+    "上部の 2 つのカードで切り替えます。タスクモードでは 7 種類のタスク、会話モードでは新規・過去の会話を選べます。"
+  ],
+  "准备输入。": [
+    "Prepare inputs. ",
+    "入力を準備。"
+  ],
+  "性质预测支持逐行 SMILES 或 .smi / .txt 文件。口袋任务需要 PDB / mmCIF 结构及配体或中心坐标，不接受蛋白序列直接折叠。": [
+    "Enter one SMILES per line or upload a .smi / .txt file. Pocket tasks require PDB / mmCIF structures and a ligand or center coordinates, rather than protein sequences.",
+    "物性予測は 1 行 1 SMILES、または .smi / .txt ファイルに対応します。ポケットタスクには PDB / mmCIF 構造とリガンドまたは中心座標が必要です。配列の構造予測は行いません。"
+  ],
+  "查看结构。": [
+    "Inspect structures. ",
+    "構造を確認。"
+  ],
+  "点击结果卡打开二维图、可旋转三维构象、计算与预测性质；完成对接后还可查看受体和配体姿态。": [
+    "Open a result card to inspect 2D structures, rotatable 3D conformers and properties. Docked results also include receptor and ligand poses.",
+    "結果カードから 2D 構造、回転可能な 3D 配座、計算・予測物性を確認できます。ドッキング後は受容体とリガンドのポーズも表示できます。"
+  ],
+  "继续优化。": [
+    "Keep refining. ",
+    "最適化を続ける。"
+  ],
+  "在分子详情选择「在对话中使用」，或直接引用同一对话中的候选编号。": [
+    "Select “Use in conversation” in molecule details, or refer to a candidate number in the same conversation.",
+    "分子の詳細から「会話で使用」を選ぶか、同じ会話内で候補番号を指定してください。"
+  ],
+  "保存结果。": [
+    "Save results. ",
+    "結果を保存。"
+  ],
+  "支持 CSV、完整 JSON、SDF 和对接复合物下载。服务器版本按浏览器隔离记录，清除 Cookie 或更换浏览器后会进入新工作区。": [
+    "Download CSV, full JSON, SDF and docked complexes. History belongs to this browser; clearing cookies or using another browser creates a new workspace.",
+    "CSV、完全な JSON、SDF、ドッキング複合体を保存できます。履歴はブラウザごとに分離され、Cookie の削除やブラウザの変更で新しいワークスペースになります。"
+  ],
+  "GPU 任务按队列顺序运行；停止请求在当前计算步骤结束后生效。LLM 对话需要访问配置的外部服务，二维和三维显示资源均在本地。": [
+    "Tasks share a bounded queue with capacity reserved for short requests. Cancellation releases the task worker. Conversations use the configured LLM service; visualization assets are served locally.",
+    "短いタスク用の枠を確保した上限付きキューで実行します。キャンセルすると計算プロセスを解放します。会話には設定済みの LLM サービスを使用し、可視化用の素材はローカルで配信します。"
+  ],
+  "分子、连续性质与三维口袋被表示为统一的 wrapped SAFE 序列。通过推断时的掩码模式，同一个模型完成生成、预测与部分条件推断。": [
+    "Molecules, continuous properties and 3D pockets share one wrapped SAFE sequence. Inference-time masking selects generation, prediction or partially conditioned inference in the same model.",
+    "分子・連続物性・3D ポケットを単一の wrapped SAFE 系列で表現します。推論時のマスクを変えることで、同じモデルが生成・予測・部分条件付き推論を行います。"
+  ],
+  "AdaFO 迭代遮蔽与重建局部片段；AdaFO-S 结合目标显著性、性质预测、不确定性与相似度进行定向编辑。": [
+    "AdaFO repeatedly masks and rebuilds local fragments. AdaFO-S uses target saliency, property predictions, uncertainty and similarity for directional editing.",
+    "AdaFO は局所フラグメントを反復的にマスク・再構築します。AdaFO-S は目標への寄与度、物性予測、不確実性、類似度を用いて方向性のある編集を行います。"
+  ],
+  "界面展示真实推断结果。未达到目标的优化会如实标记，论文汇总指标不作为单次任务保证。": [
+    "Results come from actual inference. Unsuccessful optimizations are labeled; aggregate paper metrics do not guarantee individual outcomes.",
+    "実際の推論結果を表示します。目標未達はそのまま示し、論文の集計値は個々の結果を保証しません。"
+  ],
+  "帮我生成 4 个类药小分子，QED 在 0.6–0.9 之间": [
+    "Generate 4 drug-like small molecules with QED between 0.6 and 0.9.",
+    "QED が 0.6〜0.9 の薬物らしい低分子を 4 個生成してください。"
+  ],
+  "预测阿司匹林的性质：CC(=O)Oc1ccccc1C(=O)O": [
+    "Predict the properties of aspirin: CC(=O)Oc1ccccc1C(=O)O",
+    "アスピリンの物性を予測してください：CC(=O)Oc1ccccc1C(=O)O"
+  ],
+  "我有一个分子，想降低脂溶性，应该怎么做？": [
+    "I have a molecule and want to reduce its lipophilicity. How should I start?",
+    "手元の分子の脂溶性を下げたいです。どう進めればよいですか？"
+  ],
+  "分子设计助手": [
+    "Molecular design assistant",
+    "分子設計アシスタント"
+  ],
+  "由你的想法开始": [
+    "Start with an idea",
+    "アイデアから始める"
+  ],
+  "你想设计什么样的分子？": [
+    "What would you like to design?",
+    "どんな分子を設計しますか？"
+  ],
+  "用日常语言描述目标。我会帮你选择任务、设置条件，并一起解读结果。": [
+    "Describe your goal in your own words. I will help choose a task, set conditions and interpret the results.",
+    "目標を普段の言葉で伝えてください。タスク選択、条件設定、結果の解釈をお手伝いします。"
+  ],
+  "可以继续说「优化第一个」或「再降低一点 logP」。": [
+    "Try following up with “optimize the first one” or “reduce logP a little more”.",
+    "「1 番目を最適化して」「logP をもう少し下げて」と続けられます。"
+  ],
+  "准备模型调用": [
+    "Preparing model call",
+    "モデル呼び出しを準備中"
+  ],
+  "完成": [
+    "Done",
+    "完了"
+  ],
+  "运行中": [
+    "Running",
+    "実行中"
+  ],
+  "已停止": [
+    "Stopped",
+    "停止済み"
+  ],
+  "失败": [
+    "Failed",
+    "失敗"
+  ],
+  "查看任务结果中的候选 {0}": [
+    "View candidate {0} in task results",
+    "タスク結果の候補 {0} を表示"
+  ],
+  "候选 {0}": [
+    "Candidate {0}",
+    "候補 {0}"
+  ],
+  "查看任务与分子结果": [
+    "View task and molecules",
+    "タスクと分子結果を表示"
+  ],
+  "正在理解目标或等待模型结果": [
+    "Thinking or waiting for model results",
+    "目標を確認中、またはモデルの結果待ち"
+  ],
+  "已选择分子": [
+    "Selected molecule",
+    "選択した分子"
+  ],
+  "已附加分子": [
+    "Molecule attached",
+    "分子を添付済み"
+  ],
+  "移除附加分子": [
+    "Remove attached molecule",
+    "添付した分子を削除"
+  ],
+  "向分子设计助手发送消息": [
+    "Message the molecular design assistant",
+    "分子設計アシスタントへのメッセージ"
+  ],
+  "例如：生成几个分子量较小、容易合成的分子…": [
+    "For example: generate small molecules that are easy to synthesize…",
+    "例：分子量が小さく、合成しやすい分子を生成して…"
+  ],
+  "附加蛋白口袋": [
+    "Attach a protein pocket",
+    "タンパク質ポケットを添付"
+  ],
+  "已附加口袋": [
+    "Pocket attached",
+    "ポケット添付済み"
+  ],
+  "附加口袋": [
+    "Attach pocket",
+    "ポケットを添付"
+  ],
+  "停止对话": [
+    "Stop conversation",
+    "会話を停止"
+  ],
+  "发送消息": [
+    "Send message",
+    "メッセージを送信"
+  ],
+  "Enter 发送 · Shift + Enter 换行 · 分子与对话内容会发送给配置的 LLM 服务": [
+    "Enter to send · Shift + Enter for a new line · Molecules and messages are sent to the configured LLM service",
+    "Enter で送信 · Shift + Enter で改行 · 分子と会話内容は設定済みの LLM サービスに送信されます"
+  ],
+  "LLM 未配置，请在本地环境中设置 API key": [
+    "LLM unavailable: configure the service API key",
+    "LLM 未設定：サービスの API キーを設定してください"
+  ],
+  "最多": [
+    "Up to ",
+    "最大"
+  ],
+  "个候选": [
+    " candidates",
+    " 件の候補"
+  ],
+  "轮": [
+    " rounds",
+    " 回"
+  ],
+  "无法读取受体结构": [
+    "Unable to load receptor structure",
+    "受容体構造を読み込めません"
+  ],
+  "三维构象生成失败，请使用二维结构查看": [
+    "3D conformer generation failed. The 2D view is available.",
+    "3D 配座を生成できませんでした。2D 構造をご利用ください。"
+  ],
+  "正在构建三维视图": [
+    "Building 3D view",
+    "3D ビューを作成中"
+  ],
+  "重置视角": [
+    "Reset view",
+    "視点をリセット"
+  ],
+  "拖动旋转 · 滚轮缩放": [
+    "Drag to rotate · Scroll to zoom",
+    "ドラッグで回転 · スクロールで拡大縮小"
+  ],
+  "浏览器未允许复制，请选中上方 SMILES 手动复制。": [
+    "Copying was blocked. Select the SMILES above and copy it manually.",
+    "コピーが許可されていません。上の SMILES を選択して手動でコピーしてください。"
+  ],
+  "候选": [
+    "candidates",
+    "候補"
+  ],
+  "关闭分子详情": [
+    "Close molecule details",
+    "分子の詳細を閉じる"
+  ],
+  "二维结构": [
+    "2D structure",
+    "2D 構造"
+  ],
+  "三维构象": [
+    "3D conformer",
+    "3D 配座"
+  ],
+  "对接姿态": [
+    "Docking pose",
+    "ドッキングポーズ"
+  ],
+  "候选 {0} 的二维分子结构": [
+    "2D structure of candidate {0}",
+    "候補 {0} の 2D 分子構造"
+  ],
+  "QVina 对接姿态 · 预测结合模式": [
+    "QVina docking pose · Predicted binding mode",
+    "QVina ドッキングポーズ · 予測結合様式"
+  ],
+  "RDKit ETKDG 三维构象 · 非对接姿态": [
+    "RDKit ETKDG conformer · Not a docking pose",
+    "RDKit ETKDG 配座 · ドッキングポーズではありません"
+  ],
+  "RDKit 二维分子图 · 原子与化学键": [
+    "RDKit 2D depiction · Atoms and bonds",
+    "RDKit 2D 分子図 · 原子と化学結合"
+  ],
+  "已复制": [
+    "Copied",
+    "コピー済み"
+  ],
+  "复制 SMILES": [
+    "Copy SMILES",
+    "SMILES をコピー"
+  ],
+  "性质": [
+    "Property",
+    "物性"
+  ],
+  "RDKit 计算": [
+    "RDKit calculation",
+    "RDKit 計算値"
+  ],
+  "模型预测 / 已知值": [
+    "Prediction / Observed",
+    "予測値 / 既知の値"
+  ],
+  "标准差 σ": [
+    "Std. deviation σ",
+    "標準偏差 σ"
+  ],
+  "已知": [
+    " Observed",
+    " 既知"
+  ],
+  "σ 与 confidence 为模型内部不确定性指标，不等于实验成功概率。": [
+    "σ and confidence describe model uncertainty, not the probability of experimental success.",
+    "σ と confidence はモデル内部の不確実性指標であり、実験成功の確率ではありません。"
+  ],
+  "· 目标": [
+    " · Target ",
+    " · 目標"
+  ],
+  "更接近目标": [
+    "Closer to target",
+    "目標に近づきました"
+  ],
+  "未改善目标距离": [
+    "No improvement toward target",
+    "目標への改善なし"
+  ],
+  "· 相似度": [
+    " · Similarity ",
+    " · 類似度"
+  ],
+  "下载 SDF": [
+    "Download SDF",
+    "SDF をダウンロード"
+  ],
+  "受体复合物 PDB": [
+    "Receptor complex PDB",
+    "受容体複合体 PDB"
+  ],
+  "在对话中使用": [
+    "Use in conversation",
+    "会話で使用"
+  ],
+  "中心需要三个数值，例如 12.4, -3.2, 8.1": [
+    "Enter three center coordinates, e.g. 12.4, -3.2, 8.1",
+    "中心座標を 3 つ入力してください。例：12.4, -3.2, 8.1"
+  ],
+  "蛋白口袋": [
+    "Protein pocket",
+    "タンパク質ポケット"
+  ],
+  "选择已准备的口袋": [
+    "Select a prepared pocket",
+    "準備済みポケットを選択"
+  ],
+  "未附加口袋": [
+    "No pocket attached",
+    "ポケット未添付"
+  ],
+  "手动中心": [
+    "Manual center",
+    "指定した中心"
+  ],
+  "已就绪 · 中心": [
+    " ready · Center ",
+    " 準備完了 · 中心"
+  ],
+  "收起": [
+    "Collapse",
+    "折りたたむ"
+  ],
+  "添加蛋白结构": [
+    "Add protein structure",
+    "タンパク質構造を追加"
+  ],
+  "PDB 编号": [
+    "PDB ID",
+    "PDB ID"
+  ],
+  "本地文件": [
+    "Local file",
+    "ローカルファイル"
+  ],
+  "选择 .pdb / .cif / .mmcif": [
+    "Choose .pdb / .cif / .mmcif",
+    ".pdb / .cif / .mmcif を選択"
+  ],
+  "配体残基名（可选）": [
+    "Ligand residue name (optional)",
+    "リガンド残基名（任意）"
+  ],
+  "例如 SAH": [
+    "e.g. SAH",
+    "例：SAH"
+  ],
+  "链（可选）": [
+    "Chain (optional)",
+    "鎖（任意）"
+  ],
+  "配体残基编号（可选）": [
+    "Ligand residue number (optional)",
+    "リガンド残基番号（任意）"
+  ],
+  "例如 1429": [
+    "e.g. 1429",
+    "例：1429"
+  ],
+  "默认以最大配体的中心定义口袋。有多个配体时，可指定残基与链，或直接指定坐标。": [
+    "The largest ligand defines the pocket center by default. Specify a residue and chain, or coordinates, to select a different site.",
+    "既定では最大のリガンドの中心を使用します。残基と鎖、または座標を指定して別の部位を選択できます。"
+  ],
+  "手动指定口袋中心": [
+    "Set pocket center manually",
+    "ポケット中心を手動指定"
+  ],
+  "中心 X, Y, Z（Å）": [
+    "Center X, Y, Z (Å)",
+    "中心 X, Y, Z（Å）"
+  ],
+  "对接盒边长（Å）": [
+    "Docking box size (Å)",
+    "ドッキングボックスの辺長（Å）"
+  ],
+  "正在解析与编码口袋…": [
+    "Parsing and encoding pocket…",
+    "ポケットを解析・エンコード中…"
+  ],
+  "准备口袋": [
+    "Prepare pocket",
+    "ポケットを準備"
+  ],
+  "输入的是蛋白三维结构。CAGenMol 不执行序列折叠。通过 PDB ID 获取结构需要联网。": [
+    "Provide a 3D protein structure. CAGenMol does not fold sequences. Fetching a PDB ID requires internet access.",
+    "タンパク質の 3D 構造を入力してください。配列の構造予測は行いません。PDB ID からの取得にはネット接続が必要です。"
+  ],
+  "分子结果": [
+    "Molecular results",
+    "分子の結果"
+  ],
+  "导出 CSV": [
+    "Export CSV",
+    "CSV をエクスポート"
+  ],
+  "停止任务": [
+    "Stop task",
+    "タスクを停止"
+  ],
+  "等待你的第一个结果": [
+    "Your first result starts here",
+    "最初の結果を待っています"
+  ],
+  "发送一条设计目标，或运行一个模型任务。": [
+    "Describe a design goal or run a model task.",
+    "設計目標を送信するか、モデルタスクを実行してください。"
+  ],
+  "结果将以可交互的分子结构展示在这里。": [
+    "Explore the resulting molecular structures here.",
+    "結果の分子構造をここで操作できます。"
+  ],
+  "描述或设置目标": [
+    "Set your goal",
+    "目標を設定"
+  ],
+  "运行真实模型": [
+    "Run the model",
+    "モデルを実行"
+  ],
+  "查看与继续优化": [
+    "Inspect and refine",
+    "確認して最適化"
+  ],
+  "类骨架": [
+    " scaffolds",
+    " 種の骨格"
+  ],
+  "秒": [
+    " s",
+    " 秒"
+  ],
+  "搜索结果 SMILES": [
+    "Search result SMILES",
+    "結果の SMILES を検索"
+  ],
+  "搜索 SMILES…": [
+    "Search SMILES…",
+    "SMILES を検索…"
+  ],
+  "结果排序": [
+    "Sort results",
+    "結果の並べ替え"
+  ],
+  "默认排序": [
+    "Default order",
+    "既定の順序"
+  ],
+  "QED 从高到低": [
+    "QED: high to low",
+    "QED：高い順"
+  ],
+  "SA 从低到高": [
+    "SA: low to high",
+    "SA：低い順"
+  ],
+  "对接分数从低到高": [
+    "Docking: low to high",
+    "ドッキングスコア：低い順"
+  ],
+  "卡片视图": [
+    "Card view",
+    "カード表示"
+  ],
+  "表格视图": [
+    "Table view",
+    "テーブル表示"
+  ],
+  "没有符合条件的分子": [
+    "No matching molecules",
+    "該当する分子はありません"
+  ],
+  "候选 {0} 二维分子图": [
+    "Candidate {0} 2D depiction",
+    "候補 {0} の 2D 分子図"
+  ],
+  "接近目标": [
+    "Closer to target",
+    "目標に近づきました"
+  ],
+  "未改善": [
+    "No improvement",
+    "改善なし"
+  ],
+  "起始分子": [
+    "Starting molecule",
+    "初期分子"
+  ],
+  "结构": [
+    "Structure",
+    "構造"
+  ],
+  "查看候选 {0}": [
+    "View candidate {0}",
+    "候補 {0} を表示"
+  ],
+  "分子结构": [
+    "Molecular structure",
+    "分子構造"
+  ],
+  "上一页": [
+    "Previous",
+    "前へ"
+  ],
+  "下一页": [
+    "Next",
+    "次へ"
+  ],
+  "数值为 RDKit 计算；点击结构查看模型预测与不确定性。": [
+    "Values calculated with RDKit. Open a structure for model predictions and uncertainty.",
+    "数値は RDKit の計算値です。構造を開くとモデル予測と不確実性を確認できます。"
+  ],
+  "完整 JSON ↗": [
+    "Full JSON ↗",
+    "完全な JSON ↗"
+  ],
+  "查看优化轨迹 ·": [
+    "Optimization trajectory · ",
+    "最適化の推移 ·"
+  ],
+  "条记录": [
+    " records",
+    " 件の記録"
+  ],
+  "第": [
+    "Iteration ",
+    "第"
+  ],
+  "性质值 {0} · 相似度 {1}": [
+    "Property {0} · Similarity {1}",
+    "物性値 {0} · 類似度 {1}"
+  ],
+  "候选 {0} · 可行 {1}": [
+    "Candidates {0} · Feasible {1}",
+    "候補 {0} · 実行可能 {1}"
+  ],
+  "文件过大，请最多提交 100 条 SMILES": [
+    "File too large. Submit at most 100 SMILES.",
+    "ファイルが大きすぎます。SMILES は最大 100 件です。"
+  ],
+  "起始 SMILES（可选）": [
+    "Starting SMILES (optional)",
+    "初期 SMILES（任意）"
+  ],
+  "分子 SMILES · 每行一个": [
+    "Molecular SMILES · One per line",
+    "分子 SMILES · 1 行に 1 件"
+  ],
+  "起始分子 SMILES": [
+    "Starting molecule SMILES",
+    "初期分子の SMILES"
+  ],
+  "填入阿司匹林": [
+    "Use aspirin",
+    "アスピリンを入力"
+  ],
+  "留空从新分子出发；填入 SMILES 则围绕该分子局部优化": [
+    "Leave empty to start from new molecules, or enter a SMILES for local optimization.",
+    "空欄なら新規分子から開始します。SMILES を入力するとその分子を局所最適化します。"
+  ],
+  "例如 CC(=O)Oc1ccccc1C(=O)O": [
+    "e.g. CC(=O)Oc1ccccc1C(=O)O",
+    "例：CC(=O)Oc1ccccc1C(=O)O"
+  ],
+  "导入 .smi / .txt（首列 SMILES）": [
+    "Import .smi / .txt (SMILES in first column)",
+    ".smi / .txt を読み込み（先頭列に SMILES）"
+  ],
+  "已知性质（可选）": [
+    "Known properties (optional)",
+    "既知の物性（任意）"
+  ],
+  "性质目标": [
+    "Property targets",
+    "物性の目標"
+  ],
+  "全部清除": [
+    "Clear all",
+    "すべてクリア"
+  ],
+  "留空时预测全部性质；已知值会作为条件，不计为模型预测。": [
+    "Leave empty to predict all properties. Known values act as conditions and are not model predictions.",
+    "空欄ならすべての物性を予測します。既知の値は条件として扱い、予測値には含めません。"
+  ],
+  "{0} 条件类型": [
+    "{0} condition type",
+    "{0} 条件の種類"
+  ],
+  "不指定": [
+    "Unspecified",
+    "指定なし"
+  ],
+  "固定值": [
+    "Fixed value",
+    "固定値"
+  ],
+  "区间": [
+    "Range",
+    "範囲"
+  ],
+  "{0} 目标值": [
+    "{0} target value",
+    "{0} 目標値"
+  ],
+  "{0} 最小值": [
+    "{0} minimum",
+    "{0} 最小値"
+  ],
+  "{0} 最大值": [
+    "{0} maximum",
+    "{0} 最大値"
+  ],
+  "条件引导生成，不保证每个候选均达到目标。区间目标按生成批次抽样。": [
+    "Conditions guide generation but do not guarantee every candidate meets the target. Range targets are sampled per batch.",
+    "条件は生成を誘導しますが、すべての候補の目標達成を保証しません。範囲目標はバッチごとにサンプリングします。"
+  ],
+  "编辑性质": [
+    "Property to edit",
+    "編集する物性"
+  ],
+  "目标值": [
+    "Target value",
+    "目標値"
+  ],
+  "编辑目标值": [
+    "Editing target value",
+    "編集の目標値"
+  ],
+  "优化轮数": [
+    "Optimization rounds",
+    "最適化の回数"
+  ],
+  "最低相似度": [
+    "Minimum similarity",
+    "最低類似度"
+  ],
+  "分子对接": [
+    "Molecular docking",
+    "分子ドッキング"
+  ],
+  "不对接 · 仅生成候选": [
+    "No docking · Generate only",
+    "ドッキングなし · 生成のみ"
+  ],
+  "快速对接 · QVina": [
+    "Fast docking · QVina",
+    "高速ドッキング · QVina"
+  ],
+  "完整评分 · QVina / Smina / GNINA": [
+    "Full scoring · QVina / Smina / GNINA",
+    "全スコア · QVina / Smina / GNINA"
+  ],
+  "返回候选数": [
+    "Candidates to return",
+    "返す候補数"
+  ],
+  "生成候选池": [
+    "Generation pool",
+    "生成候補プール"
+  ],
+  "高级参数": [
+    "Advanced settings",
+    "詳細設定"
+  ],
+  "随机种子": [
+    "Random seed",
+    "乱数シード"
+  ],
+  "采样温度": [
+    "Sampling temperature",
+    "サンプリング温度"
+  ],
+  "条件引导强度": [
+    "Guidance scale",
+    "条件誘導の強さ"
+  ],
+  "每轮子代 / 母体": [
+    "Children per parent / round",
+    "親分子・各ラウンドあたりの子候補数"
+  ],
+  "启用药化结构过滤": [
+    "Enable medicinal chemistry filters",
+    "医薬品化学フィルターを適用"
+  ],
+  "运行": [
+    "Run ",
+    "実行："
+  ],
+  "使用本机模型计算 · 任务按顺序排队": [
+    "Model inference · Bounded queue with short-task priority",
+    "モデル推論 · 短いタスク用の枠を確保したキュー"
+  ],
+  "切换夜间模式": [
+    "Switch to dark mode",
+    "ダークモードに切り替え"
+  ],
+  "切换日间模式": [
+    "Switch to light mode",
+    "ライトモードに切り替え"
+  ],
+  "主导航": [
+    "Main navigation",
+    "メインナビゲーション"
+  ],
+  "面向下一次分子发现。": [
+    "For the next molecular discovery.",
+    "次の分子発見に向けて。"
+  ],
+  "统一分子推断模型": [
+    "Unified molecular inference",
+    "統合分子推論モデル"
+  ],
+  "让分子设计，": [
+    "Molecular design.",
+    "分子設計に、"
+  ],
+  "多一种可能。": [
+    "More possibilities.",
+    "新たな可能性を。"
+  ],
+  "从一个想法，到一个新分子。": [
+    "From an idea to a new molecule.",
+    "ひとつのアイデアから、新しい分子へ。"
+  ],
+  "在同一个模型中，探索生成、预测与优化。": [
+    "Explore generation, prediction and optimization in one model.",
+    "ひとつのモデルで、生成・予測・最適化を探求。"
+  ],
+  "进入 Studio": [
+    "Open Studio",
+    "Studio を開く"
+  ],
+  "了解这项研究": [
+    "Explore the research",
+    "研究について"
+  ],
+  "为研究而构建。向探索者开放。": [
+    "Built for research. Open to exploration.",
+    "研究のために。探求するすべての人に。"
+  ],
+  "一个模型，贯穿设计过程。": [
+    "One model. Throughout the design process.",
+    "ひとつのモデルで、設計の全体を。"
+  ],
+  "统一序列": [
+    "Unified sequence",
+    "統一された系列"
+  ],
+  "连续物性": [
+    "Continuous properties",
+    "連続物性"
+  ],
+  "推断任务": [
+    "Inference tasks",
+    "推論タスク"
+  ],
+  "把注意力，留给发现。": [
+    "Focus on discovery.",
+    "発見に、集中できる。"
+  ],
+  "复杂的模型能力，清晰的研究路径。": [
+    "Powerful inference. A clear path to exploration.",
+    "高度な推論を、わかりやすい研究の道筋に。"
+  ],
+  "让想法开始计算。": [
+    "Put ideas in motion.",
+    "アイデアを、計算へ。"
+  ],
+  "用自然语言提出目标，或精确设置每个参数。分子生成、性质预测与结构优化，在一个工作台完成。": [
+    "Describe a goal or fine-tune every parameter. Generate molecules, predict properties and optimize structures in one workspace.",
+    "言葉で目標を伝えるか、パラメータを細かく設定。分子生成、物性予測、構造最適化をひとつの場所で。"
+  ],
+  "打开工作台": [
+    "Launch the workspace",
+    "ワークスペースを開く"
+  ],
+  "一种表征，多种推断。": [
+    "One representation. Many tasks.",
+    "ひとつの表現から、多彩な推論。"
+  ],
+  "了解统一序列、掩码扩散，以及 AdaFO 如何在推断时编辑分子。": [
+    "Discover unified sequences, masked diffusion and inference-time molecular editing with AdaFO.",
+    "統一系列、マスク拡散、AdaFO による推論時の分子編集について紹介します。"
+  ],
+  "阅读研究介绍": [
+    "Read the research overview",
+    "研究紹介を読む"
+  ],
+  "从理解，到复现。": [
+    "From insight to reproduction.",
+    "理解から、再現へ。"
+  ],
+  "查看模型代码、训练配置与评估脚本，构建你的下一项研究。": [
+    "Explore model code, training configurations and evaluation scripts for your next study.",
+    "モデルのコード、学習設定、評価スクリプトを次の研究へ。"
+  ],
+  "探索 GitHub": [
+    "Explore GitHub",
+    "GitHub を見る"
+  ],
+  "下一次发现，从这里开始。": [
+    "Your next discovery starts here.",
+    "次の発見は、ここから。"
+  ],
+  "开始探索": [
+    "Start exploring",
+    "探索を始める"
+  ],
+  "统一的分子语言": [
+    "A unified molecular language",
+    "統一された分子言語"
+  ],
+  "用掩码选择任务": [
+    "Choose tasks through masking",
+    "マスクでタスクを選ぶ"
+  ],
+  "固定已知信息，重建未知部分。分子、性质和口袋之间的条件关系，在推断时确定。": [
+    "Keep known information fixed and reconstruct what is missing. Set conditioning relationships between molecules, properties and pockets at inference time.",
+    "既知の情報を固定し、未知の部分を再構築。分子・物性・ポケット間の条件関係を推論時に設定します。"
+  ],
+  "在局部编辑中寻找方向": [
+    "Direction through local editing",
+    "局所編集に方向性を"
+  ],
+  "返回主页": [
+    "Back to home",
+    "ホームに戻る"
+  ],
+  "将分子设计，重新表述为掩码分子推断。": [
+    "Recasting drug design as masked molecular inference.",
+    "分子設計を、マスク分子推論として捉え直す。"
+  ],
+  "一个统一的掩码扩散分子语言模型，在相同的序列表示中连接生成、预测与优化。通过改变推断条件，探索不同的分子设计问题。": [
+    "A unified masked-diffusion molecular language model connects generation, prediction and optimization in one sequence representation. Different inference conditions open up different molecular design tasks.",
+    "統一されたマスク拡散分子言語モデルが、同じ系列表現で生成・予測・最適化を結びます。推論条件を変えることで、多様な分子設計問題を探索できます。"
+  ],
+  "七种任务，同一工作台。": [
+    "Seven tasks. One workspace.",
+    "7 つのタスク。ひとつの場所で。"
+  ],
+  "在 Studio 中体验": [
+    "Try it in Studio",
+    "Studio で試す"
+  ],
+  "查看源代码": [
+    "View source code",
+    "ソースコードを見る"
+  ],
+  "从零生成": [
+    "De novo generation",
+    "新規分子生成"
+  ],
+  "性质条件生成": [
+    "Property-conditioned design",
+    "物性条件付き生成"
+  ],
+  "性质预测": [
+    "Property prediction",
+    "物性予測"
+  ],
+  "口袋条件生成": [
+    "Pocket-conditioned design",
+    "ポケット条件付き生成"
+  ],
+  "联合条件生成": [
+    "Joint conditioning",
+    "複合条件付き生成"
+  ],
+  "定向性质编辑": [
+    "Directional property editing",
+    "目標物性に向けた編集"
+  ],
+  "口袋优化": [
+    "Pocket optimization",
+    "ポケット向け最適化"
+  ],
+  "探索新的分子，无需提供起始结构。": [
+    "Explore new molecules without a starting structure.",
+    "初期構造を指定せず、新しい分子を探索します。"
+  ],
+  "给定一种或多种性质，让模型生成候选分子。": [
+    "Guide candidate generation with one or more properties.",
+    "ひとつ以上の物性を指定して候補分子を生成します。"
+  ],
+  "输入 SMILES，预测五种性质及模型不确定性。": [
+    "Enter SMILES to predict five properties and model uncertainty.",
+    "SMILES から 5 種類の物性とモデルの不確実性を予測します。"
+  ],
+  "上传蛋白结构，围绕指定结合口袋生成分子。": [
+    "Upload a protein structure to generate molecules for a binding pocket.",
+    "タンパク質構造から指定ポケット向けの分子を生成します。"
+  ],
+  "同时考虑蛋白口袋与分子性质目标。": [
+    "Combine protein pocket context with property targets.",
+    "タンパク質ポケットと物性目標を同時に考慮します。"
+  ],
+  "从已有分子出发，局部编辑并保留结构相似性。": [
+    "Edit a starting molecule locally while preserving structural similarity.",
+    "既存分子の構造類似性を保ちながら局所編集します。"
+  ],
+  "通过多轮片段编辑与对接评分优化候选分子。": [
+    "Refine candidates through fragment editing and docking scores.",
+    "フラグメント編集とドッキング評価を繰り返して候補を最適化します。"
+  ],
+  "类药性 · 越高越好": [
+    "Drug-likeness · Higher is better",
+    "薬物らしさ · 高いほど良好"
+  ],
+  "合成难度 · 越低越容易": [
+    "Synthetic difficulty · Lower is easier",
+    "合成難易度 · 低いほど容易"
+  ],
+  "脂溶性": [
+    "Lipophilicity",
+    "脂溶性"
+  ],
+  "分子量 · Da": [
+    "Molecular weight · Da",
+    "分子量 · Da"
+  ],
+  "摩尔折射率": [
+    "Molar refractivity",
+    "モル屈折率"
+  ],
+  "排队中": [
+    "Queued",
+    "待機中"
+  ],
+  "已完成": [
+    "Completed",
+    "完了"
+  ],
+  "未完成": [
+    "Incomplete",
+    "未完了"
+  ],
+  "计算服务就绪": [
+    "Compute service ready",
+    "計算サービス稼働中"
+  ],
+  "运行 {0} / {1} · 等待 {2}": [
+    "Running {0} / {1} · Queued {2}",
+    "実行中 {0} / {1} · 待機 {2}"
+  ],
+  "保留显存安全余量，等待已有计算完成": [
+    "Preserving GPU memory headroom; waiting for active tasks",
+    "GPU メモリの余裕を確保するため、実行中タスクの完了待ち"
+  ],
+  "服务正在迁移，请稍后重试": [
+    "Service maintenance in progress. Please retry shortly.",
+    "サービス調整中です。しばらくしてから再試行してください。"
+  ],
+  "当前显卡有其他用户的计算任务，暂停启动新计算": [
+    "Other users are computing on this GPU. New tasks are paused.",
+    "他のユーザーが GPU を使用中のため、新規計算を一時停止しています。"
+  ],
+  "原有任务恢复计算，暂缓本服务计算以保留算力": [
+    "Other workloads have resumed. Our compute tasks are temporarily paused.",
+    "他の処理が再開したため、本サービスの計算を一時停止しています。"
+  ],
+  "显存余量不足，等待资源释放": [
+    "Waiting for GPU memory headroom",
+    "GPU メモリの空き待ち"
+  ],
+  "服务器可用内存不足 32 GiB，等待资源释放": [
+    "Waiting for server memory headroom",
+    "サーバーメモリの空き待ち"
+  ],
+  "工作目录剩余空间不足 20 GiB，暂停新计算": [
+    "Storage headroom is low. New tasks are paused.",
+    "ストレージの空きが少ないため、新規計算を一時停止しています。"
+  ],
+  "暂时无法确认服务器资源，等待检查恢复": [
+    "Resource checks are temporarily unavailable. Waiting to resume.",
+    "資源の状態を確認できないため、再開を待っています。"
+  ],
+  "加载模型中": [
+    "Loading model",
+    "モデル読み込み中"
+  ],
+  "正在生成分子": [
+    "Generating molecules",
+    "分子を生成中"
+  ],
+  "正在预测性质": [
+    "Predicting properties",
+    "物性を予測中"
+  ],
+  "正在进行对接": [
+    "Docking molecules",
+    "ドッキング中"
+  ],
+  "账户设置": [
+    "Account settings",
+    "アカウント設定"
+  ],
+  "登录": [
+    "Sign in",
+    "ログイン"
+  ],
+  "正在验证登录…": [
+    "Checking your session…",
+    "ログインを確認中…"
+  ],
+  "探索，从这里继续。": [
+    "Your next discovery awaits.",
+    "探索の続きを、ここから。"
+  ],
+  "登录后，开启你的分子设计工作区。": [
+    "Sign in to your molecular design workspace.",
+    "ログインして分子設計ワークスペースを開きます。"
+  ],
+  "创建账户": [
+    "Create an account",
+    "アカウントを作成"
+  ],
+  "欢迎回来": [
+    "Welcome back",
+    "おかえりなさい"
+  ],
+  "使用管理员提供的邀请码注册。": [
+    "Register with an invitation from the administrator.",
+    "管理者からの招待コードで登録してください。"
+  ],
+  "输入账户信息，继续你的研究。": [
+    "Sign in to continue your research.",
+    "ログインして研究を続けましょう。"
+  ],
+  "用户名": [
+    "Username",
+    "ユーザー名"
+  ],
+  "3–32 位字母、数字或下划线": [
+    "3–32 letters, numbers or underscores",
+    "英数字・アンダースコア 3〜32 文字"
+  ],
+  "密码": [
+    "Password",
+    "パスワード"
+  ],
+  "至少 8 位": [
+    "At least 8 characters",
+    "8 文字以上"
+  ],
+  "邀请码": [
+    "Invitation code",
+    "招待コード"
+  ],
+  "请输入有效邀请码": [
+    "Enter a valid invitation code",
+    "有効な招待コードを入力"
+  ],
+  "注册并进入 Studio": [
+    "Register and open Studio",
+    "登録して Studio を開く"
+  ],
+  "登录并进入 Studio": [
+    "Sign in to Studio",
+    "Studio にログイン"
+  ],
+  "已有账户？返回登录": [
+    "Already registered? Sign in",
+    "アカウントをお持ちですか？ログイン"
+  ],
+  "有邀请码？创建账户": [
+    "Have an invitation? Create an account",
+    "招待コードをお持ちですか？アカウント作成"
+  ],
+  "仅限授权用户使用计算与对话服务。": [
+    "Compute and conversation services require authorized access.",
+    "計算・会話サービスは許可されたユーザーのみ利用できます。"
+  ],
+  "账户设置与使用额度": [
+    "Account settings and usage",
+    "アカウント設定と使用量"
+  ],
+  "今日 LLM 请求": [
+    "LLM requests today",
+    "本日の LLM リクエスト"
+  ],
+  "今日模型任务": [
+    "Model tasks today",
+    "本日のモデルタスク"
+  ],
+  "额度按 UTC 日期重置；LLM 重试也计入请求次数。": [
+    "Limits reset by UTC date. LLM retries also count toward usage.",
+    "UTC の日付でリセットされます。LLM の再試行も回数に含まれます。"
+  ],
+  "修改密码": [
+    "Change password",
+    "パスワードを変更"
+  ],
+  "修改后，其他设备上的登录将失效。": [
+    "Changing your password signs out other devices.",
+    "変更すると他の端末のログインが無効になります。"
+  ],
+  "当前密码": [
+    "Current password",
+    "現在のパスワード"
+  ],
+  "新密码": [
+    "New password",
+    "新しいパスワード"
+  ],
+  "保存密码": [
+    "Save password",
+    "パスワードを保存"
+  ],
+  "密码已更新": [
+    "Password updated",
+    "パスワードを更新しました"
+  ],
+  "管理后台": [
+    "Administration",
+    "管理画面"
+  ],
+  "退出登录": [
+    "Sign out",
+    "ログアウト"
+  ],
+  "LLM 每日限额": [
+    "Daily LLM limit",
+    "1 日の LLM 上限"
+  ],
+  "模型每日限额": [
+    "Daily model task limit",
+    "1 日のモデルタスク上限"
+  ],
+  "启用账户": [
+    "Enable account",
+    "アカウントを有効化"
+  ],
+  "启用": [
+    "Enabled",
+    "有効"
+  ],
+  "保存": [
+    "Save",
+    "保存"
+  ],
+  "设置已保存": [
+    "Settings saved",
+    "設定を保存しました"
+  ],
+  "仅管理员可操作": [
+    "Administrator access required",
+    "管理者のみ操作できます"
+  ],
+  "管理访问权限与计算预算。": [
+    "Manage access and compute budgets.",
+    "アクセス権と計算予算を管理します。"
+  ],
+  "全站控制": [
+    "Service controls",
+    "サービス全体の設定"
+  ],
+  "今日全站 LLM 请求": [
+    "Total LLM requests today",
+    "本日の全体 LLM リクエスト"
+  ],
+  "注册方式": [
+    "Registration policy",
+    "登録方法"
+  ],
+  "关闭注册": [
+    "Registration closed",
+    "登録を停止"
+  ],
+  "仅凭邀请码注册": [
+    "Invitation only",
+    "招待コードのみ"
+  ],
+  "全站 LLM 每日限额": [
+    "Global daily LLM limit",
+    "全体の 1 日 LLM 上限"
+  ],
+  "允许 LLM 对话": [
+    "Enable LLM conversations",
+    "LLM 会話を有効化"
+  ],
+  "保存设置": [
+    "Save settings",
+    "設定を保存"
+  ],
+  "全站额度和个人额度同时生效；关闭对话后模型任务仍可使用。": [
+    "Global and per-user limits both apply. Model tasks remain available when conversations are paused.",
+    "全体と個人の上限を同時に適用します。会話を停止してもモデルタスクは利用できます。"
+  ],
+  "每个邀请码限注册 1 人，7 天有效。生成后仅显示一次，请自行保存。": [
+    "Each code admits one user and expires in 7 days. It is shown only once; save it after creation.",
+    "各コードは 1 人用で、有効期限は 7 日間です。生成時のみ表示されるので保存してください。"
+  ],
+  "生成邀请码": [
+    "Create invitation",
+    "招待コードを生成"
+  ],
+  "复制邀请码": [
+    "Copy invitation code",
+    "招待コードをコピー"
+  ],
+  "请选中邀请码手动复制": [
+    "Select the invitation code and copy it manually.",
+    "招待コードを選択して手動でコピーしてください。"
+  ],
+  "有效至": [
+    "Expires",
+    "有効期限"
+  ],
+  "撤销": [
+    "Revoke",
+    "無効化"
+  ],
+  "用户与额度": [
+    "Users and limits",
+    "ユーザーと上限"
+  ],
+  "LLM / 天": [
+    "LLM / day",
+    "LLM / 日"
+  ],
+  "任务 / 天": [
+    "Tasks / day",
+    "タスク / 日"
+  ],
+  "状态": [
+    "Status",
+    "状態"
+  ],
+  "最近安全记录": [
+    "Recent security events",
+    "最近のセキュリティ記録"
+  ],
+  "时间": [
+    "Time",
+    "日時"
+  ],
+  "操作": [
+    "Action",
+    "操作"
+  ],
+  "注册": [
+    "Registration",
+    "登録"
+  ],
+  "创建邀请码": [
+    "Invitation created",
+    "招待コード作成"
+  ],
+  "撤销邀请码": [
+    "Invitation revoked",
+    "招待コード無効化"
+  ],
+  "更新用户": [
+    "User updated",
+    "ユーザー更新"
+  ],
+  "更新策略": [
+    "Policy updated",
+    "ポリシー更新"
+  ],
+  "请先登录": [
+    "Please sign in first.",
+    "ログインしてください。"
+  ],
+  "用户名或密码不正确": [
+    "Incorrect username or password.",
+    "ユーザー名またはパスワードが正しくありません。"
+  ],
+  "注册未开放或邀请码无效": [
+    "Registration is closed or the invitation is invalid.",
+    "登録が停止中、または招待コードが無効です。"
+  ],
+  "用户名不可用": [
+    "Username unavailable.",
+    "このユーザー名は使用できません。"
+  ],
+  "当前密码不正确": [
+    "Current password is incorrect.",
+    "現在のパスワードが正しくありません。"
+  ],
+  "不能停用当前管理员": [
+    "You cannot disable your own administrator account.",
+    "現在の管理者アカウントは無効化できません。"
+  ],
+  "认证服务繁忙，请稍后重试": [
+    "Authentication is busy. Please try again shortly.",
+    "認証サービスが混雑しています。しばらくしてから再試行してください。"
+  ],
+  "请求过于频繁，请稍后重试": [
+    "Too many requests. Please try again later.",
+    "リクエストが多すぎます。しばらくしてから再試行してください。"
+  ],
+  "账号不可用，请重新登录": [
+    "Account unavailable. Please sign in again.",
+    "アカウントを利用できません。再度ログインしてください。"
+  ],
+  "管理员已暂停对话服务": [
+    "The administrator has paused conversations.",
+    "管理者が会話サービスを一時停止しました。"
+  ],
+  "今日使用额度已用完，请明天再试或联系管理员": [
+    "Daily limit reached. Try tomorrow or contact the administrator.",
+    "本日の上限に達しました。明日再試行するか、管理者にお問い合わせください。"
+  ],
+  "请求来源无效": [
+    "Invalid request origin.",
+    "リクエスト元が無効です。"
+  ],
+  "会话验证失败，请刷新页面": [
+    "Session validation failed. Refresh the page.",
+    "セッションの検証に失敗しました。ページを更新してください。"
+  ],
+  "请求内容过大": [
+    "Request is too large.",
+    "リクエストが大きすぎます。"
+  ],
+  "对话上下文已满，请新建对话": [
+    "This conversation is full. Start a new conversation.",
+    "会話の上限に達しました。新しい会話を作成してください。"
+  ],
+  "服务正在维护，请稍后再试": [
+    "Service maintenance in progress. Please try again shortly.",
+    "サービス調整中です。しばらくしてから再試行してください。"
+  ],
+  "任务队列已满，或当前工作区已有 3 个任务等待完成，请稍后再试": [
+    "The queue is full, or you already have 3 active tasks. Please try again later.",
+    "キューが満杯、または実行待ちタスクが 3 件あります。しばらくしてから再試行してください。"
+  ],
+  "长任务队列已满，请稍后提交；性质预测和小批量生成仍可使用": [
+    "The long-task queue is full. Predictions and small generation tasks remain available.",
+    "長時間タスクのキューが満杯です。物性予測と小規模生成は利用できます。"
+  ],
+  "口袋准备繁忙，请稍后重试": [
+    "Pocket preparation is busy. Please retry shortly.",
+    "ポケット準備が混雑しています。しばらくしてから再試行してください。"
+  ],
+  "三维构象服务繁忙，请稍后重试": [
+    "3D conformer generation is busy. Please retry shortly.",
+    "3D 配座生成が混雑しています。しばらくしてから再試行してください。"
+  ],
+  "当前工作区已有对话运行中，或服务繁忙，请等待该轮完成": [
+    "A conversation is already running, or the service is busy. Wait for the current turn to finish.",
+    "会話が実行中、またはサービスが混雑しています。完了までお待ちください。"
+  ],
+  "GPU 任务采用有上限的队列，保留短任务通道；停止后会释放该任务的计算进程。LLM 对话使用配置的外部服务，二维和三维显示资源均在本地。": [
+    "GPU tasks use a bounded queue with capacity reserved for short requests. Cancellation releases the worker. Conversations use the configured LLM service; visualization assets are served locally.",
+    "短いタスク用の枠を確保したキューで GPU タスクを実行します。停止すると計算プロセスを解放します。会話には設定済みの LLM サービスを使用し、可視化用の素材はローカルで配信します。"
+  ],
+  "支持 CSV、完整 JSON、SDF 和对接复合物下载。登录后记录保存在你的账户工作区，可在不同浏览器登录后继续使用。": [
+    "Download CSV, full JSON, SDF and docked complexes. Results belong to your account; sign in from another browser to continue.",
+    "CSV、完全な JSON、SDF、ドッキング複合体を保存できます。履歴はアカウントに保存され、別のブラウザでもログインして続行できます。"
+  ],
+  "正在编辑分子": [
+    "Editing molecules",
+    "分子を編集中"
+  ],
+  "正在优化分子": [
+    "Optimizing molecules",
+    "分子を最適化中"
+  ],
+  "本轮没有找到满足相似度约束的新结构，保留起始分子作为基线。可增加轮数或降低相似度。": [
+    "No new structure met the similarity constraint. The starting molecule is retained as a baseline. Try more rounds or a lower similarity threshold.",
+    "類似度条件を満たす新規構造が得られず、初期分子を基準として保持しました。回数を増やすか、類似度条件を緩めてください。"
+  ],
+  "部分候选对接失败；缺失评分和姿态不代表结合活性。": [
+    "Some candidates failed docking. Missing scores or poses do not establish binding activity.",
+    "一部の候補でドッキングに失敗しました。スコアやポーズの欠損は結合活性を示しません。"
+  ],
+  "GNINA 未返回 CNN 分数；可用结果中保留 QVina / Smina 分数。": [
+    "GNINA returned no CNN score; available QVina / Smina scores are retained.",
+    "GNINA の CNN スコアがありません。得られた QVina / Smina のスコアを保持しています。"
+  ],
+  "没有获得有效候选。请放宽条件、关闭结构过滤或增加候选池后重试。": [
+    "No valid candidates were obtained. Relax conditions, disable structural filtering or increase the pool.",
+    "有効な候補が得られませんでした。条件を緩める、構造フィルターを外す、候補プールを増やすなどして再試行してください。"
+  ],
+  "请求最多 {0} 个候选，本次获得 {1} 个；不使用重复或示例分子补齐。": [
+    "Requested up to {0} candidates; obtained {1}. No duplicates or examples were added.",
+    "最大 {0} 件の要求に対して {1} 件の候補が得られました。重複やサンプル分子で補完していません。"
+  ],
+  "此任务需要 SMILES": [
+    "This task requires SMILES.",
+    "このタスクには SMILES が必要です。"
+  ],
+  "请先准备蛋白口袋": [
+    "Prepare a protein pocket first.",
+    "先にタンパク質ポケットを準備してください。"
+  ],
+  "请至少设置一个性质目标": [
+    "Set at least one property target.",
+    "少なくともひとつの物性目標を設定してください。"
+  ],
+  "编辑目标超出性质范围": [
+    "Editing target is outside the property range.",
+    "編集目標が物性の範囲外です。"
+  ],
+  "固定目标需要 value": [
+    "A fixed target requires a value.",
+    "固定目標には値が必要です。"
+  ],
+  "范围需要 lo <= hi": [
+    "The lower bound must not exceed the upper bound.",
+    "下限は上限以下にしてください。"
+  ],
+  "拖动或使用方向键旋转分子；空格暂停，Home 复位。": [
+    "Drag or use the arrow keys to rotate. Space pauses; Home resets.",
+    "ドラッグまたは矢印キーで回転。スペースで一時停止、Home でリセット。"
+  ],
+  "拖动旋转": [
+    "Drag to rotate",
+    "ドラッグで回転"
+  ],
+  "自动旋转": [
+    "Auto rotate",
+    "自動回転"
+  ],
+  "暂停旋转": [
+    "Pause rotation",
+    "回転を一時停止"
+  ],
+  "复位视角": [
+    "Reset view",
+    "視点をリセット"
+  ],
+  "探索产品": [
+    "Explore the experience",
+    "機能を見る"
+  ],
+  "让想法，": [
+    "Give your ideas",
+    "アイデアを、"
+  ],
+  "有形。": [
+    "a shape.",
+    "かたちに。"
+  ],
+  "描述目标。探索结构。开启下一步。": [
+    "Describe a goal. Explore a structure. Take the next step.",
+    "目標を伝え、構造を探り、次の一歩へ。"
+  ],
+  "每一处细节，": [
+    "Every detail.",
+    "細部まで、"
+  ],
+  "看得清。": [
+    "In clear view.",
+    "見えてくる。"
+  ],
+  "从三维结构到分子性质，直观比较。": [
+    "Explore structures in 3D. Compare their properties.",
+    "三次元構造から分子特性まで、直感的に比較。"
+  ],
+  "向你的目标，": [
+    "Closer to",
+    "目標へ、"
+  ],
+  "更近一步。": [
+    "your next discovery.",
+    "もう一歩。"
+  ],
+  "设定条件，继续优化。每一步都能回看。": [
+    "Set your conditions. Refine your molecules. Revisit every step.",
+    "条件を設定し、さらに最適化。すべての過程を振り返れます。"
+  ],
+  "结构示例": [
+    "Reference structure",
+    "構造サンプル"
+  ],
+  "选择示例分子": [
+    "Choose a reference molecule",
+    "サンプル分子を選択"
+  ],
+  "阿司匹林": [
+    "Aspirin",
+    "アスピリン"
+  ],
+  "布洛芬": [
+    "Ibuprofen",
+    "イブプロフェン"
+  ],
+  "示例数值由 RDKit 计算": [
+    "Reference properties calculated with RDKit",
+    "サンプル値は RDKit による計算値"
+  ],
+  "下一种可能，": [
+    "The next possibility",
+    "次の可能性は、"
+  ],
+  "从你开始。": [
+    "starts with you.",
+    "あなたから。"
+  ],
+  "工作区": [
+    "Workspace",
+    "ワークスペース"
+  ],
+  "工作台": [
+    "Studio",
+    "スタジオ"
+  ],
+  "选择任务": [
+    "Choose a task",
+    "タスクを選択"
+  ],
+  "描述你的目标，或从下面的示例开始。": [
+    "Describe your goal, or start with an example below.",
+    "目標を入力するか、下の例から始めましょう。"
+  ],
+  "结果将在这里显示": [
+    "Your results appear here",
+    "結果がここに表示されます"
+  ],
+  "运行任务后，查看分子结构与性质。": [
+    "Run a task to explore molecular structures and properties.",
+    "タスクを実行すると、分子構造と特性を確認できます。"
+  ],
+  "通过顶部切换对话设计与任务工作台。左侧可选择任务或恢复历史对话。": [
+    "Switch between chat and tasks at the top. Use the sidebar to choose a task or reopen a conversation.",
+    "上部で対話とタスクを切り替え、左側でタスクの選択や過去の対話の再開ができます。"
+  ],
+  "让药物分子设计，": [
+    "Drug molecule design.",
+    "創薬分子設計に、"
+  ],
+  "了解研究": [
+    "Explore the research",
+    "研究について"
+  ],
+  "继续探索": [
+    "Keep exploring",
+    "さらに見る"
+  ],
+  "拖动旋转，点击聚散；方向键旋转，空格暂停，Home 复位。": [
+    "Drag to rotate, click to disperse or gather. Arrow keys rotate, Space pauses, Home resets.",
+    "ドラッグで回転、クリックで分散・集合。矢印キーで回転、スペースで停止、Homeでリセット。"
+  ],
+  "切换分子": [
+    "Next molecule",
+    "次の分子"
+  ],
+  "凝聚分子": [
+    "Gather molecule",
+    "分子を集める"
+  ],
+  "分散分子": [
+    "Disperse molecule",
+    "分子を分散"
+  ],
+  "播放动画": [
+    "Play animation",
+    "アニメーション再生"
+  ],
+  "暂停动画": [
+    "Pause animation",
+    "アニメーション停止"
+  ],
+  "拖动旋转 · 点击聚散": [
+    "Drag to rotate · Click to disperse",
+    "ドラッグで回転 · クリックで分散・集合"
+  ],
+  "登录服务暂时无法连接，请稍后重试。": [
+    "The sign-in service is temporarily unreachable. Please try again shortly.",
+    "ログインサービスに接続できません。しばらくしてから再試行してください。"
+  ],
+  "重新连接": [
+    "Reconnect",
+    "再接続"
+  ],
+  "登录后，开启你的药物分子设计工作区。": [
+    "Sign in to your drug molecule design workspace.",
+    "ログインして創薬分子設計を始めましょう。"
+  ],
+  "注册暂未开放": [
+    "Registration is currently closed",
+    "現在、新規登録は受け付けていません"
+  ],
+  "收起工作区": [
+    "Collapse workspace",
+    "ワークスペースを折りたたむ"
+  ],
+  "展开工作区": [
+    "Expand workspace",
+    "ワークスペースを開く"
+  ],
+  "调整工作面板与结果面板的宽度": [
+    "Resize workspace and results panels",
+    "操作・結果パネルの幅を調整"
+  ],
+  "对乙酰氨基酚": [
+    "Acetaminophen",
+    "アセトアミノフェン"
+  ],
+  "西地那非": [
+    "Sildenafil",
+    "シルデナフィル"
+  ],
+  "注册账户": [
+    "Create an account",
+    "アカウント登録"
+  ],
+  "密码至少 8 位，须包含大写字母、小写字母和数字。": [
+    "Use at least 8 characters, including uppercase and lowercase letters and a number.",
+    "パスワードは8文字以上で、英大文字・英小文字・数字を含めてください。"
+  ],
+  "正在检查用户名…": [
+    "Checking username…",
+    "ユーザー名を確認しています…"
+  ],
+  "该用户名可以使用": [
+    "This username is available",
+    "このユーザー名は使用できます"
+  ],
+  "该用户名已被注册，请换一个。": [
+    "This username is already taken. Please choose another.",
+    "このユーザー名は登録済みです。別の名前を入力してください。"
+  ],
+  "暂时无法检查用户名，提交注册时将再次验证。": [
+    "Unable to check right now. We will check again when you register.",
+    "現在ユーザー名を確認できません。登録時に再度確認します。"
+  ],
+  "伊马替尼": [
+    "Imatinib",
+    "イマチニブ"
+  ],
+  "阿托伐他汀": [
+    "Atorvastatin",
+    "アトルバスタチン"
+  ],
+  "索磷布韦": [
+    "Sofosbuvir",
+    "ソホスブビル"
+  ],
+  "至少 8 位，含大小写字母和数字": [
+    "8+ chars · A–Z, a–z and 0–9",
+    "8文字以上・大小英字と数字"
+  ],
+  "研究介绍": [
+    "Research",
+    "研究紹介"
+  ],
+  "描述你的目标，开启分子设计。": [
+    "Define your goal. Begin your molecular design.",
+    "目標を描き、分子設計をはじめよう。"
+  ],
+  "与 AI 共创，": [
+    "Create with AI.",
+    "AIとともに、"
+  ],
+  "在迭代中进化。": [
+    "Iterate. Evolve.",
+    "反復から進化へ。"
+  ],
+  "打开 Studio，设计你的下一个分子。": [
+    "Open Studio. Design your next molecule.",
+    "Studioを開いて、次の分子をデザイン。"
+  ],
+  "研究文档": [
+    "Research documents",
+    "研究資料"
+  ],
+  "上传 PDF": [
+    "Upload PDF",
+    "PDF をアップロード"
+  ],
+  "正在读取 PDF": [
+    "Reading PDF",
+    "PDF を読み込み中"
+  ],
+  "请上传不超过 10 MB 的 PDF": [
+    "Choose a PDF up to 10 MB",
+    "10 MB 以下の PDF を選択してください"
+  ],
+  "文档上传失败": [
+    "Document upload failed",
+    "資料をアップロードできませんでした"
+  ],
+  "PDF ≤ 10 MB · 最多读取前 150 页 · 暂不支持扫描件 OCR": [
+    "PDF ≤ 10 MB · First 150 pages · Scanned PDFs need a text layer",
+    "PDF ≤ 10 MB・先頭 150 ページまで・スキャン PDF は文字レイヤーが必要です"
+  ],
+  "{0} 页": [
+    "{0} pages",
+    "{0} ページ"
+  ],
+  "部分内容可能截断": [
+    "Some content may be truncated",
+    "一部の内容が省略される場合があります"
+  ],
+  "删除文档 {0}": [
+    "Delete document {0}",
+    "資料 {0} を削除"
+  ],
+  "移除附件": [
+    "Remove attachment",
+    "添付を解除"
+  ],
+  "文档": [
+    "Documents",
+    "資料"
+  ],
+  "联网": [
+    "Search",
+    "検索"
+  ],
+  "联网检索": [
+    "Search scientific sources online",
+    "科学情報をオンラインで検索"
+  ],
+  "允许隔离代码计算": [
+    "Allow isolated Python calculations",
+    "隔離環境での Python 計算を許可"
+  ],
+  "检索蛋白与文献": [
+    "Searching proteins and literature",
+    "タンパク質と文献を検索"
+  ],
+  "核对研究来源": [
+    "Checking research sources",
+    "研究情報の出典を確認"
+  ],
+  "阅读研究文档": [
+    "Reading research documents",
+    "研究資料を読む"
+  ],
+  "隔离 Python 计算": [
+    "Isolated Python calculation",
+    "隔離環境での Python 計算"
+  ],
+  "查看代码": [
+    "View code",
+    "コードを表示"
+  ],
+  "查看摘录": [
+    "View excerpt",
+    "抜粋を表示"
+  ],
+  "{0} · 第 {1} 页": [
+    "{0} · Page {1}",
+    "{0}・{1} ページ"
+  ],
+  "计算输出": [
+    "Calculation output",
+    "計算結果"
+  ],
+  "没有标准输出": [
+    "No standard output",
+    "標準出力なし"
+  ],
+  "执行未正常完成，请查看错误信息": [
+    "Execution failed; see the error details",
+    "実行に失敗しました。エラー内容をご確認ください"
+  ],
+  "正在研究目标或执行工具": [
+    "Researching your goal or running tools",
+    "目標を調査、またはツールを実行中"
+  ],
+  "Enter 发送 · Shift + Enter 换行 · 对话与读取的文档摘录会发送给 AI 服务，检索词会发送给科学数据源": [
+    "Enter to send · Shift + Enter for a new line · Chats and document excerpts are sent to the AI service; search terms to scientific sources",
+    "Enter で送信・Shift + Enter で改行・対話と資料の抜粋は AI サービスへ、検索語は科学データベースへ送信されます"
+  ],
+  "隔离执行环境暂不可用，请稍后重试": [
+    "The isolated runtime is unavailable. Please try again later.",
+    "隔離実行環境は現在利用できません。後ほど再度お試しください。"
+  ],
+  "文档不存在": [
+    "Document not found",
+    "資料が見つかりません"
+  ],
+  "文档空间已满，请先删除不需要的文件": [
+    "Document storage is full. Delete unused files first.",
+    "資料の保存容量が不足しています。不要なファイルを削除してください。"
+  ],
+  "PDF 最大为 10 MB": [
+    "PDF files must be no larger than 10 MB",
+    "PDF は 10 MB 以下にしてください"
+  ],
+  "请上传有效的 PDF 文件": [
+    "Please upload a valid PDF file",
+    "有効な PDF ファイルをアップロードしてください"
+  ],
+  "PDF 无法读取；请使用未加密、含文字层的有效 PDF": [
+    "Could not read the PDF. Use an unencrypted PDF with a text layer.",
+    "PDF を読み取れません。暗号化されておらず、文字レイヤーのある PDF を使用してください。"
+  ],
+  "此 PDF 未识别到文字，请上传含文字层的版本；暂不支持扫描件 OCR": [
+    "No text was found. Upload a PDF with a text layer; OCR is not supported yet.",
+    "文字を検出できませんでした。文字レイヤーのある PDF を使用してください。OCR は未対応です。"
+  ],
+  "文档与代码服务繁忙，请稍后重试": [
+    "Document and code tools are busy. Please try again shortly.",
+    "資料・コード処理が混み合っています。少し後に再度お試しください。"
+  ],
+  "研究数据源暂时无法连接，请稍后重试": [
+    "Research sources are temporarily unavailable. Please try again later.",
+    "研究データソースに接続できません。後ほど再度お試しください。"
+  ],
+  "请根据已完成工具的结果继续回答，不要重复计算。": [
+    "Continue the answer using the completed tool results. Do not repeat any computations.",
+    "完了したツールの結果を使って回答を続けてください。計算は繰り返さないでください。"
+  ],
+  "继续生成回答（不重复计算）": [
+    "Continue answer without rerunning tools",
+    "再計算せずに回答を続ける"
+  ],
+  "文件上传失败，请稍后重试": [
+    "File upload failed. Please try again.",
+    "アップロードに失敗しました。もう一度お試しください。"
+  ],
+  "正在读取文件": [
+    "Reading file",
+    "ファイルを読み込み中"
+  ],
+  "上传文件": [
+    "Upload files",
+    "ファイルを追加"
+  ],
+  "PDF、Word 或文本 · 每个文件 ≤ 10 MB · 可直接拖入对话": [
+    "PDF, Word or text · Up to 10 MB each · Drop into chat",
+    "PDF・Word・テキスト · 1件10 MBまで · チャットにドロップ"
+  ],
+  "{0} 段": [
+    "{0} sections",
+    "{0} セクション"
+  ],
+  "{0} · 第 {1} 段": [
+    "{0} · Section {1}",
+    "{0} · セクション {1}"
+  ],
+  "请等待当前操作完成后再添加附件": [
+    "Wait for the current operation before adding files.",
+    "処理が完了してからファイルを追加してください。"
+  ],
+  "支持 PDF、Word、文本，以及 PDB / CIF 结构文件": [
+    "Use PDF, Word, text, or PDB / CIF structure files.",
+    "PDF・Word・テキスト、PDB / CIF 構造ファイルに対応しています。"
+  ],
+  "每次只能附加一个蛋白结构": [
+    "Add one protein structure at a time.",
+    "タンパク質構造は1件ずつ追加してください。"
+  ],
+  "每轮最多附加 8 份文档": [
+    "Attach up to 8 documents per message.",
+    "1つのメッセージに最大8件まで添付できます。"
+  ],
+  "文档最大 10 MB，蛋白结构最大 20 MB": [
+    "Documents: up to 10 MB. Protein structures: up to 20 MB.",
+    "文書は10 MB、タンパク質構造は20 MBまでです。"
+  ],
+  "松开以添加附件": [
+    "Drop to attach",
+    "ドロップして添付"
+  ],
+  "文档或 PDB / CIF 蛋白结构": [
+    "Documents or PDB / CIF protein structures",
+    "文書または PDB / CIF タンパク質構造"
+  ],
+  "请选择 PDB、CIF 或 mmCIF 结构文件": [
+    "Choose a PDB, CIF or mmCIF structure file.",
+    "PDB・CIF・mmCIF 構造ファイルを選択してください。"
+  ],
+  "选择或拖入 .pdb / .cif / .mmcif": [
+    "Choose or drop .pdb / .cif / .mmcif",
+    "選択またはドロップ：.pdb / .cif / .mmcif"
+  ],
+  "结构已上传，确认配体或中心后准备口袋": [
+    "Structure uploaded. Confirm the ligand or center, then prepare the pocket.",
+    "構造をアップロードしました。リガンドまたは中心を確認し、ポケットを準備してください。"
+  ],
+  "正在上传结构…": [
+    "Uploading structure…",
+    "構造をアップロード中…"
+  ],
+  "Enter 发送 · Shift + Enter 换行": [
+    "Enter to send · Shift + Enter for a new line",
+    "Enter で送信 · Shift + Enter で改行"
+  ],
+  "文档最大为 10 MB": [
+    "Documents must be 10 MB or smaller.",
+    "文書は10 MB以下にしてください。"
+  ],
+  "文件内容为空": [
+    "The file is empty.",
+    "ファイルが空です。"
+  ],
+  "文件内容与扩展名不匹配": [
+    "The file content does not match its extension.",
+    "ファイルの内容と拡張子が一致しません。"
+  ],
+  "文件无法读取，请使用未加密的有效 Word 或文本文件": [
+    "Unable to read this file. Use a valid, unencrypted Word or text document.",
+    "読み取れません。有効で暗号化されていない Word またはテキスト文書をご使用ください。"
+  ],
+  "文件中未识别到可读取的文字": [
+    "No readable text was found in the file.",
+    "ファイルに読み取り可能なテキストがありません。"
+  ],
+  "Word 读取环境暂不可用": [
+    "Word reading is temporarily unavailable.",
+    "Word の読み取り機能は一時的に利用できません。"
+  ],
+  "支持 PDF、Word、TXT、Markdown、CSV、TSV 和 JSON 文件": [
+    "Supported files: PDF, Word, TXT, Markdown, CSV, TSV and JSON.",
+    "PDF・Word・TXT・Markdown・CSV・TSV・JSON に対応しています。"
+  ],
+  "任务历史": [
+    "Task history",
+    "タスク履歴"
+  ],
+  "已置顶": [
+    "Pinned",
+    "固定済み"
+  ],
+  "管理 {0}": [
+    "Manage {0}",
+    "{0} の管理"
+  ],
+  "历史记录操作": [
+    "History actions",
+    "履歴の操作"
+  ],
+  "置顶": [
+    "Pin",
+    "固定"
+  ],
+  "取消置顶": [
+    "Unpin",
+    "固定を解除"
+  ],
+  "重命名": [
+    "Rename",
+    "名前を変更"
+  ],
+  "导出 JSON": [
+    "Export JSON",
+    "JSON をエクスポート"
+  ],
+  "导出 Markdown": [
+    "Export Markdown",
+    "Markdown をエクスポート"
+  ],
+  "删除": [
+    "Delete",
+    "削除"
+  ],
+  "请先停止运行再删除": [
+    "Stop the running operation before deleting.",
+    "実行を停止してから削除してください。"
+  ],
+  "删除历史记录": [
+    "Delete history",
+    "履歴を削除"
+  ],
+  "名称": [
+    "Name",
+    "名前"
+  ],
+  "关闭": [
+    "Close",
+    "閉じる"
+  ],
+  "取消": [
+    "Cancel",
+    "キャンセル"
+  ],
+  "确认删除": [
+    "Delete permanently",
+    "削除する"
+  ],
+  "删除这段对话？独立任务和文档库中的文件会保留。": [
+    "Delete this conversation? Independent tasks and library documents will remain.",
+    "この会話を削除しますか？独立したタスクと文書ライブラリのファイルは残ります。"
+  ],
+  "删除这项任务及结果？对话中已有的文字会保留。": [
+    "Delete this task and its results? Text already in conversations will remain.",
+    "このタスクと結果を削除しますか？会話内の既存の文章は残ります。"
+  ],
+  "此任务结果已删除": [
+    "These task results have been deleted.",
+    "このタスクの結果は削除されました。"
+  ],
+  "名称不能为空": [
+    "The name cannot be empty.",
+    "名前を入力してください。"
+  ],
+  "请先停止任务并等待结束后再删除": [
+    "Stop the task and wait for it to finish before deleting.",
+    "タスクを停止し、終了を待ってから削除してください。"
+  ],
+  "请先停止对话并等待结束后再删除": [
+    "Stop the conversation and wait for it to finish before deleting.",
+    "会話の処理を停止し、終了を待ってから削除してください。"
+  ],
+  "此任务仍被运行中的对话使用，请稍后删除": [
+    "This task is still in use by an active conversation. Try deleting it later.",
+    "進行中の会話がこのタスクを使用しています。後で削除してください。"
+  ],
+  "添加附件后，描述你想分析的问题。": [
+    "Add your files, then describe what you want to explore.",
+    "ファイルを追加し、分析したい内容を入力してください。"
+  ],
+  "执行计划": [
+    "Execution plan",
+    "実行計画"
+  ],
+  "执行中": [
+    "In progress",
+    "実行中"
+  ],
+  "条件已验证": [
+    "Criteria verified",
+    "条件を検証済み"
+  ],
+  "计划已完成": [
+    "Plan completed",
+    "計画完了"
+  ],
+  "目标尚未完成": [
+    "Goal incomplete",
+    "目標未達"
+  ],
+  "等待补充信息": [
+    "Needs information",
+    "追加情報待ち"
+  ],
+  "已暂停": [
+    "Paused",
+    "一時停止"
+  ],
+  "重原子仅限 {0}": [
+    "Heavy atoms: {0} only",
+    "重原子は {0} のみ"
+  ],
+  "必须包含 {0}": [
+    "Must contain {0}",
+    "{0} を必ず含む"
+  ],
+  "排除 {0}": [
+    "Exclude {0}",
+    "{0} を除外"
+  ],
+  "已收到补充，正在调整计划": [
+    "Update received; adjusting the plan",
+    "変更を受信しました。計画を調整中です"
+  ],
+  "已验证 {0} / {1} 个候选": [
+    "Verified {0} / {1} candidates",
+    "検証済み {0} / {1} 件"
+  ],
+  "查看已验证候选": [
+    "View verified candidates",
+    "検証済み候補を見る"
+  ],
+  "补充要求": [
+    "Update requirements",
+    "要件を追加"
+  ],
+  "可补充要求，将在下一执行步骤生效": [
+    "Add requirements; they apply at the next step",
+    "要件の追加は次の実行段階で反映されます"
+  ],
+  "已验证的筛选结果": [
+    "Verified selection",
+    "検証済みの選別結果"
+  ],
+  "检查 {0} 个 · 通过 {1} 个 · 目标 {2} 个": [
+    "Checked {0} · Accepted {1} · Target {2}",
+    "確認 {0} 件 · 合格 {1} 件 · 目標 {2} 件"
+  ],
+  "验证后的候选数量尚未达到目标。": [
+    "The verified candidate count has not reached the target.",
+    "検証済み候補数は目標に達していません。"
+  ],
+  "更新执行计划": [
+    "Update execution plan",
+    "実行計画を更新"
+  ],
+  "验证与筛选分子": [
+    "Verify and select molecules",
+    "分子を検証・選別"
+  ],
+  "预测 ADMET 性质": [
+    "Predict ADMET properties",
+    "ADMET 特性を予測"
+  ],
+  "检查局部编辑位置": [
+    "Inspect local edit sites",
+    "部分編集の位置を確認"
+  ],
+  "预测复合物与结合亲和力": [
+    "Predict complex and affinity",
+    "複合体と結合親和性を予測"
+  ],
+  "预测结合概率": [
+    "Predicted binder probability",
+    "予測結合確率"
+  ],
+  "下载预测复合物": [
+    "Download predicted complex",
+    "予測複合体をダウンロード"
+  ],
+  "导出预测与来源": [
+    "Export predictions and provenance",
+    "予測値と出典をエクスポート"
+  ],
+  "局部片段编辑": [
+    "Local fragment editing",
+    "部分構造の編集"
+  ],
+  "检查结合位点": [
+    "Inspect binding site",
+    "結合部位を確認"
+  ],
+  "冻结 80M 掩码扩散底座 × CAGenesis 闭环控制": [
+    "Frozen 80M Masked Diffusion × CAGenesis Closed-Loop Control",
+    "凍結80Mマスク拡散モデル × CAGenesis 閉ループ制御"
+  ],
+  "以掩码可见性，": [
+    "Mask visibility as",
+    "マスク可視性で、"
+  ],
+  "驾驭分子扩散设计。": [
+    "a molecular control interface.",
+    "分子拡散設計を自在に制御。"
+  ],
+  "将三维蛋白口袋、连续属性槽与碎片分子编码于同一序列；通过白盒控制编译，在不微调权重的前提下完成多约束闭环发现。": [
+    "Unifying 3D protein pockets, continuous property slots, and fragment SAFE tokens in one frozen 80M sequence—compiling external feedback into white-box controls without retraining.",
+    "3Dタンパク質ポケット・連続物性スロット・SAFE断片を単一配列に統合し、重み微調整なしで多制約の閉ループ分子探索を実現します。"
+  ],
+  "一键进入内网 Studio": [
+    "Instant Intranet Studio",
+    "イントラネット Studio をすぐ開く"
+  ],
+  "探索研究与方法": [
+    "Explore Research",
+    "研究アーキテクチャを見る"
+  ],
+  "单冻结模型": [
+    "Frozen Checkpoint",
+    "単一凍結モデル"
+  ],
+  "多约束多样性产率": [
+    "Multi-Constraint Yield",
+    "多制約・多様性収率"
+  ],
+  "搜索对接预算": [
+    "Search Docking Calls",
+    "探索ドッキング回数"
+  ],
+  "同一冻结模型，": [
+    "One frozen model,",
+    "単一の凍結モデルで、"
+  ],
+  "四种可编程原语。": [
+    "four programmable primitives.",
+    "4つの制御プリミティブ。"
+  ],
+  "切换观测与掩码块，无需切换管线即可统一完成 3D 口袋条件生成、5D 连续 Fourier 属性引导、双向片段填充与异方差置信度读出。": [
+    "Toggle observed versus masked blocks to switch seamlessly across 3D pocket conditioning (P1), 5D Fourier steering (P2), bidirectional fragment infilling (P3), and heteroscedastic confidence readout (P4).",
+    "観測ブロックとマスクを切り替えるだけで、3Dポケット生成（P1）・5D連続物性誘導（P2）・双方向断片補完（P3）・信頼度推定（P4）を統合実行します。"
+  ],
+  "单次对比前向，": [
+    "Single-pass contrast,",
+    "単一フォワード対比で、"
+  ],
+  "精准定位待改基团。": [
+    "precise edit localization.",
+    "改変部位を高精度に特定。"
+  ],
+  "Pure LLR 对比无条件与目标条件下的可见 token 概率差，直接锁定冲突子结构；配合硬核心投影（CP-MIC）在不破坏药效骨架的前提下完成定向优化。": [
+    "Pure LLR contrasts unconditional and target-conditioned visible-token likelihoods in one batched pass to pinpoint conflicting motifs, paired with hard core projection (CP-MIC) to protect key scaffolds.",
+    "Pure LLRは単一バッチ前向き計算で非条件・目標条件の尤度差を比較し、不適合部位を特定。CP-MICによる厳格な骨格保護下で局所最適化を行います。"
+  ],
+  "外部反馈编译，": [
+    "External feedback compiled",
+    "外部評価を制御へ変換し、"
+  ],
+  "赋能稀缺预算发现。": [
+    "for scarce-budget discovery.",
+    "限られた計算予算で最適化。"
+  ],
+  "SCT 轨迹引导、CP-MIC / 3D 骨架跃迁与双队列置信度分诊协同联动，无需重新训练即可适配 ADMET-AI、QuickVina 2 与 Boltz-2 等真实黑盒评估器。": [
+    "SCT trajectory steering, CP-MIC / 3D scaffold hopping, and dual-queue confidence triage adapt frozen weights to ADMET-AI, QuickVina 2, and Boltz-2 without fine-tuning.",
+    "SCT軌道誘導・CP-MIC/3D骨格ホッピング・二重キュートリアージが連携し、再学習なしでADMET-AI、QuickVina 2、Boltz-2に適応します。"
+  ],
+  "打开工作台开始设计": [
+    "Launch Studio Workspace",
+    "Studio ワークスペースを開く"
+  ],
+  "一个统一序列，编程四种分子推断原语": [
+    "One Unified Sequence, Four Programmable Primitives",
+    "単一配列でプログラム可能な4つの分子推論プリミティブ"
+  ],
+  "点击切换不同掩码可见性模式，查看 CAGenMol-2 如何在单个 80M 冻结权重内实现从生成到白盒定位与测量的统一。": [
+    "Select any visibility pattern to inspect how one frozen 80M checkpoint unifies generation, steering, localization, and calibrated readout.",
+    "各可視性モードを切り替えて、単一の80M凍結モデルが生成・誘導・部位特定・信頼度読出しをどう統合するか確認できます。"
+  ],
+  "三维口袋条件生成": [
+    "3D Pocket Conditioning",
+    "3Dポケット条件付き生成"
+  ],
+  "5D 连续 Fourier 属性引导": [
+    "5D Fourier Property Steering",
+    "5D連続フーリエ物性誘導"
+  ],
+  "Pure LLR 核心保护编辑与骨架跃迁": [
+    "Pure LLR Core-Protected Edit & Hop",
+    "Pure LLR 骨格保護編集・ホッピング"
+  ],
+  "异方差性质与校准置信度读出": [
+    "Heteroscedastic Confidence Readout",
+    "異分散物性・校正信頼度読出し"
+  ],
+  "固定蛋白口袋编码（DrugCLIP 原子特征），将分子 SAFE 序列置为掩码，直接生成与结合腔体几何互补的配体。": [
+    "Fix the 3D DrugCLIP pocket block and mask SAFE tokens to generate pocket-complementary ligands directly.",
+    "DrugCLIP 3Dポケット符号を固定しSAFEトークンをマスクすることで、結合ポケットに相補的なリガンドを生成します。"
+  ],
+  "在任意属性子集（logP、MW、QED、SA、MR）注入连续 Fourier 坐标，联合无分类器引导（CFG）精准推移性质分布。": [
+    "Inject continuous Fourier coordinates on any subset of (logP, MW, QED, SA, MR) with classifier-free guidance to steer molecular distributions.",
+    "logP・MW・QED・SA・MRの任意部分集合に連続フーリエ座標とCFGを適用し、物性分布を精密に誘導します。"
+  ],
+  "单次 B=2 前向对比无条件与目标条件对数似然（Pure LLR），精准定位待改基团并硬保护 Murcko 核心，或互补遮蔽核心完成 3D 骨架跃迁。": [
+    "One B=2 contrastive pass computes Pure LLR edit-site saliency under hard Murcko core projection, or complements the core mask for 3D scaffold hopping.",
+    "単一B=2対比パスでPure LLR顕著性を算出し、Murcko骨格を厳格保護した編集や相補マスクによる3D骨格ホッピングを実行します。"
+  ],
+  "观察完整分子并掩码属性槽，毫秒级同步输出五维预测值、标准差 σ 与置信度 c(x)，驱动双队列评估分诊。": [
+    "Observe the full SAFE sequence and mask scalar slots for millisecond predictions, predictive σ, and calibrated confidence c(x) powering dual-queue triage.",
+    "分子配列を観測し物性スロットをマスクすることで、ミリ秒単位で5次元予測・σ・信頼度c(x)を出力しトリアージを駆動します。"
+  ],
+  "SCT 自动将外部 ADMET 失败编译为 5D 引导坐标": [
+    "SCT compiles external ADMET failures into 5D Fourier targets",
+    "SCTが外部ADMET失敗を5Dフーリエ誘導座標へ自動変換"
+  ],
+  "15.3% vs 11.8% 零重排 Top-1 · 88.9% S3 跃迁产率": [
+    "15.3% vs 11.8% zero-rerank Top-1 · 88.9% S3 hop yield",
+    "15.3% vs 11.8% ゼロ再ランクTop-1 · 88.9% S3ホップ収率"
+  ],
+  "43.5% Top-25% 置信度 MAE 降幅 · 100% 组合多样性保留": [
+    "43.5% Top-25% confidence MAE drop · 100% diversity retention",
+    "上位25%信頼度MAE 43.5%低減 · 多様性保持率100%"
+  ],
+  "观测条件": [
+    "Observed Condition",
+    "観測条件"
+  ],
+  "扩散重建 / 读出": [
+    "Diffusion Infill / Readout",
+    "拡散補完 / 読出し"
+  ],
+  "核心骨架硬保护": [
+    "Locked Murcko Core",
+    "保護された中核骨格"
+  ],
+  "Pure LLR 高显著位点": [
+    "High Pure LLR Saliency",
+    "高Pure LLR顕著部位"
+  ],
+  "在 Studio 中运行此模式": [
+    "Run this mode in Studio",
+    "Studio でこのモードを実行"
+  ],
+  "经过独立复测验证的代表性闭环优化场景": [
+    "Independently Verified Closed-Loop Discovery Highlights",
+    "独立検証済みの代表的な閉ループ最適化事例"
+  ],
+  "涵盖 50 个 CrossDocked2020 独立口袋与 10 个真实 PDB/ChEMBL Boltz-2 靶点，全部由同一冻结 80M 模型与 CAGenesis 控制器完成。": [
+    "Evaluated across 50 held-out CrossDocked2020 pockets and 10 real PDB/ChEMBL Boltz-2 targets using one frozen 80M checkpoint.",
+    "50個の独立CrossDocked2020ポケットと10個のPDB/ChEMBL Boltz-2標的において、同一凍結80Mモデルで検証。"
+  ],
+  "单次对接完成先导 hERG 毒性抢救": [
+    "Single-Dock Exact-Core hERG Rescue",
+    "1回のドッキングでhERG毒性レスキュー"
+  ],
+  "保留完整四环 Bemis–Murcko 核心骨架，将丁酰胺先导定向转化为极性酸性侧链，1 次搜索对接即达标。": [
+    "Preserves the exact 4-ring Bemis–Murcko core while converting a butyramide lead into a polar acidic analog in one search dock.",
+    "4環Bemis-Murcko骨格を完全保持したまま極性側鎖へ変換し、わずか1回の探索ドッキングで基準達成。"
+  ],
+  "三维口袋内从刚性甾体跃迁至可溶新骨架": [
+    "3D Scaffold Hop from Rigid Steroid to Soluble Core",
+    "3Dポケット内で剛直ステロイドから高溶解性新骨格へ"
+  ],
+  "在结合口袋约束下互补遮蔽刚性四环核心，生成全新高水溶性哌啶脲骨架，S3 多样性产率领先直接文本生成 +13.3 pp。": [
+    "Complementary core masking inside the 3D pocket generates a novel soluble piperidine-urea, leading DirectSMILES by +13.3 pp on S3.",
+    "結合ポケット制約下で中核を相補マスクし新規ピペリジン尿素骨格を生成。S3収率でDirectSMILESを+13.3 pp上回ります。"
+  ],
+  "≤6 次 Boltz-2 预算下实现高效协同优化": [
+    "Scarce-Budget Boltz-2 Co-Folding Optimization",
+    "6回以下のBoltz-2予算での高効率共構造最適化"
+  ],
+  "通过原生置信度 c(x) 与局域代理分诊优先筛选高潜力候选，7/10 真实 PDB 靶点成功，其中 5 个仅用 2 次 Boltz-2 调用。": [
+    "Confidence-gated triage solves 7/10 real PDB/ChEMBL targets under ≤6 Boltz-2 calls (5 solved in 2 calls), saving 71.3 s/target GPU time.",
+    "ネイティブ信頼度c(x)と局所サロゲート分診により6回以内で7/10標的を解決（5標的は2回で達成）、GPU時間を71.3秒/標的節約。"
+  ],
+  "hERG 风险": [
+    "hERG Risk",
+    "hERGリスク"
+  ],
+  "验证对接": [
+    "Verify Vina",
+    "検証ドッキング"
+  ],
+  "骨架保留": [
+    "Core Intact",
+    "骨格保持"
+  ],
+  "100% 精确核心": [
+    "100% Exact Core",
+    "100% 厳密一致"
+  ],
+  "S3 产率": [
+    "S3 Yield",
+    "S3収率"
+  ],
+  "Vina 亲和力": [
+    "Vina Score",
+    "Vina親和性"
+  ],
+  "结构新颖性": [
+    "Novelty",
+    "構造新規性"
+  ],
+  "解决靶点": [
+    "Solved",
+    "解決標的"
+  ],
+  "节省算力": [
+    "GPU Saved",
+    "GPU節約"
+  ],
+  "搜索对接": [
+    "Search Docks",
+    "探索ドッキング"
+  ],
+  "−28.6% 调用": [
+    "−28.6% calls",
+    "−28.6% 呼出"
+  ],
+  "即刻在 Studio 中体验 CAGenesis 闭环分子设计": [
+    "Launch CAGenesis Closed-Loop Discovery in Studio",
+    "Studio で CAGenesis 閉ループ設計を体験"
+  ],
+  "内置 5 类高频科研任务模板，支持 PDB 口袋上传、ADMET-AI、QuickVina/Smina/GNINA 与 Boltz-2 真实评估。": [
+    "Includes 5 ready-to-run workflow presets with real PDB pocket prep, ADMET-AI, QuickVina/Smina/GNINA, and Boltz-2 validation.",
+    "5種の研究プリセットを標準搭載。PDBポケット準備、ADMET-AI、QuickVina/Smina/GNINA、Boltz-2実評価に対応。"
+  ],
+  "阅读完整研究架构": [
+    "Read Full Research Overview",
+    "研究アーキテクチャの詳細"
+  ],
+  "将分子扩散模型的掩码可见性转化为可编程白盒控制接口，连接紧凑生成模型与闭环多约束药物发现。": [
+    "Turning mask visibility inside a frozen molecular diffusion model into a programmable control interface for closed-loop discovery.",
+    "分子拡散モデルのマスク可視性を制御インターフェース化し、コンパクト生成モデルと閉ループ創薬を統合します。"
+  ],
+  "统一 80M 冻结扩散模型": [
+    "Unified 80M Frozen Backbone",
+    "統合80M凍結拡散モデル"
+  ],
+  "零微调闭环 Agent 编译": [
+    "Zero-Finetuning Closed-Loop Control",
+    "微調整不要の閉ループ制御"
+  ],
+  "独立复测与 Boltz-2 验证": [
+    "Independent & Boltz-2 Verification",
+    "独立再評価・Boltz-2検証"
+  ],
+  "单个冻结掩码扩散底座": [
+    "Frozen Diffusion Backbone",
+    "単一凍結拡散基盤"
+  ],
+  "CrossDocked2020 成功率": [
+    "CrossDocked2020 Success",
+    "CrossDocked2020成功率"
+  ],
+  "CAGenesis 多约束产率 (+36.9 pp)": [
+    "CAGenesis Yield (+36.9 pp)",
+    "CAGenesis収率 (+36.9 pp)"
+  ],
+  "搜索对接调用节省 (17.4 vs 24.3)": [
+    "Fewer Search Docks (17.4 vs 24.3)",
+    "探索ドッキング削減 (17.4 vs 24.3)"
+  ],
+  "组合多样性保留 (115/115)": [
+    "Portfolio Diversity Kept (115/115)",
+    "多様性保持率 (115/115)"
+  ],
+  "九类模型原语 + 闭环科研工具栈，集成于同一工作台。": [
+    "Nine White-Box Primitives + Closed-Loop Tooling in One Workspace.",
+    "9種の白箱プリミティブと閉ループ研究ツールを単一ワークスペースに統合。"
+  ],
+  "集成真实计算引擎：": [
+    "Integrated Compute Engines:",
+    "統合計算エンジン："
+  ],
+  "进入分子设计工作台": [
+    "Enter Molecular Design Studio",
+    "分子設計ワークスペースへ"
+  ],
+  "登录或一键进入内网访客工作区，体验白盒掩码控制与闭环分子发现。": [
+    "Sign in or launch an isolated intranet guest workspace with one click.",
+    "ログイン、またはワンクリックのイントラネットゲスト環境で今すぐ開始できます。"
+  ],
+  "内网一键体验（免注册 · 独立工作区）": [
+    "Instant Intranet Guest Access (Isolated Workspace)",
+    "イントラネット即時体験（登録不要・独立環境）"
+  ],
+  "或使用已有账号登录": [
+    "or sign in with an account",
+    "またはアカウントでログイン"
+  ],
+  "内网独立访客工作区与使用额度": [
+    "Isolated intranet guest workspace and daily quota",
+    "イントラネット独立ゲスト環境と利用枠"
+  ],
+  "访客登录": [
+    "Guest sign-in",
+    "ゲストログイン"
+  ],
+  "分子设计工作台": [
+    "Molecular Design Studio",
+    "分子設計スタジオ"
+  ],
+  "CAGenesis 闭环设计协调器": [
+    "CAGenesis Closed-Loop Coordinator",
+    "CAGenesis 閉ループ設計コーディネータ"
+  ],
+  "SCT 轨迹引导 · Pure LLR 核心编辑 · 双队列分诊": [
+    "SCT Steering · Pure LLR CP-MIC · Dual-Queue Triage",
+    "SCT誘導 · Pure LLR中核保護編集 · 二重キュートリアージ"
+  ],
+  "启动闭环分子设计任务": [
+    "Launch a Closed-Loop Discovery Campaign",
+    "閉ループ分子設計タスクを開始"
+  ],
+  "直接描述设计约束，或选择下方科研工作流预设一键填入。": [
+    "Describe your objectives directly, or start from one of five ready-to-run scientific presets below.",
+    "設計制約を直接入力するか、下の5つの研究プリセットからワンクリックで開始できます。"
+  ],
+  "多约束类药分子发现": [
+    "Multi-Constraint De Novo Discovery",
+    "多制約 De Novo 分子探索"
+  ],
+  "核心保护 ADMET 抢救": [
+    "Exact-Core ADMET Lead Rescue",
+    "中核骨格保護 ADMET レスキュー"
+  ],
+  "生物电子等排骨架跃迁": [
+    "Bioisosteric Scaffold Hopping",
+    "生物学的等価体 骨格ホッピング"
+  ],
+  "Pure LLR 位点定位编辑": [
+    "Pure LLR Edit-Site Localization",
+    "Pure LLR 改変部位特定編集"
+  ],
+  "性质预测与置信度评估": [
+    "Property & Confidence Readout",
+    "物性予測・信頼度評価"
+  ],
+  "CAGenesis 闭环控制面板": [
+    "CAGenesis Control Telemetry",
+    "CAGenesis 閉ループ制御パネル"
+  ],
+  "存档": [
+    "Archive",
+    "アーカイブ"
+  ],
+  "骨架": [
+    "Scaffolds",
+    "骨格"
+  ],
+  "工具调用": [
+    "Tool Calls",
+    "ツール呼出"
+  ],
+  "模型任务": [
+    "GPU Jobs",
+    "GPUタスク"
+  ],
+  "生成池": [
+    "Pool Draws",
+    "生成プール"
+  ],
+  "SCT 五维 Fourier 引导坐标": [
+    "SCT 5D Fourier Steering Targets",
+    "SCT 5Dフーリエ誘導座標"
+  ],
+  "步轨迹": [
+    "steps",
+    "ステップ"
+  ],
+  "双队列置信度分诊": [
+    "Dual-Queue Confidence Triage",
+    "二重キュー信頼度トリアージ"
+  ],
+  "点击附加到输入框继续优化": [
+    "Click to attach SMILES for next round",
+    "クリックして次ラウンドの入力へ添付"
+  ],
+  "当前队列暂无待测候选": [
+    "No unmeasured candidates in this queue",
+    "このキューに未評価候補はありません"
+  ],
+  "Pure LLR 单前向编辑位点显著性": [
+    "Single-Pass Pure LLR Edit-Site Saliency",
+    "単一パス Pure LLR 編集部位顕著性"
+  ],
+  "核心保护": [
+    "core locked",
+    "中核保護"
+  ],
+  "警报": [
+    "alert",
+    "警告"
+  ],
+  "选中替换窗口：": [
+    "Selected Edit Windows:",
+    "選択された置換ウィンドウ："
+  ],
+  "高 Pure LLR（与目标冲突）": [
+    "High Pure LLR (target conflict)",
+    "高Pure LLR（目標と衝突）"
+  ],
+  "负 Pure LLR（与目标相容）": [
+    "Negative Pure LLR (target aligned)",
+    "負Pure LLR（目標と整合）"
+  ],
+  "锁定核心骨架": [
+    "Locked Core",
+    "保護中核骨格"
+  ],
+  "选中重绘区间": [
+    "Selected Span",
+    "選択再生成区間"
+  ],
+  "核心保护 Pure LLR 编辑": [
+    "Core-Projected Pure LLR Edit",
+    "中核保護 Pure LLR 編集"
+  ],
+  "3D 骨架跃迁": [
+    "3D Scaffold Hopping",
+    "3D 骨格ホッピング"
+  ],
+  "性质与置信度预测": [
+    "Property & Confidence Readout",
+    "物性・信頼度予測"
+  ],
+  "三维口袋生成": [
+    "3D Pocket Generation",
+    "3D ポケット生成"
+  ],
+  "口袋+性质联合生成": [
+    "Joint Pocket + Property",
+    "ポケット+物性 複合生成"
+  ],
+  "定向性质编辑 (AdaFO-S)": [
+    "Property Editing (AdaFO-S)",
+    "指向性物性編集 (AdaFO-S)"
+  ],
+  "口袋演化优化 (AdaFO)": [
+    "Pocket Evolution (AdaFO)",
+    "ポケット進化最適化 (AdaFO)"
+  ],
+  "蛋白口袋为可选项：附加 3D 口袋后自动启用 P1 空间互补条件与对接评分。": [
+    "3D pocket is optional: attach a pocket to activate P1 geometric conditioning and docking.",
+    "3Dポケットは任意です。添付するとP1空間条件とドッキング評価が有効になります。"
+  ],
+  "核心保护与 Pure LLR 投影（CP-MIC）": [
+    "Core Protection & Pure LLR Projection (CP-MIC)",
+    "中核保護と Pure LLR 射影（CP-MIC）"
+  ],
+  "核心保护模式": [
+    "Core Protection Mode",
+    "中核保護モード"
+  ],
+  "Bemis–Murcko 骨架硬保护": [
+    "Hard Bemis–Murcko Core Lock",
+    "Bemis-Murcko骨格 厳格保護"
+  ],
+  "自定义 SMARTS 子结构保护": [
+    "Custom SMARTS Core Lock",
+    "カスタムSMARTS部分構造保護"
+  ],
+  "Murcko + SMARTS 双重保护": [
+    "Murcko + SMARTS Dual Lock",
+    "Murcko + SMARTS 二重保護"
+  ],
+  "无限制（全分子 Pure LLR 定位）": [
+    "Unrestricted Full-Molecule Pure LLR",
+    "制限なし（全分子Pure LLR定位）"
+  ],
+  "Pure LLR 候选窗口数": [
+    "Pure LLR Edit Windows",
+    "Pure LLR 編集ウィンドウ数"
+  ],
+  "保护子结构 SMARTS": [
+    "Protected Core SMARTS",
+    "保護する中核 SMARTS"
+  ],
+  "最低 Tanimoto 相似度": [
+    "Min Tanimoto Similarity",
+    "最小 Tanimoto 類似度"
+  ],
+  "5D Fourier 性质目标": [
+    "5D Fourier Property Targets",
+    "5D フーリエ物性目標"
+  ],
+  "吲哚先导": [
+    "Indole Lead",
+    "インドールリード"
+  ],
+  "分子结构与白盒诊断将在这里展示": [
+    "Structures & White-Box Diagnostics Appear Here",
+    "分子構造と白箱診断がここに表示されます"
+  ],
+  "在左侧启动 CAGenesis 闭环对话或直接运行九类白盒任务，查看 2D/3D 构象、Pure LLR 显著性热图与性质分布。": [
+    "Start a closed-loop CAGenesis conversation or run any of the 9 white-box tasks to inspect 2D/3D views, Pure LLR heatmaps, and property distributions.",
+    "左側からCAGenesis閉ループ対話または9種の白箱タスクを実行し、2D/3D構造・Pure LLRヒートマップ・物性分布を確認できます。"
+  ],
+  "置信度 c(x) 从高到低": [
+    "Confidence c(x): High → Low",
+    "信頼度 c(x) 降順"
+  ],
+  "分布图视图": [
+    "Scatter Plot View",
+    "散布図ビュー"
+  ],
+  "点按散点查看分子详情 · 颜色代表原生置信度 c(x)": [
+    "Click any dot to inspect · Color indicates core lock / confidence c(x)",
+    "点をクリックして詳細表示 · 色は中核保持/信頼度c(x)"
+  ],
+  "核心保留": [
+    "Core Kept",
+    "中核保持"
+  ],
+  "精确核心保留": [
+    "Exact Core Kept",
+    "厳密中核保持"
+  ],
+  "新骨架": [
+    "New Core",
+    "新規骨格"
+  ],
+  "全新骨架": [
+    "Novel Scaffold",
+    "新規骨格"
+  ],
+  "对话优化": [
+    "Agent",
+    "対話最適化"
+  ],
+  "核心保护编辑": [
+    "CP-MIC Edit",
+    "中核保護編集"
+  ],
+  "起始母体 x₀": [
+    "Parent Lead x₀",
+    "親リード分子 x₀"
+  ],
+  "优化候选 x*": [
+    "Optimized Candidate x*",
+    "最適化候補 x*"
+  ],
+  "CAGenesis 正在编译控制策略或执行工具": [
+    "CAGenesis is compiling control updates or executing tools",
+    "CAGenesis が制御方針をコンパイル・ツール実行中"
+  ],
+  "CAGenesis 控制编译 (SCT + 分诊)": [
+    "CAGenesis Control Compile (SCT + Triage)",
+    "CAGenesis 制御コンパイル (SCT+分診)"
+  ],
+  "检查 SAFE 位点与核心骨架": [
+    "Inspect SAFE Sites & Core",
+    "SAFE部位・中核骨格を確認"
+  ],
+  "Boltz-2 协同折叠与亲和力验证": [
+    "Boltz-2 Co-Folding & Affinity",
+    "Boltz-2 共折りたたみ・親和性検証"
+  ],
+  "快速上手 CAGenMol-2 × CAGenesis": [
+    "Getting Started with CAGenMol-2 × CAGenesis",
+    "CAGenMol-2 × CAGenesis クイックガイド"
+  ],
+  "CAGenMol-2 × CAGenesis · 计算结果用于研究探索，不等同于实验活性。": [
+    "CAGenMol-2 × CAGenesis · Computational predictions for research exploration only; not experimental activity.",
+    "CAGenMol-2 × CAGenesis · 計算結果は研究探索用であり実験活性を保証するものではありません。"
+  ],
+  "进入可控时代。": [
+    "made programmable.",
+    "制御可能な時代へ。"
+  ],
+  "以掩码可见性为统一接口，连接三维口袋、连续性质与闭环推理。": [
+    "Mask visibility as one interface—unifying 3D pockets, continuous properties, and closed-loop design.",
+    "マスク可視性を統一インターフェースに、3Dポケット・連続物性・閉ループ推論を統合。"
+  ],
+  "正在进入 Studio…": [
+    "Opening Studio…",
+    "Studio を開いています…"
+  ],
+  "同一模型，": [
+    "One model,",
+    "単一モデルで、"
+  ],
+  "四种推断。": [
+    "four inferences.",
+    "4つの推論。"
+  ],
+  "切换掩码可见性，在三维生成、性质引导、局部编辑与置信度评估之间自由切换。": [
+    "Toggle mask visibility to move seamlessly across 3D generation, steering, editing, and confidence readout.",
+    "マスク可視性を切り替えるだけで、3D生成・物性誘導・局所編集・信頼度推定を自在に行き来できます。"
+  ],
+  "单次前向，": [
+    "Single forward pass,",
+    "単一フォワードで、"
+  ],
+  "精准定位。": [
+    "precise localization.",
+    "精密に特定。"
+  ],
+  "对比条件分布锁定冲突基团，在核心骨架保护下完成定向重写与骨架跃迁。": [
+    "Contrast conditional distributions to pinpoint conflicting motifs, then rewrite under core protection or hop scaffolds.",
+    "条件分布の対比により不適合部位を特定し、中核骨格保護下の局所改変や骨格ホッピングを実行します。"
+  ],
+  "闭环演进，": [
+    "Closed-loop discovery,",
+    "閉ループ進化を、"
+  ],
+  "由你主导。": [
+    "guided by evidence.",
+    "あなたの手の中に。"
+  ],
+  "融合 ADMET、分子对接与协同折叠反馈，每一步优化清晰可验。": [
+    "Integrate ADMET, docking, and co-folding feedback so every optimization step stays verifiable.",
+    "ADMET・ドッキング・共折りたたみ評価を統合し、すべての最適化ステップを検証可能にします。"
+  ],
+  "九种能力，同一工作台。": [
+    "Nine capabilities, one workspace.",
+    "9つの機能、ひとつのワークスペース。"
+  ],
+  "拖动旋转，点击可打散或重组分子结构": [
+    "Drag to rotate; click to scatter or reassemble the molecule.",
+    "ドラッグで回転、クリックで分子粒子を分散・再構築します。"
+  ],
+  "登录或一键进入内网访客工作区。": [
+    "Sign in or launch an isolated intranet guest workspace.",
+    "ログイン、またはワンクリックでイントラネットゲスト環境を開きます。"
+  ],
+  "内网一键体验": [
+    "Instant Intranet Access",
+    "イントラネット即時体験"
+  ],
+  "或使用账号登录": [
+    "or sign in with an account",
+    "またはアカウントでログイン"
+  ],
+  "保留核心骨架的先导优化": [
+    "Core-preserving lead rescue",
+    "中核骨格保持リード最適化"
+  ],
+  "闭环控制状态": [
+    "Closed-loop status",
+    "閉ループ制御状態"
+  ],
+  "达标": [
+    "verified",
+    "達成"
+  ],
+  "瓶颈": [
+    "bottleneck",
+    "ボトルネック"
+  ],
+  "待刷新": [
+    "stale",
+    "要更新"
+  ],
+  "化学通过": [
+    "Chem pass",
+    "化学基準通過"
+  ],
+  "ADMET 通过": [
+    "ADMET pass",
+    "ADMET通過"
+  ],
+  "完全达标": [
+    "Verified",
+    "全条件達成"
+  ],
+  "当前瓶颈": [
+    "Primary bottleneck",
+    "主要ボトルネック"
+  ],
+  "通过": [
+    "passed",
+    "通過"
+  ],
+  "SCT 五维引导坐标": [
+    "SCT 5D Steering",
+    "SCT 5D誘導座標"
+  ],
+  "推荐": [
+    "Target",
+    "推奨"
+  ],
+  "已应用": [
+    "Applied",
+    "適用済"
+  ],
+  "候选评估建议队列": [
+    "Advisory Evaluation Queues",
+    "評価推奨キュー"
+  ],
+  "工具": [
+    "Tools",
+    "ツール"
+  ],
+  "抽样": [
+    "Draws",
+    "サンプリング"
+  ],
+  "当前口袋": [
+    "Active pocket",
+    "現在のポケット"
+  ],
+  "移除口袋": [
+    "Detach pocket",
+    "ポケット解除"
+  ],
+  "正在规划或执行工具": [
+    "Planning or running tools",
+    "計画またはツール実行中"
+  ],
+  "Pure LLR 编辑位点分析": [
+    "Pure LLR Edit-Site Analysis",
+    "Pure LLR 編集部位解析"
+  ],
+  "与目标冲突（高 Pure LLR）": [
+    "Target conflict (high Pure LLR)",
+    "目標と衝突（高Pure LLR）"
+  ],
+  "与目标相容（负 Pure LLR）": [
+    "Target aligned (negative Pure LLR)",
+    "目標と整合（負Pure LLR）"
+  ],
+  "警报优先": [
+    "Alert priority",
+    "警告優先"
+  ],
+  "SAFE 序列位点得分": [
+    "SAFE Token Saliency Details",
+    "SAFEトークン顕著性詳細"
+  ],
+  "母体 x₀": [
+    "Parent x₀",
+    "親分子 x₀"
+  ],
+  "候选 (RDKit)": [
+    "Candidate (RDKit)",
+    "候補 (RDKit)"
+  ],
+  "模型预测": [
+    "Predicted",
+    "モデル予測"
+  ],
+  "RDKit 数值为精确计算描述符；模型预测、σ 与 c(x) 为内部不确定性读出，不代表实验成功概率。": [
+    "RDKit values are exact computed descriptors; predictions, σ, and c(x) are internal model estimates, not experimental probabilities.",
+    "RDKit値は厳密計算値です。モデル予測・σ・c(x)は内部不確実性指標であり実験成功率ではありません。"
+  ],
+  "生成与验证结果将在这里呈现": [
+    "Generated and verified results appear here",
+    "生成・検証された結果がここに表示されます"
+  ],
+  "在左侧描述设计目标，或运行任意工作流查看分子结构、性质预测与三维构象。": [
+    "Describe a design goal on the left or run any workflow to inspect structures, predictions, and 3D conformers.",
+    "左側で設計目標を入力するか、任意のワークフローを実行して構造・予測・3D 配座を確認してください。"
+  ],
+  "简洁起点或自由输入。": [
+    "Clean starting points or free-form goals.",
+    "シンプルな開始例または自由入力。"
+  ],
+  "对话欢迎页内置四类常用研究起点，点击即可填入。": [
+    "Four common research prompts are built into the welcome view; click any row to populate.",
+    "ウェルカム画面に4つの研究テンプレートを用意しており、クリックして入力できます。"
+  ],
+  "Pure LLR 原子定位与控制遥测。": [
+    "Pure LLR atom saliency and control telemetry.",
+    "Pure LLR 原子顕著性と制御テレメトリ。"
+  ],
+  "运行核心保护 Pure LLR 编辑后，结果区自动渲染 2D 原子高亮显著性图与核心保护标记；对话区以折叠状态条展示验证进度、SCT 引导坐标与双队列分诊。": [
+    "After core-protected Pure LLR editing, the results view renders a 2D atom-highlighted saliency map; the chat view displays a collapsible status strip for verification progress, SCT coordinates, and dual-queue triage.",
+    "コア保護 Pure LLR 編集を実行すると、結果欄に2D原子ハイライト顕著性マップが表示され、チャット欄には折りたたみ可能な進捗・SCT・二分診バーが表示されます。"
+  ],
+  "点击任意分子卡查看母体 x₀ → 候选 x* 并排对比、增量对照表、性质散点图与 3Dmol 构象。": [
+    "Click any molecule card to inspect side-by-side parent x₀ → candidate x* comparison, matched-pair delta table, scatter plots, and 3Dmol conformers.",
+    "任意の分子カードをクリックすると、親分子 x₀ → 候補 x* 比較、差分表、散布図、3Dmol 配座を確認できます。"
+  ],
+  "靶点结构检索与口袋定向发现": [
+    "Target structure search & pocket-guided discovery",
+    "標的構造検索とポケット指向設計"
+  ],
+  "针对胰腺癌最常用靶点 KRAS G12D，自动检索并准备共晶结构 7RPZ（MRTX1133 Switch-II 口袋），定向生成并筛选 3 个高类药性（QED ≥ 0.60）候选分子，并完成快速对接与 ADMET-AI 评估。": [
+    "For the common pancreatic cancer target KRAS G12D, automatically retrieve and prepare co-crystal structure 7RPZ (MRTX1133 Switch-II pocket), generate and verify 3 drug-like candidates (QED >= 0.60), and run fast docking + ADMET-AI.",
+    "膵臓がんの代表的な標的 KRAS G12D について共結晶構造 7RPZ（MRTX1133 Switch-II ポケット）を自動取得・準備し、QED ≥ 0.60 の候補3件を生成・検証し、高速ドッキングと ADMET-AI 評価を実行してください。"
+  ],
+  "已知药物查证与成药性评估": [
+    "Compound lookup & developability profile",
+    "既知薬の構造照会と物性評価"
+  ],
+  "联网检索 Osimertinib 的规范结构与结构警报，预测其五维性质与原生置信度 c(x)，并用 ADMET-AI 评估其 hERG 及代谢特征。": [
+    "Look up Osimertinib's canonical structure and structural alerts online, predict its 5D properties and confidence c(x), and evaluate hERG and metabolism via ADMET-AI.",
+    "Osimertinib の構造とアラートをオンライン照会し、5次元物性と信頼度 c(x) および ADMET-AI による hERG・代謝を評価してください。"
+  ],
+  "继续推进未完成计划": [
+    "Continue unfinished plan",
+    "未完了の計画を続行"
+  ],
+  "请基于当前已保存的计划、口袋与候选证据，继续完成剩余目标。": [
+    "Please continue completing the remaining objectives using the saved plan, pocket, and candidate evidence.",
+    "保存済みの計画・ポケット・候補エビデンスをもとに残りの目標を続行してください。"
+  ],
+  "检索 PDB 共晶结构": [
+    "Search PDB co-crystal structures",
+    "PDB 共結晶構造を検索"
+  ],
+  "解析 PDB 配体与结构": [
+    "Inspect PDB structure & ligands",
+    "PDB 構造とリガンドを解析"
+  ],
+  "自主准备与编码 3D 口袋": [
+    "Prepare & encode 3D pocket",
+    "3D ポケットを自動準備・符号化"
+  ],
+  "查看已准备口袋": [
+    "List prepared pockets",
+    "準備済みポケット一覧"
+  ],
+  "联网查证化合物结构": [
+    "Look up compound structure",
+    "化合物構造をオンライン照会"
+  ],
+  "检索 AlphaFold 结构": [
+    "Look up AlphaFold model",
+    "AlphaFold 構造を検索"
+  ],
+  "RDKit 分子性质与警报分析": [
+    "RDKit molecule & alert analysis",
+    "RDKit 分子物性・アラート解析"
+  ],
+  "QuickVina / 共识分子对接": [
+    "QuickVina / consensus docking",
+    "QuickVina / コンセンサスドッキング"
+  ],
+  "查看历史任务记录": [
+    "List workspace jobs",
+    "ジョブ履歴を確認"
+  ],
+  "读取历史产物分页": [
+    "Read artifact page",
+    "アーティファクトを読み込み"
+  ],
+  "检查算力与工具状态": [
+    "Check compute capabilities",
+    "計算リソース・機能を確認"
+  ],
+  "配体": [
+    "Ligand",
+    "リガンド"
+  ],
+  "复用已有口袋": [
+    "Reused pocket",
+    "既存ポケットを再利用"
+  ],
+  "辅因子": [
+    "cofactor",
+    "補因子"
+  ],
+  "有效": [
+    "valid",
+    "有効"
+  ],
+  "当前暂无已准备口袋": [
+    "No prepared pockets yet",
+    "準備済みポケットはまだありません"
+  ],
+  "保留母体骨架": [
+    "Preserve core scaffold",
+    "母核骨格を保持"
+  ],
+  "要求全新骨架": [
+    "Novel scaffold required",
+    "新規骨格を要求"
+  ],
+  "不同 Murcko 骨架": [
+    "Distinct Murcko scaffolds",
+    "異なる Murcko 骨格"
+  ],
+  "三维结合视图图层控制": [
+    "3D binding view layer controls",
+    "3D 結合ビューレイヤー設定"
+  ],
+  "口袋表面": [
+    "Pocket surface",
+    "ポケット表面"
+  ],
+  "接触残基 (5Å)": [
+    "5Å residues",
+    "接触残基 (5Å)"
+  ],
+  "相互作用": [
+    "Interactions",
+    "相互作用"
+  ],
+  "疏水": [
+    "Hydrophobic",
+    "疎水"
+  ],
+  "共晶参照叠合": [
+    "Co-crystal overlay",
+    "共結晶リガンド重ね合わせ"
+  ],
+  "对接盒": [
+    "Docking box",
+    "ドッキングボックス"
+  ],
+  "导出高清截图": [
+    "Export PNG snapshot",
+    "PNG 画像を保存"
+  ],
+  "正在构建三维结合视图": [
+    "Building 3D binding view",
+    "3D 結合ビューを構築中"
+  ],
+  "拖动旋转 · 滚轮缩放 · 点击下方接触点定位残基": [
+    "Drag to rotate · Scroll to zoom · Click contact chips to focus",
+    "ドラッグ回転 · スクロール拡大 · 下部チップで残基へ移動"
+  ],
+  "氢键": [
+    "H-bond",
+    "水素結合"
+  ],
+  "盐桥": [
+    "Salt bridge",
+    "塩橋"
+  ],
+  "卤键": [
+    "Halogen bond",
+    "ハロゲン結合"
+  ],
+  "π–π 堆积": [
+    "π–π stacking",
+    "π–π スタッキング"
+  ],
+  "阳离子–π": [
+    "Cation–π",
+    "カチオン–π"
+  ],
+  "疏水接触": [
+    "Hydrophobic",
+    "疎水接触"
+  ],
+  "空间冲突": [
+    "Steric clash",
+    "立体衝突"
+  ],
+  "Cys 邻近": [
+    "Cys-SG proximity",
+    "Cys 近接"
+  ],
+  "5Å 残基": [
+    "5Å residues",
+    "5Å 残基"
+  ],
+  "无法读取 Boltz-2 协同折叠复合物": [
+    "Unable to load Boltz-2 co-folded complex",
+    "Boltz-2 共折畳複合体を読み込めません"
+  ],
+  "缺少 SMILES": [
+    "Missing SMILES",
+    "SMILES が不足しています"
+  ],
+  "无法读取蛋白受体结构": [
+    "Unable to load receptor structure",
+    "受容体構造を読み込めません"
+  ],
+  "无法读取对接姿态文件": [
+    "Unable to load docked pose file",
+    "ドッキングポーズを読み込めません"
+  ],
+  "无法读取共晶参考配体三维结构": [
+    "Unable to load co-crystal reference ligand",
+    "共結晶参照リガンドを読み込めません"
+  ],
+  "关闭三维结合视图": [
+    "Close 3D binding view",
+    "3D 結合ビューを閉じる"
+  ],
+  "下载对接姿态 SDF": [
+    "Download docked pose SDF",
+    "ドッキング SDF を保存"
+  ],
+  "下载复合物 mmCIF": [
+    "Download complex mmCIF",
+    "複合体 mmCIF を保存"
+  ],
+  "下载复合物 PDB": [
+    "Download complex PDB",
+    "複合体 PDB を保存"
+  ],
+  "QuickVina 2 对接姿态 · 口袋表面 + 5Å 残基 + 几何相互作用": [
+    "QuickVina 2 docked pose · pocket surface + 5Å residues + geometric contacts",
+    "QuickVina 2 ポーズ · ポケット表面 + 5Å 残基 + 幾何相互作用"
+  ],
+  "3D 结合口袋": [
+    "3D Pocket",
+    "3D ポケット"
+  ],
+  "共晶结合位点": [
+    "Co-crystal binding site",
+    "共結晶結合部位"
+  ],
+  "实验共晶结构": [
+    "Experimental co-crystal",
+    "実験共結晶構造"
+  ],
+  "关键残基": [
+    "Key residues",
+    "主要残基"
+  ],
+  "3D 姿态": [
+    "3D Pose",
+    "3D ポーズ"
+  ],
+  "3D 协同折叠": [
+    "3D Co-fold",
+    "3D 共折畳"
+  ],
+  "协同折叠复合物": [
+    "Co-folded complex",
+    "共折畳複合体"
+  ],
+  "结合概率": [
+    "Binding prob.",
+    "結合確率"
+  ],
+  "3D 查看": [
+    "3D View",
+    "3D 表示"
+  ],
+  "距离标注": [
+    "Distance labels",
+    "距離ラベル"
+  ],
+  "前沿文献检索 (PubMed / OA PMC)": [
+    "Frontier Literature (PubMed / OA PMC)",
+    "最新文献検索 (PubMed / OA PMC)"
+  ],
+  "阅读 OA 论文全文与 SAR 表格": [
+    "Read OA Full Text & SAR Tables",
+    "OA 全文・SAR 表の閲覧"
+  ],
+  "Open Targets 疾病靶点与药物情报": [
+    "Open Targets Disease & Drug Intelligence",
+    "Open Targets 標的・薬剤情報"
+  ],
+  "ClinicalTrials.gov 临床管线检索": [
+    "ClinicalTrials.gov Clinical Pipeline",
+    "ClinicalTrials.gov 臨床試験検索"
+  ],
+  "PubChem 新颖性与专利初筛": [
+    "PubChem Novelty & Patent Prior-Art Screen",
+    "PubChem 新規性・特許スクリーニング"
+  ],
+  "共 {0} 篇匹配": [
+    "{0} matches",
+    "{0} 件一致"
+  ],
+  "查看摘要": [
+    "View abstract",
+    "要旨を表示"
+  ],
+  "章节": [
+    "sections",
+    "セクション"
+  ],
+  "表格": [
+    "tables",
+    "表"
+  ],
+  "靶点": [
+    "Target",
+    "標的"
+  ],
+  "证据分": [
+    "Evidence",
+    "スコア"
+  ],
+  "小分子可成药": [
+    "SM Tractable",
+    "低分子創薬性"
+  ],
+  "可成药": [
+    "Tractable",
+    "可"
+  ],
+  "药物 / 代号": [
+    "Drug / Code",
+    "薬剤 / コード"
+  ],
+  "最高阶段": [
+    "Max Stage",
+    "最高段階"
+  ],
+  "项试验": [
+    "trials",
+    "試験"
+  ],
+  "分期 / 状态": [
+    "Phase / Status",
+    "相 / 状態"
+  ],
+  "干预药物": [
+    "Interventions",
+    "介入薬剤"
+  ],
+  "更新": [
+    "Updated",
+    "更新"
+  ],
+  "关联专利数": [
+    "Patents",
+    "特許数"
+  ],
+  "示例专利号": [
+    "Sample Patents",
+    "特許番号例"
+  ],
+  "篇": [
+    "articles",
+    "件"
+  ],
+  "交互式 2D 点选保护核心": [
+    "Interactive 2D Core Picker",
+    "インタラクティブ 2D コア選択"
+  ],
+  "选 Murcko 核心": [
+    "Select Murcko Core",
+    "Murcko コアを選択"
+  ],
+  "环": [
+    "Ring",
+    "環"
+  ],
+  "反选": [
+    "Invert",
+    "反転"
+  ],
+  "清空": [
+    "Clear",
+    "クリア"
+  ],
+  "解析分子二维坐标…": [
+    "Computing 2D atom layout…",
+    "2D 原子座標を計算中…"
+  ],
+  "点击原子选择要保护的核心子结构": [
+    "Click atoms to protect as core substructure",
+    "原子をクリックして保護コアを選択"
+  ],
+  "单击选中 / 双击选整环": [
+    "Click atom / Double-click ring",
+    "クリックで原子・ダブルクリックで環を選択"
+  ],
+  "已选 {0} 个原子": [
+    "{0} atoms selected",
+    "{0} 原子選択中"
+  ],
+  "已填入": [
+    "Applied",
+    "適用済み"
+  ],
+  "应用到 SMARTS 核心": [
+    "Apply to Core SMARTS",
+    "SMARTS コアに適用"
+  ],
+  "单击原子（双击选中整个环）或点击上方快捷按钮，自动生成精确核心保护 SMARTS。": [
+    "Click atoms (double-click any ring atom for the whole ring) to generate exact core-protection SMARTS.",
+    "原子をクリック（ダブルクリックで環全体）して保護用 SMARTS を自動生成します。"
+  ],
+  "候选对比": [
+    "SAR Shortlist",
+    "候補比較"
+  ],
+  "候选对比工作台": [
+    "SAR Shortlist Workbench",
+    "SAR 比較ワークベンチ"
+  ],
+  "跨轮次候选收藏与 SAR 对比台": [
+    "Cross-Round Shortlist & SAR Matrix",
+    "ラウンド横断候補・SAR 比較台"
+  ],
+  "将任意参照药与多轮生成的候选收藏至此，自动按参照基准计算性质与对接增量 Δ，并支持一键导出立项数据包。": [
+    "Pin reference drugs and generated leads across rounds to compare Δ properties, docking, alerts, and export SAR bundles.",
+    "参照薬と複数ラウンドの候補をピン留めし、物性・ドッキング差分 Δ の比較と一括エクスポートを行えます。"
+  ],
+  "粘贴 SMILES 快速添加参照药或外部化合物…": [
+    "Paste SMILES to add a reference drug or comparator…",
+    "SMILES を貼り付けて参照薬や比較化合物を追加…"
+  ],
+  "添加 SMILES": [
+    "Add SMILES",
+    "SMILES を追加"
+  ],
+  "名称（如 MRTX1133）": [
+    "Label (e.g. MRTX1133)",
+    "名称（例: MRTX1133）"
+  ],
+  "化合物名称": [
+    "Compound label",
+    "化合物名"
+  ],
+  "分类标签": [
+    "Category tag",
+    "分類タグ"
+  ],
+  "参照药": [
+    "Reference",
+    "参照薬"
+  ],
+  "优先先导": [
+    "Lead",
+    "優先リード"
+  ],
+  "备选": [
+    "Backup",
+    "バックアップ"
+  ],
+  "淘汰": [
+    "Rejected",
+    "除外"
+  ],
+  "添加": [
+    "Add",
+    "追加"
+  ],
+  "尚未收藏对比候选": [
+    "No shortlisted compounds yet",
+    "比較候補はまだありません"
+  ],
+  "在分子结果卡片、分子详情弹窗或对话工具卡中点击「收藏」，或在上方粘贴参照药 SMILES，即可在此并排对比 SAR 与成药性。": [
+    "Click Pin on any molecule card or paste a reference SMILES above to build a side-by-side SAR comparison matrix.",
+    "分子カードで「保存」を押すか、上に参照薬 SMILES を貼り付けて SAR 比較表を作成します。"
+  ],
+  "结构与名称": [
+    "Structure & Label",
+    "構造と名称"
+  ],
+  "分类": [
+    "Tag",
+    "分類"
+  ],
+  "警报 / Ro5": [
+    "Alerts / Ro5",
+    "アラート / Ro5"
+  ],
+  "备注": [
+    "Notes",
+    "メモ"
+  ],
+  "无警报": [
+    "Clean",
+    "アラートなし"
+  ],
+  "添加 SAR 备注…": [
+    "Add SAR note…",
+    "SAR メモを追加…"
+  ],
+  "编辑化合物名称": [
+    "Edit compound label",
+    "名称を編集"
+  ],
+  "修改标签": [
+    "Change tag",
+    "タグを変更"
+  ],
+  "编辑备注": [
+    "Edit note",
+    "メモを編集"
+  ],
+  "在对话中优化": [
+    "Optimize in chat",
+    "チャットで最適化"
+  ],
+  "移出收藏": [
+    "Remove from shortlist",
+    "比較から削除"
+  ],
+  "收藏": [
+    "Pin",
+    "保存"
+  ],
+  "已收藏": [
+    "Pinned",
+    "保存済"
+  ],
+  "收藏对比": [
+    "Pin to SAR",
+    "SAR 比較へ保存"
+  ],
+  "收藏为参照药": [
+    "Pin as Ref",
+    "参照薬として保存"
+  ],
+  "收藏到跨轮次 SAR 对比台": [
+    "Pin to cross-round SAR Shortlist",
+    "SAR 比較台へ保存"
+  ],
+  "3D 结合视图": [
+    "3D Binding View",
+    "3D 結合ビュー"
+  ],
+  "双口袋选择性对比 (ΔΔG)": [
+    "Dual-Pocket Selectivity (ΔΔG)",
+    "デュアルポケット選択性比較 (ΔΔG)"
+  ],
+  "逆合成拆解与可合成性评估": [
+    "Retrosynthesis & Synthesizability",
+    "逆合成解析・合成容易性評価"
+  ],
+  "主靶点": [
+    "Primary",
+    "主標的"
+  ],
+  "对照": [
+    "Off-target",
+    "対照"
+  ],
+  "主靶点特异残基": [
+    "Primary-only residues",
+    "主標的特有残基"
+  ],
+  "逆合成与复杂度评估": [
+    "Retrosynthesis & Complexity",
+    "逆合成・複雑度評価"
+  ],
+  "个分子": [
+    "molecules",
+    "分子"
+  ],
+  "难度": [
+    "Tier",
+    "難易度"
+  ],
+  "手性/桥环": [
+    "Chiral/Bridge",
+    "キラル/架橋"
+  ],
+  "砌块 / 警示": [
+    "Building blocks / Flags",
+    "ビルディングブロック / 注意"
+  ],
+  "常规合成复杂度": [
+    "Standard synthetic complexity",
+    "標準的な合成複雑度"
+  ],
+  "按靶点或关键词筛选对话…": [
+    "Filter chats by target or keyword…",
+    "標的やキーワードで絞り込み…"
+  ],
+  "筛选对话": [
+    "Filter chats",
+    "会話を絞り込む"
+  ],
+  "未筛查": [
+    "Unscreened",
+    "未スクリーニング"
+  ],
+  "存在警报": [
+    "Alert flagged",
+    "アラート検出"
+  ],
+  "结构警报筛查不可用或未执行": [
+    "Structural alert screening was unavailable or not run",
+    "構造アラートスクリーニングは利用不可または未実行"
+  ],
+  "异口袋": [
+    "Diff. pocket",
+    "異ポケット"
+  ],
+  "参照药与该候选所对接的口袋不同，不计算对接差值": [
+    "Docked in a different pocket than the reference; Δ omitted",
+    "参照薬と異なるポケットのため Δ は算出しません"
+  ],
+  "正在生成精确核心 SMARTS…": [
+    "Generating exact core SMARTS…",
+    "コア SMARTS を生成中…"
+  ],
+  "未查得": [
+    "Unavailable",
+    "取得不可"
+  ],
+  "分析不可用": [
+    "Unavailable",
+    "解析不可"
+  ],
+  "本地工具模式": [
+    "Local tools ready",
+    "ローカルツール待機"
+  ],
+  "配置 API": [
+    "API Settings",
+    "API 設定"
+  ],
+  "API 配置": [
+    "API Settings",
+    "API 設定"
+  ],
+  "API 已配置": [
+    "API Ready",
+    "API 設定済"
+  ],
+  "配置您自己的 OpenAI 兼容 API Key 与 Base URL": [
+    "Configure your own OpenAI-compatible API key and Base URL",
+    "ご自身の OpenAI 互換 API キーと Base URL を設定"
+  ],
+  "自定义 LLM API 配置（BYOK）": [
+    "LLM API Settings (BYOK)",
+    "LLM API 設定（BYOK）"
+  ],
+  "CAGenesis 不内置任何 API Key 或代理地址。请填写您自己的 OpenAI 兼容接口（如 OpenAI、DeepSeek、OpenRouter、本地 vLLM/Ollama），配置仅保存在本机": [
+    "CAGenesis ships with no built-in API key or proxy. Enter your own OpenAI-compatible endpoint (OpenAI, DeepSeek, OpenRouter, local vLLM/Ollama); settings are stored locally at",
+    "CAGenesis には API キーやプロキシは同梱されていません。ご自身の OpenAI 互換エンドポイントを入力してください（設定はローカルに保存されます）："
+  ],
+  "当前已保存": [
+    "Saved",
+    "保存済み"
+  ],
+  "留空保持当前 Key，或粘贴新 Key 覆盖": [
+    "Leave blank to keep current key, or paste a new one",
+    "空欄で現在のキーを維持、または新しいキーを入力"
+  ],
+  "模型名称": [
+    "Model Name",
+    "モデル名"
+  ],
+  "可选": [
+    "Optional",
+    "任意"
+  ],
+  "默认（不传）": [
+    "Default (omit)",
+    "デフォルト（指定なし）"
+  ],
+  "清除 Key": [
+    "Clear Key",
+    "キーを削除"
+  ],
+  "保存并启用": [
+    "Save & Enable",
+    "保存して有効化"
+  ],
+  "已保存": [
+    "Saved",
+    "保存しました"
+  ],
+  "关闭": [
+    "Close",
+    "閉じる"
+  ],
+  "取消": [
+    "Cancel",
+    "キャンセル"
+  ],
+  "请先配置您自己的 OpenAI 兼容 API Key 与 Base URL 以启用对话式 Agent（任务工作台与 3D 视图无需 API 即可使用）。": [
+    "Configure your own OpenAI-compatible API key and Base URL to enable the conversational agent (Task Workbench, 2D Picker, 3D Binding Studio, and SAR Shortlist work locally without an API key).",
+    "対話型エージェントを有効にするには、ご自身の OpenAI 互換 API キーと Base URL を設定してください（タスク・2D/3D ビュー・SAR 比較台は API キーなしで動作します）。"
+  ],
+  "点击上方「配置 API」填写您的 API Key 与 Base URL": [
+    "Click API Settings above to enter your API key and Base URL",
+    "右上の「API 設定」から API キーと Base URL を設定してください"
+  ],
+  "CAGenesis · 内核 CAGenMol-2 · 计算结果用于科研探索，不等同于实验活性。": [
+    "CAGenesis · Powered by CAGenMol-2 · Computational proxies for research prioritization, not experimental activity.",
+    "CAGenesis · CAGenMol-2 コア搭載 · 計算結果は研究優先度付け用であり実験活性を示すものではありません。"
+  ],
+  "正在运行中：可直接输入追加问题（实时插入），或点击「打断」立即停止…": [
+    "Running: type a follow-up to steer mid-run, or click Stop to interrupt…",
+    "実行中：追加の指示を入力して途中介入、または「中断」で即時停止…"
+  ],
+  "追加": [
+    "Steer",
+    "追加"
+  ],
+  "追加问题": [
+    "Send follow-up mid-run",
+    "途中で追加指示を送る"
+  ],
+  "打断": [
+    "Stop",
+    "中断"
+  ],
+  "打断当前任务": [
+    "Interrupt current run",
+    "現在の実行を中断"
+  ],
+  "Enter 实时追加问题，或点击「打断」立即停止当前轮次": [
+    "Press Enter to steer mid-run, or click Stop to interrupt immediately",
+    "Enter で途中追加、または「中断」で即時停止"
+  ],
+  "直接描述目标，或从下方示例开始。": [
+    "Describe your design goal directly, or start from an example below.",
+    "設計目標を直接入力するか、下の例から始めてください。"
+  ],
+  "描述你的目标性质、ADMET 约束、核心保护或口袋优化要求…": [
+    "Describe target properties, ADMET constraints, core protection, or 3D pocket goals…",
+    "目標物性・ADMET 制約・コア保護・3D ポケット要件を入力…"
+  ]
+}

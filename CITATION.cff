@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use CAGenesis or CAGenMol-2 in your research, please cite the following paper."
+title: "Mask Visibility as a Control Interface for Molecular Diffusion"
+type: software
+authors:
+  - family-names: Li
+    given-names: Yanting
+  - family-names: Dai
+    given-names: Enyan
+  - family-names: Wang
+    given-names: Lei
+  - family-names: Ye
+    given-names: Wen-Cai
+  - family-names: Liu
+    given-names: Li
+year: 2026
+license: Apache-2.0
+repository-code: "https://github.com/Lee612-1/CAGenesis"
+url: "https://arxiv.org/abs/2609.34301"
+preferred-citation:
+  type: article
+  title: "Mask Visibility as a Control Interface for Molecular Diffusion"
+  authors:
+    - family-names: Li
+      given-names: Yanting
+    - family-names: Dai
+      given-names: Enyan
+    - family-names: Wang
+      given-names: Lei
+    - family-names: Ye
+      given-names: Wen-Cai
+    - family-names: Liu
+      given-names: Li
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2609.34301"
+  url: "https://arxiv.org/abs/2609.34301"

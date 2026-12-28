@@ -1,238 +1,167 @@
-<h1 align="center">CAGenMol-2 &amp; CAGenesis</h1>
+# CAGenesis
+
+**An installable molecular design agent — terminal CLI and local Studio — built over the frozen 80M CAGenMol-2 masked diffusion model.**
+
+[Paper (arXiv:2609.34301)](https://arxiv.org/abs/2609.34301) · [Pretrained Weights (Hugging Face)](https://huggingface.co/lyt12/CAGenMol-2) · [License](LICENSE/license_code.txt)
+
+---
+
+CAGenesis turns a single frozen 80M-parameter masked molecular diffusion model (**CAGenMol-2**) into an interactive drug-discovery workspace you run on your own machine. It ships in two modes that share the same local workspace (`~/.cagenesis/workspace`):
+
+- **CLI (`cagenesis`)** — a terminal-native REPL and scriptable runner with streaming output, live tool status, and slash commands (`/init`, `/pockets`, `/shortlist`, `/export`, `/studio`, `/doctor`).
+- **Local Studio (`cagenesis studio`)** — a clean local visual workspace (`http://127.0.0.1:8000`, no login required) with conversational design, 9 white-box diffusion tasks, interactive 2D atom/ring core selection, a 3D binding-site viewer with PyMOL export, and a persistent SAR shortlist table.
+
+> **Bring Your Own API Key (BYOK).** CAGenesis does not bundle any LLM API key, endpoint, or proxy. Both CLI and Studio ask for your own OpenAI-compatible `Base URL`, `API Key`, and `Model` (OpenAI, DeepSeek, OpenRouter, or local vLLM/Ollama). Local generation, 2D core picking, 3D binding visualization, and SAR shortlisting also work offline without an LLM API key.
+
 <p align="center">
-<b>One Sequence, Many Objectives: Unified Masked Molecular Diffusion and Closed-Loop Control with CAGenMol-2</b>
+  <img src="docs/studio_dark.png" alt="CAGenesis Studio workspace" width="100%" />
 </p>
 
-CAGenMol-2 is an 80M-parameter masked discrete-diffusion model that represents
-3D protein pockets, five continuous physicochemical properties, and fragment-based SAFE
-molecular tokens inside a **single wrapped sequence**. Varying which blocks are masked
-selects four reusable controls from one frozen checkpoint — 3D pocket conditioning,
-continuous property steering, bidirectional masked infilling, and heteroscedastic scalar
-readout with uncertainty — with no task-specific heads or fine-tuning.
-
-On top of the frozen CAGenMol-2 checkpoint we provide both native single-stage procedures
-and a closed-loop multi-constraint controller:
-
-- **AdaFO** — gradient-free Adaptive Fragment Optimisation for pocket-conditioned (structure-based) design.
-- **AdaFO-D / AdaFO-S** — single-pass directional property editing combining confidence-scaled edit widths with Pure LLR contrastive edit localization.
-- **CAGenesis** (`cagenesis/`) — closed-loop controller over frozen CAGenMol-2 for unseen external objectives (multi-endpoint ADMET-AI safety/PK, exact Bemis–Murcko core rescue, 3D bioisosteric scaffold hopping, and scarce-budget Boltz-2 co-folding) via Surrogate Coordinate Translation (SCT), Core-Projected Masked Infill Compilation (CP-MIC), and Confidence-Gated Dual-Queue Triage.
-
-CAGenMol-2 builds on the discrete-diffusion SAFE generator
-[GenMol](https://arxiv.org/abs/2501.06158) (NVIDIA, Apache-2.0) and the
-[SAFE](https://github.com/datamol-io/safe) representation; see **License & Attribution**.
-
 ---
 
-## Repository layout
+## Quickstart
 
-```
-src/genmol/            core model (import package: `genmol`)
-  model.py               diffusion LM backbone + training step
-  sampler.py             MDLM unmasking / CFG sampling + property decoding
-  property_head.py       continuous property head (Huber + ranking + Gaussian NLL)
-  mixed_sequence.py      wrapped-sequence layout (pocket / scalars / molecule blocks)
-  pocket_adapter.py      DrugCLIP per-atom -> token adapter
-  condbert.py            conditioning-aware BERT encoder
-  data/                  parquet / lmdb / pocket datasets + row-wise mixing
-  utils/                 SAFE conversion, EMA, chem/data helpers
-configs/base.yaml      full training + model configuration (Hydra)
-scripts/               training, data prep, and all evaluation entry points
-  train.py, preprocess_data.py
-  eval_denovo.py, eval_propgen.py, eval_proppred.py, eval_confidence.py
-  eval_admet_tdc.py, eval_molnet.py           (frozen-embedding transfer)
-  eval_sbdd.py, efo_inference.py              (structure-based design + AdaFO)
-  eval_propopt_v2.py  (AdaFO-D)  eval_propopt_v3.py  (AdaFO-S)  onestep_direction.py
-  baselines/                                  (property-prediction / ADMET baselines)
-tools/                 pocket encoding (DrugCLIP), dataset building, embedding export
-cagenesis/             closed-loop controller over frozen CAGenMol-2 (`MolDesign-MC` S1–S4)
-  config.py              portable paths, environment overrides, and matched suite budgets
-  cagenmol_engine.py     frozen CAGenMol-2 primitive interface + CP-MIC core-safe infilling
-  archive.py             verified archive, SCT coordinate contrasts, and dual-queue triage
-  agents.py              CAGenesis, ReAct+CAGenMol-2, and ReAct+DirectSMILES coordinators
-  baselines.py           ZeroShot+Filter, Fixed-AdaFO, and MO-AdaFO controllers
-  contracts.py           exact structural/ADMET/docking/Boltz-2 contract verification
-  oracles.py             QuickVina 2, ADMET-AI, and Boltz-2 oracle wrappers
-  build_benchmark.py     generator-independent MolDesign-MC (S1–S4) benchmark builder
-  run_experiments.py     budget-enforced runner for main, ablation, S4, and transfer suites
-  analyze_results.py     paired cluster-bootstrap and sign-flip significance analysis
-  tests/                 unit tests for chemistry, contracts, archive, and CP-MIC masking
-env/                   conda/pip environment
-```
-
----
-
-## Installation
+### 1. Install
 
 ```bash
-git clone <this-repo> && cd CAGenMolv2
-bash env/setup.sh          # creates conda env `cagenmol2` (python 3.10), installs deps + this package
-conda activate cagenmol2
+git clone https://github.com/Lee612-1/CAGenesis.git
+cd CAGenesis
+
+# Base CLI + local Studio UI (fast install; RDKit, FastAPI, Rich, literature/PDB/3D tools)
+pip install -e .
+
+# Full GPU generation stack (CAGenMol-2 80M masked diffusion kernel)
+pip install -e ".[model]"
 ```
 
-`env/setup.sh` runs `pip install -r env/requirements.txt && pip install -e .`. Key
-dependencies (pinned in `pyproject.toml`): `torch==2.6.0`, `bionemo-moco==0.0.2.1`,
-`safe-mol==0.1.14`, `transformers==4.52.4`, `lightning==2.5.1`, `rdkit`, `pytdc`.
-
-> **Import order matters.** `genmol/__init__.py` imports `rdkit`/`safe` before
-> `torch`/`lightning`/`bionemo` to avoid a `libstdc++` ABI abort. Keep this order if
-> you write new entry points.
-
----
-
-## Pretrained checkpoint
-
-Download the pretrained weights from Hugging Face:
-
-**https://huggingface.co/lyt12/CAGenMol-2**
-
-Place the checkpoint anywhere and pass its path via `--ckpt` (evaluation) or as the
-Hydra resume path (training). Example:
+### 2. Download frozen CAGenMol-2 weights
 
 ```bash
-mkdir -p ckpt && cd ckpt
-# e.g. via huggingface_hub
-python -c "from huggingface_hub import snapshot_download; snapshot_download('lyt12/CAGenMol-2', local_dir='.')"
+cagenesis download-weights
+```
+
+Weights are hosted at [huggingface.co/lyt12/CAGenMol-2](https://huggingface.co/lyt12/CAGenMol-2) and saved to `~/.cagenesis/models/`.
+
+### 3. Configure your LLM API (BYOK)
+
+```bash
+cagenesis init
+```
+
+`cagenesis init` prompts for your OpenAI-compatible `Base URL`, `API Key`, and `Model`, writing them locally to `~/.cagenesis/config.toml` (`0600` permissions). You can also set environment variables directly:
+
+```bash
+export CAGENESIS_BASE_URL=https://api.openai.com/v1
+export CAGENESIS_API_KEY=sk-...
+export CAGENESIS_MODEL=gpt-4o
+```
+
+### 4. Run
+
+```bash
+# Interactive terminal agent (Codex-style REPL)
+cagenesis
+
+# Single-shot scriptable run
+cagenesis run "Inspect KRAS G12D co-crystal 7RPZ, prepare the MRTX1133 pocket, and generate 3 drug-like analogs with QED >= 0.60."
+
+# Local Studio visual workspace (opens http://127.0.0.1:8000, no login)
+cagenesis studio
+
+# Check GPU, weights, RDKit, docking, ADMET-AI, Boltz-2, and API configuration
+cagenesis doctor
 ```
 
 ---
 
-## Data preparation
+## What CAGenesis can do
 
-**Molecule corpus (pretraining).** Ten million molecules from the SAFE-GPT corpus,
-each tokenised with the SAFE converter and augmented with five RDKit properties
-(logP, MW, QED, SA, MR):
+### Autonomous agent + white-box diffusion controls
+Under the hood, **CAGenMol-2** packs 3D protein pockets, five continuous physicochemical properties (`logP`, `MW`, `QED`, `SA`, `MR`), and fragment-level SAFE molecular tokens into one wrapped sequence. Varying which blocks are masked exposes four controls from one frozen checkpoint: 3D pocket conditioning, 5D continuous steering, bidirectional masked infilling, and calibrated scalar readout with uncertainty.
 
-```bash
-python scripts/preprocess_data.py --help
-```
+On top of that frozen checkpoint, **CAGenesis** compiles external drug-discovery objectives into native generator actions without fine-tuning:
 
-**Pocket–molecule corpus (structure-based).** Pockets from CrossDocked2020 are encoded
-once, offline, by a frozen DrugCLIP encoder into per-atom features, then paired with
-ligands and packed into a memory-mapped store:
+- **Surrogate Coordinate Translation (SCT)** — translates pass/fail contrasts on external endpoints (ADMET-AI, docking, Boltz-2) into updated 5D Fourier conditioning targets.
+- **Core-Projected Masked Infilling (CP-MIC & Pure LLR)** — locates property-conflicting atoms in a single batched forward pass, locks a Bemis–Murcko or user-clicked SMARTS core, and infills only peripheral fragments.
+- **3D Bioisosteric Scaffold Hopping** — masks the core ring system while preserving peripheral pharmacophores inside a 3D pocket.
+- **Dual-Queue Triage** — prioritizes expensive ADMET and 3D evaluations using calibrated generator confidence and local surrogate scores.
 
-```bash
-# 1) encode pockets (DrugCLIP env)
-python tools/encode_pockets_from_lmdb.py --help
-python tools/encode_pocket_atoms_from_lmdb.py --help
-# 2) build paired dataset + pack per-atom features (main env)
-python tools/build_pocket_dataset.py --help
-python tools/pack_pocket_atoms.py --help
-```
+### Research & medicinal chemistry tools
+- **Literature, targets, trials, and prior art** — NCBI PubMed & open-access PMC full-text XML parsing (including Markdown SAR tables and PDB/NCT/ChEMBL ID extraction), Open Targets v4 disease–target associations, ClinicalTrials.gov v2 pipeline search, and PubChem 2D similarity + `PatentID` prior-art screening.
+- **Autonomous 3D pocket prep & binding viewer** — fetches RCSB/PDBe co-crystals or AlphaFold structures, separates cofactors from drug ligands, computes chemically validated 3D contacts (salt bridges, H-bonds, halogen bonds, $\pi$–$\pi$, cation–$\pi$, hydrophobic, steric clashes, cysteine proximity), renders interactive 3D scenes in Studio, and exports publication-ready PyMOL `.pml` scripts.
+- **Interactive 2D core picker & persistent SAR shortlist** — click atoms or rings in Studio to emit stereochemistry-aware core SMARTS, compare candidates across rounds with reference deltas (computed strictly within matching pockets), and export CSV, 3D SDF, or Markdown reports.
+- **Dual-pocket selectivity ($\Delta\Delta G$) & synthesizability** — parallel QuickVina 2 docking across primary vs. off-target/wild-type pockets, differential residue contact reporting, and RDKit BRICS retrosynthetic complexity + PubChem commercial building-block checks.
 
----
-
-## Training
-
-Launch **with `torchrun`** (bare `python` segfaults due to the SAFE/bionemo fork
-issue). Edit the data paths in `train.sh`, then:
-
-```bash
-bash train.sh
-```
-
-or directly:
-
-```bash
-torchrun --nproc_per_node=4 scripts/train.py \
-  data=/path/to/mol_corpus \
-  +pocket_data=/path/to/pocket_mol_score \
-  +pocket_atoms_data=/path/to/pocket_atoms_mmap \
-  pocket.adapter_type=attn +mix_alpha=0.5 \
-  hydra.run.dir=./ckpt/pretrain
-```
-
-All hyperparameters live in `configs/base.yaml` (global batch 2048, lr 3e-4, EMA 0.9999,
-prediction/generation mask regimes, CFG uncond prob, property-loss weights).
+<p align="center">
+  <img src="docs/binding_3d.png" alt="3D Binding Studio on KRAS G12D 7RPZ" width="49%" />
+  <img src="docs/shortlist_sar.png" alt="Cross-round SAR Shortlist Workbench" width="49%" />
+</p>
 
 ---
 
-## Evaluation & reproduction
+## Repository structure
 
-Every experiment in the paper has a single entry point. All take `--ckpt <path>`; run
-any script with `--help` for the full flag list.
+The repository has two clean parts: **`cagenesis/`** (the runnable product) and **`cagenmol2/`** (the frozen diffusion kernel and paper reproduction code).
 
-| Experiment | Command |
-|---|---|
-| De novo generation | `python scripts/eval_denovo.py --ckpt CKPT --out_dir out/denovo` |
-| Property-conditioned generation | `python scripts/eval_propgen.py --ckpt CKPT --out_dir out/propgen` |
-| Property prediction | `python scripts/eval_proppred.py --ckpt CKPT --test TESTSET --out_dir out/pred` |
-| Confidence / selective prediction | `python scripts/eval_confidence.py --preds out/pred/preds.csv --out_dir out/conf` |
-| ADMET transfer (TDC) | `python scripts/eval_admet_tdc.py --ckpt CKPT --tdc_path TDC --out_dir out/admet` |
-| MoleculeNet transfer | `python scripts/eval_molnet.py --ckpt CKPT --data_root DATA --out_dir out/molnet` |
-| Structure-based design (SBDD) | `python scripts/eval_sbdd.py --prep PREP --ckpt CKPT --out_dir out/sbdd` |
-| AdaFO (pocket optimisation) | `python scripts/efo_inference.py --prep PREP --ckpt CKPT --out_dir out/adafo` |
-
-Frozen-embedding transfer (`eval_admet_tdc.py`, `eval_molnet.py`) supports
-`--pool {mean, mean_all, attn}` and the property-prediction baselines under
-`scripts/baselines/`.
-
-### Directional property editing (AdaFO-D vs AdaFO-S)
-
-```bash
-# AdaFO-S (saliency-guided) vs random-span baseline (= AdaFO-D), small-mask regime
-python scripts/eval_propopt_v3.py --ckpt CKPT \
-  --out_dir out/propopt --n_seeds 50 \
-  --props qed sa logp --directions up down --deltas 0.5 1.0 \
-  --methods random saliency --mask_frac_lo 0.06 --mask_frac_hi 0.20
-
-# Single-edit directional test (isolates the localisation effect)
-python scripts/onestep_direction.py --ckpt CKPT --n_seeds 60
+```text
+.
+├── cagenesis/                 # Runnable product (CLI + local Studio + agent runtime)
+│   ├── cli.py                 # Interactive REPL, `run`, `studio`, `init`, `download-weights`, `doctor`
+│   ├── settings.py            # BYOK config loader (~/.cagenesis/config.toml + env vars)
+│   ├── server.py              # Local Studio server launcher
+│   ├── runtime/               # Agent coordinator, chemistry/research tools, 3D analyzer, FastAPI app
+│   └── studio_ui/             # Standalone local Studio UI (React + Vite + prebuilt dist/)
+├── cagenmol2/                 # Frozen 80M diffusion kernel & paper reproduction
+│   ├── README.md              # Pretraining and benchmark reproduction commands
+│   ├── src/genmol/            # Core PyTorch package (`genmol`)
+│   ├── configs/base.yaml      # Model & training configuration
+│   ├── scripts/               # Training and paper evaluation scripts
+│   └── tools/                 # DrugCLIP pocket encoding & dataset packing
+├── tests/                     # Unit tests for BYOK, CLI, 3D binding, frontier tools, shortlist, selectivity
+├── pyproject.toml
+├── CITATION.cff
+└── LICENSE/
 ```
 
-`eval_propopt_v2.py` implements AdaFO-D (confidence-scaled **random**-span mask);
-`eval_propopt_v3.py` implements AdaFO-S (adds the **contrastive token-saliency** window)
-and reuses the v2 search engine so the comparison isolates the masking policy.
-
-> Set `HF_HUB_OFFLINE=1` when tokenizer weights are cached locally to avoid network
-> retries during long batches.
-
-### Closed-loop multi-constraint discovery (CAGenesis)
-
-Configure paths and an OpenAI-compatible coordinator endpoint via environment variables:
-
-```bash
-export CAGENMOL_CKPT=/path/to/ckpt/generator.ckpt
-export CAGENMOL_TOKENIZER=/path/to/ckpt/tokenizer
-export CAGENESIS_LLM_BASE_URL=https://api.openai.com/v1
-export CAGENESIS_LLM_MODEL=gpt-6.2-sol
-export CAGENESIS_API_KEY=<your-api-key>
-
-# Run MolDesign-MC suites (S1–S4) with matched budget enforcement and independent verification
-python -m cagenesis.run_experiments \
-  --tasks /path/to/tasks.jsonl \
-  --methods cagenesis react_cagenmol react_direct_smiles mo_adafo fixed_adafo zeroshot_filter \
-  --out-dir out/cagenesis_main
-
-# Paired cluster-bootstrap CIs and two-sided sign-flip significance tests
-python -m cagenesis.analyze_results --runs-dir out/cagenesis_main
-```
-
-All external oracle adapters (`QuickVina 2`, `ADMET-AI`, `Boltz-2`) and benchmark asset paths can be configured through the `CAGENESIS_*` variables defined in `cagenesis/config.py`.
+For pretraining and reproducing the tables in the paper, see [`cagenmol2/README.md`](cagenmol2/README.md).
 
 ---
 
-## Hardware
+## Optional scientific backends
 
-Pretraining used 4× A6000 (48 GB) for ~3 days (~350 GPU-hours). All downstream
-evaluation runs on a single consumer GPU (a 4070 Ti, 12 GB); the SBDD/NNMT pipelines
-additionally call a Vina docking binary.
+Core generation, RDKit analysis, 2D/3D viewing, literature/target/trial/prior-art tools, and BRICS retrosynthesis work right after installation. Optional external engines can be connected via environment variables (see [`.env.example`](.env.example)):
+
+| Backend | Purpose | Environment variable(s) |
+|---|---|---|
+| **DrugCLIP** | 3D protein pocket encoding | `CAGENESIS_DRUGCLIP_CKPT`, `CAGENESIS_DRUGCLIP_DICT_DIR`, `DRUGCLIP_REPO` |
+| **QuickVina 2 / Smina + Open Babel** | 3D docking and dual-pocket $\Delta\Delta G$ selectivity | `CAGENESIS_QVINA`, `CAGENESIS_SMINA` (or on `PATH`) |
+| **ADMET-AI** | Multi-endpoint ADMET profiling | `CAGEN_ADMET_ENABLED=1`, `CAGEN_ADMET_PYTHON` |
+| **Boltz-2** | Protein–ligand co-folding validation | `CAGEN_BOLTZ2_ENABLED=1`, `CAGEN_BOLTZ2_BIN`, `CAGEN_BOLTZ2_CACHE` |
+
+Run `cagenesis doctor` at any time to verify which backends are active.
 
 ---
 
-## License & Attribution
+## Scientific scope
 
-Code is released under Apache-2.0 (`LICENSE/license_code.txt`); model weights under the
-terms in `LICENSE/license_weights.txt`. Third-party licenses (GenMol/MDLM, SAFE,
-FlashAttention, MOOD, PMO, GA) are in `LICENSE/3rd_party/`. CAGenMol-2 derives from
-GenMol (NVIDIA) and the SAFE representation; please also cite those works.
+Docking scores, ADMET-AI predictions, Boltz-2 affinity estimates, and PubChem prior-art lookups are computational proxies intended for research prioritization. They do not substitute for wet-lab validation, clinical safety testing, or legal freedom-to-operate analysis.
+
+---
+
+## License & attribution
+
+Code is released under the Apache-2.0 License (`LICENSE/license_code.txt`); model weights are released under `LICENSE/license_weights.txt`. CAGenMol-2 builds on [GenMol](https://arxiv.org/abs/2501.06158) (NVIDIA, Apache-2.0) and [SAFE](https://github.com/datamol-io/safe); third-party notices live in `LICENSE/3rd_party/`.
 
 ## Citation
 
 ```bibtex
-@article{li2026one,
-  title={One Sequence, Many Decodings: CAGenMol-2 Recasts Drug Design as Masked Molecular Inference},
-  author={Li, Yanting and Dai, Enyan and Wang, Lei and Ye, Wen-Cai and Liu, Li},
-  journal={arXiv preprint arXiv:2609.34301},
-  year={2026}
+@misc{li2026maskvisibilitycontrolinterface,
+      title={Mask Visibility as a Control Interface for Molecular Diffusion}, 
+      author={Yanting Li and Enyan Dai and Lei Wang and Wen-Cai Ye and Li Liu},
+      year={2026},
+      eprint={2609.34301},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2609.34301}, 
 }
 ```
