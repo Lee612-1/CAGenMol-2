@@ -16,8 +16,11 @@ venv/
 *.sqlite3
 *.lock
 
-# Frontend dev dependencies (keep prebuilt studio_ui/dist/)
+# Frontend dev dependencies (keep prebuilt studio_ui/dist/ for zero-Node `cagenesis studio`)
 cagenesis/studio_ui/node_modules/
+!cagenesis/studio_ui/dist/
+!cagenesis/studio_ui/dist/**
+*.tsbuildinfo
 
 # Model checkpoints & large data artifacts
 *.ckpt
